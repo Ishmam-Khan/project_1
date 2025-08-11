@@ -1,0 +1,106 @@
+<odoo>
+    <record id="view_manure_storage_tree" model="ir.ui.view">
+        <field name="name">manure.storage.tree</field>
+        <field name="model">manure.storage</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="location"/>
+                <field name="capacity"/>
+                <field name="current_volume"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_manure_storage_form" model="ir.ui.view">
+        <field name="name">manure.storage.form</field>
+        <field name="model">manure.storage</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="name"/>
+                    <field name="location"/>
+                    <field name="capacity"/>
+                    <field name="current_volume"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_manure_storage" model="ir.actions.act_window">
+        <field name="name">Manure Storage</field>
+        <field name="res_model">manure.storage</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_manure_application_tree" model="ir.ui.view">
+        <field name="name">manure.application.tree</field>
+        <field name="model">manure.application</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date"/>
+                <field name="field_location"/>
+                <field name="amount_applied"/>
+                <field name="applied_by"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_manure_application_form" model="ir.ui.view">
+        <field name="name">manure.application.form</field>
+        <field name="model">manure.application</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="name"/>
+                    <field name="date"/>
+                    <field name="field_location"/>
+                    <field name="amount_applied"/>
+                    <field name="applied_by"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_manure_application" model="ir.actions.act_window">
+        <field name="name">Manure Application</field>
+        <field name="res_model">manure.application</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_manure_composting_tree" model="ir.ui.view">
+        <field name="name">manure.composting.list</field>
+        <field name="model">manure.composting</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_manure_composting_form" model="ir.ui.view">
+        <field name="name">manure.composting.form</field>
+        <field name="model">manure.composting</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="name"/>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                    <field name="status"/>
+                    <field name="notes"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_manure_composting" model="ir.actions.act_window">
+        <field name="name">Manure Composting</field>
+        <field name="res_model">manure.composting</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

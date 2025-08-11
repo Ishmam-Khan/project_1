@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_production_planning">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="text-center mb-3">Production Planning Actual</h2>
+
+                        <div t-if="report_data">
+                            <t t-foreach="report_data" t-as="plan">
+                                <div class="mb-4">
+                                    <hr class="mb-2"/>
+                                    <div class="d-flex justify-content-between mb-2 px-1" style="page-break-inside: avoid; break-inside: avoid;">
+                                        <div>
+                                            <span class="fw-bold">Plan:</span>
+                                            <span t-esc="plan['name']"/>
+                                        </div>
+                                        <div>
+                                            <span class="fw-bold">Sales Order:</span>
+                                            <span t-esc="plan['sale_order']"/>
+                                        </div>
+                                        <div>
+                                            <span class="fw-bold">Plan Date:</span>
+                                            <span t-esc="plan['date']"/>
+                                        </div>
+                                    </div>
+
+                                    <table class="table table-bordered" style="width: 100%; border-collapse: collapse; border: 1px solid black;">
+                                        <thead class="fw-bold">
+                                            <tr>
+                                                <th class="px-2 py-1" style="border: 1px solid black;">Product</th>
+                                                <th class="px-2 py-1 text-center" style="border: 1px solid black;">Target Qty</th>
+                                                <th class="px-2 py-1 text-center" style="border: 1px solid black;">Completed Qty</th>
+                                                <th class="px-2 py-1 text-center" style="border: 1px solid black;">Remaining Qty</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-set="total_target" t-value="0"/>
+                                            <t t-set="total_completed" t-value="0"/>
+                                            <t t-set="total_remaining" t-value="0"/>
+
+                                            <t t-foreach="plan['lines']" t-as="product">
+                                                <tr>
+                                                    <td class="px-2 py-1" style="border: 1px solid black;">
+                                                        <span t-esc="product['product']"/>
+                                                    </td>
+                                                    <td class="px-2 py-1 text-center" style="border: 1px solid black;">
+                                                        <span t-esc="product['target']"/>
+                                                        <t t-set="total_target" t-value="total_target + product['target']"/>
+                                                    </td>
+                                                    <td class="px-2 py-1 text-center" style="border: 1px solid black;">
+                                                        <span t-esc="product['completed']"/>
+                                                        <t t-set="total_completed" t-value="total_completed + product['completed']"/>
+                                                    </td>
+                                                    <td class="px-2 py-1 text-center" style="border: 1px solid black;">
+                                                        <span t-esc="product['remaining']"/>
+                                                        <t t-set="total_remaining" t-value="total_remaining + product['remaining']"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+
+                                            <tr t-if="plan['lines']">
+                                                <td class="fw-bold text-end px-2 py-1">Total Quantity</td>
+                                                <td class="fw-bold text-center px-2 py-1">
+                                                    <t t-esc="total_target"/>
+                                                </td>
+                                                <td class="fw-bold text-center px-2 py-1">
+                                                    <t t-esc="total_completed"/>
+                                                </td>
+                                                <td class="fw-bold text-center px-2 py-1">
+                                                    <t t-esc="total_remaining"/>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

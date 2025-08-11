@@ -1,0 +1,24 @@
+<odoo>
+    <record id="view_mo_selection_wizard_form" model="ir.ui.view">
+        <field name="name">mo.selection.wizard.form</field>
+        <field name="model">mo.selection.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Select Products to Manufacture">
+                <group>
+                    <field name="planning_id" readonly="1"/>
+                    <field name="product_ids" widget="many2many_tags" domain="[('id', 'in', allowed_product_ids)]"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" string="Confirm" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <act_window id="action_mo_selection_wizard"
+                name="Select Products to Manufacture"
+                res_model="mo.selection.wizard"
+                view_mode="form"
+                target="new"/>
+</odoo>

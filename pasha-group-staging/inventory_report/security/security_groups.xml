@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="group_inventory_main_report" model="res.groups">
+        <field name="name">Main Inventory Report</field>
+        <field name="category_id" ref="base.module_category_inventory_inventory"/>
+    </record>
+</odoo>

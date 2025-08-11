@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="sent_back_wizard_form" model="ir.ui.view">
+        <field name="name">Send Back</field>
+        <field name="model">approval.sent.back.wizard.vendor.payment</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="notes"/>
+                </group>
+                <footer>
+                    <button name="button_confirm_sent_back"
+                            string="Confirm" type="object"
+                            class="btn-success"
+                            confirm="Are you sure want to send back this Approval?"/>
+                    <button string="Cancel" class="btn-danger" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

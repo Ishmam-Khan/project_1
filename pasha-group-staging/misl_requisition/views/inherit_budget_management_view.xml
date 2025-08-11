@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="inherit_budget_management_line_view" model="ir.ui.view">
+        <field name="name">inherit.budget.raw.form.view</field>
+        <field name="model">budget.management</field>
+        <field name="inherit_id" ref="pasha_budget_management.view_budget_management_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='raw_material_line_ids']//field[@name='quantity']" position="after">
+                <field name="store_consumed_qty" optional="hide" readonly="True"/>
+            </xpath>
+
+            <!--   for other budget line  -->
+            <xpath expr="//field[@name='other_product_line_ids']//field[@name='quantity']" position="after">
+                <field name="store_consumed_qty" optional="hide" readonly="True"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

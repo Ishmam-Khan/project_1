@@ -1,0 +1,11 @@
+<odoo>
+    <data noupdate="1">
+        <record id="seq_daily_milk_sheet" model="ir.sequence">
+            <field name="name">Daily Milk Sheet</field>
+            <field name="code">daily.milk.sheet</field>
+            <field name="prefix">DMS/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

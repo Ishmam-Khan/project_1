@@ -1,0 +1,9 @@
+<odoo>
+    <record id="seq_so_production_planning" model="ir.sequence">
+        <field name="name">SO Production Planning Reference</field>
+        <field name="code">so.production.planning</field>
+        <field name="prefix">SOPP/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

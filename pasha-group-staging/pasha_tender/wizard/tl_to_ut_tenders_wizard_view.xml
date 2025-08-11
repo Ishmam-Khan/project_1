@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View for Upcoming Tender Wizard -->
+    <record id="view_upcoming_tender_wizard_form" model="ir.ui.view">
+        <field name="name">upcoming.tender.wizard.form</field>
+        <field name="model">upcoming.tender.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="company_id"/>
+                    </group>
+                    <notebook>
+                        <page string="Tender Lines">
+                            <field name="ut_line_wizard_ids">
+                                <list string="Tender Lines" editable="bottom">
+                                    <field name="name"/>
+                                    <field name="upcoming_tender_id" column_invisible="1"/>
+                                    <field name="tender_list_id" column_invisible="1"/>
+                                    <field name="bid_package_no"/>
+                                    <field name="description"/>
+                                    <field name="product_id"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_id"/>
+                                    <field name="bg_amount"/>
+                                    <field name="source_of_fund"/>
+                                    <field name="estimated_unit_price"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <footer>
+                    <button name="action_create_upcoming_tender" string="Confirm" type="object" class="oe_highlight"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_product_template_form_technical_description" model="ir.ui.view">
+        <field name="name">product.template.form.technical.description</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+<!--            xpath expr="//page[last()]" position="after">-->
+            <xpath expr="//notebook" position="inside">
+                <page string="Technical Description">
+                    <group>
+                        <field name="technical_description"/>
+                    </group>
+
+
+                    <field name="raw_material_ids">
+                        <list editable="bottom" create="true" delete="true">
+                            <field name="product_id"/>
+<!--                            <field name="uom_id"/>-->
+                            <field name="row_material_type"/>
+                            <field name="quantity"/>
+                            <field name="raw_material_description"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

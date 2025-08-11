@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_delivery_document_inherit" inherit_id="stock.report_delivery_document">
+            <xpath expr="//h2" position="replace">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <!-- Left Section: Challan and Driver Information -->
+                    <div style="text-align: center; flex-grow: 1;">
+                        <h2 style="margin: 0;">Delivery Slip</h2>
+                        <p>
+                            <strong>
+                                <span t-field="o.name"/>
+                            </strong>
+                        </p>
+                    </div>
+                    <div style="text-align:left;">
+                        <div>
+                            <page id="approval_tab" string="Approval History">
+                                <list>
+                                    <strong>Challan No:</strong>
+                                    <span t-field="o.challan_ref"/>
+                                    <br/>
+                                    <strong>Delivery Vehicle:</strong>
+                                    <span t-field="o.delivery_vechicle"/>
+                                    <br/>
+                                    <strong>Driver Name:</strong>
+                                    <span t-field="o.driver_name"/>
+                                    <br/>
+                                    <strong>Phone:</strong>
+                                    <span t-field="o.phone"/>
+                                </list>
+                                <!--                                <field name="approval_history_ids" string="Approval_history_ID"/>-->
+                            </page>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//div[hasclass('page')]" position="inside">
+                <div class="approval-section mt48" style="margin-top: 50px; text-align: center;">
+                    <t t-if="o.is_internal">
+                        <table style="width: 100%; margin-top: 10px; border-collapse: collapse;">
+                            <tr>
+                                <!-- Prepared By -->
+                                <td style="width: 25%; text-align: center;page-break-inside:avoid;">
+                                    <t t-if="o.creator_id.employee_id.signature">
+                                        <img style="width: 40%; height: 20px;"
+                                             t-att-src="image_data_uri(o.creator_id.employee_id.signature)"/>
+                                    </t>
+                                    <br/>
+                                    <hr style="border-top: 2px solid black; width: 80%;"/>
+                                    <div style="font-size: 13px; text-align: left;">
+                                        <strong>Prepared By:</strong>
+                                        <br/>
+                                        <span t-esc="o.creator_id.display_name or ''"/>
+                                        <br/>
+                                        <span t-esc="o.creator_id.employee_id.emp_id or ''"/>
+                                    </div>
+                                </td>
+
+                                <!-- Confirmed By -->
+                                <td style="width: 25%; text-align: center;page-break-inside:avoid;">
+                                    <t t-if="o.confirmed_by_id.employee_id.signature">
+                                        <img style="width: 40%; height: 20px;"
+                                             t-att-src="image_data_uri(o.confirmed_by_id.employee_id.signature)"/>
+                                    </t>
+                                    <br/>
+                                    <hr style="border-top: 2px solid black; width: 80%;"/>
+                                    <div style="font-size: 13px; text-align: left;">
+                                        <strong>Confirmed By:</strong>
+                                        <br/>
+                                        <span t-esc="o.confirmed_by_id.display_name or ''"/>
+                                        <br/>
+                                        <span t-esc="o.confirmed_by_id.employee_id.emp_id or ''"/>
+                                    </div>
+                                </td>
+
+                                <!-- Approved By -->
+                                <td style="width: 25%; text-align: center;page-break-inside:avoid;">
+                                    <t t-if="o.approved_by_id.employee_id.signature">
+                                        <img style="width: 40%; height: 20px;"
+                                             t-att-src="image_data_uri(o.approved_by_id.employee_id.signature)"/>
+                                    </t>
+                                    <br/>
+                                    <hr style="border-top: 2px solid black; width: 80%;"/>
+                                    <div style="font-size: 13px; text-align: left;">
+                                        <strong>Approved By:</strong>
+                                        <br/>
+                                        <span t-esc="o.approved_by_id.display_name or ''"/>
+                                        <br/>
+                                        <span t-esc="o.approved_by_id.employee_id.emp_id or ''"/>
+                                    </div>
+                                </td>
+
+                                <!-- Received By -->
+                                <td style="width: 25%; text-align: center;page-break-inside:avoid;">
+                                    <t t-if="o.received_by_id.employee_id.signature">
+                                        <img style="width: 40%; height: 20px;"
+                                             t-att-src="image_data_uri(o.received_by_id.employee_id.signature)"/>
+                                    </t>
+                                    <br/>
+                                    <hr style="border-top: 2px solid black; width: 80%;"/>
+                                    <div style="font-size: 13px; text-align: left;">
+                                        <strong>Received By:</strong>
+                                        <br/>
+                                        <span t-esc="o.received_by_id.display_name or ''"/>
+                                        <br/>
+                                        <span t-esc="o.received_by_id.employee_id.emp_id or ''"/>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </t>
+                </div>
+            </xpath>
+        </template>
+    </data>
+</odoo>

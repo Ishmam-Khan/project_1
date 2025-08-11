@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+inventory_adjustment.access_inventory_adjustment,access_inventory_adjustment,inventory_adjustment.model_inventory_adjustment,base.group_user,1,1,1,1
+inventory_adjustment.access_inventory_adjustment_line,access_inventory_adjustment_line,inventory_adjustment.model_inventory_adjustment_line,base.group_user,1,1,1,1
+

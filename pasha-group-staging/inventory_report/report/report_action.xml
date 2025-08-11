@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="main_stock_report_xlxs_action" model="ir.actions.report">
+        <field name="name">Stock Excel Report</field>
+        <field name="model">stock.report.wizard</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">inventory_report.main_stock_report_xlsx</field>
+        <field name="report_file">inventory_report.main_stock_report_xlsx</field>
+        <field name="binding_model_id" ref="inventory_report.model_stock_report_wizard"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="purchase_expense" model="expense.config">
+        <field name="name">Cash Purchase</field>
+        <field name="expense_type">required</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

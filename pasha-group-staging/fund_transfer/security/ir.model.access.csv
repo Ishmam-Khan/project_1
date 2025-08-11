@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fund_transfer_receive_fund,fund_transfer.receive_fund,model_receive_fund,base.group_user,1,1,1,1
+access_fund_transfer_send_fund,fund_transfer.send_fund,model_send_fund,base.group_user,1,1,1,1

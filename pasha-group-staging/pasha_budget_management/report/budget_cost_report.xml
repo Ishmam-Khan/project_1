@@ -1,0 +1,31 @@
+<odoo>
+    <record id="paperformat_custom" model="report.paperformat">
+        <field name="name">Custom Budget Format</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+
+        <!-- Most important: set all margins to 0 -->
+        <field name="margin_top">50</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+
+        <!-- Disable header -->
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">40</field>
+        <field name="dpi">90</field>
+    </record>
+    <record id="action_report_budget" model="ir.actions.report">
+        <field name="name">Budget Report</field>
+        <field name="model">budget.management</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">pasha_budget_management.budget_report_template</field>
+        <field name="report_file">pasha_budget_management.budget_report_template</field>
+        <field name="binding_model_id" ref="model_budget_management"/>
+        <field name="binding_type">report</field>
+<!--        <field name="paperformat_id" ref="pasha_budget_management.paperformat_custom"/>-->
+    </record>
+</odoo>

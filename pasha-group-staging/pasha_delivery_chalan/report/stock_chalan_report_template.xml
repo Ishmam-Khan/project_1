@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <template id="report_delivery_chalan_template">
+            <t t-call="web.html_container">
+                <!--                <t t-call="pasha_delivery_chalan.external_layout_delivery_chalan_report">-->
+                <!-- Header Section Overhaul -->
+                <t t-call="web.basic_layout">
+                    <div class="page mx-3">
+                        <t t-foreach="docs" t-as="doc">
+
+                            <t t-set="has_serial_number" t-value="False"/>
+                            <t t-set="has_serial_number" t-value="doc.move_line_ids.mapped('lot_id')"
+                               groups="stock.group_lot_on_delivery_slip"/>
+
+
+                            <t t-set="contact_address" t-value="doc.partner_id if doc.partner_id.type == 'contact' else
+                             doc.partner_id.child_ids.filtered(lambda r: r.type == 'contact')[:1]"/>
+                            <t t-set="delivery_address" t-value="doc.partner_id if doc.partner_id.type == 'delivery' else
+                             doc.partner_id.child_ids.filtered(lambda r: r.type == 'delivery')[:1]"/>
+
+                            <t t-set="company" t-value="docs.company_id"/>
+
+                            <div class="header" style="border: none;
+                             padding-bottom: 20px;">
+                                <div style="border-bottom: 2px solid #000; padding-bottom: 5px; margin-bottom: 10px;
+                                 margin: auto;">
+                                    <!--                                    <div class="row" style="display: flex; justify-content: space-between; align-items: center;">-->
+                                    <div class="row">
+                                        <!-- Company Logo -->
+                                        <div class="col-12 ps-5">
+                                            <img t-if="company.logo"
+                                                 t-att-src="'data:image/png;base64,%s' % (company.logo.decode())"
+                                                 style="height: 70px;"/>
+                                            <span style="text-align: center; vertical-align: middle; font-weight: bold;"
+                                                  class="h1 ps-3">
+                                                <t t-esc="company.name"/>
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Company Info -->
+                                    <!--                                    <div class="row" style="display: flex; justify-content: space-between; align-items: center;">-->
+                                    <div class="row mt-4" style="margin: auto">
+                                        <div class="col-8 text-start ps-5" style="font-size: 13px;">
+                                            <!--                                            <p style="margin: 0; font-size: 13px;">-->
+                                            <strong>Head Office:</strong>
+                                            <t t-if="company.street">
+                                                <t t-esc="company.street or ''"/>,
+                                            </t>
+                                            <t t-if="company.street2">
+                                                <t t-esc="company.street2"/>,
+                                            </t>
+
+                                            <t t-if="company.city">
+                                                <br/>
+                                                <t t-esc="company.city"/>,
+                                            </t>
+
+                                            <t t-if="company.state_id">
+                                                <br/>
+                                                <t t-esc="company.state_id.name"/>,
+                                            </t>
+                                            <t t-if="company.country_id">
+                                                <t t-esc="company.country_id.name"/>
+                                            </t>
+                                            <!--                                            </p>-->
+                                        </div>
+
+                                        <!-- Contact Info -->
+                                        <!--                                        <div style="flex: 1; text-align: right; font-size: 13px;">-->
+                                        <div class="col-4" style="text-align: left; font-size: 13px;">
+                                            <p style="margin: 0;">Phone:
+                                                <t t-esc="company.phone or ''"/>
+                                            </p>
+                                            <p style="margin: 0;">Fax:
+                                                <!--                                                <t t-esc="company.fax or ''"/>-->
+                                            </p>
+                                            <p style="margin: 0;">Email:
+                                                <t t-esc="company.email or ''"/>
+                                            </p>
+                                            <p style="margin: 0;">Web:
+                                                <t t-esc="company.website or ''"/>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Delivery Challan Title -->
+                                <div style="text-align: center; margin-top: 10px;">
+                                    <span style="text-align:center; font-weight: bold; font-size: 18px;
+                                         border-radius: 10px; box-shadow: 8px 8px 8px #888888; padding: 6px 12px;
+                                         display: inline-block; font-style: italic;">
+                                        Delivery Challan
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div style="padding-top: 25px !important;">
+                                <table style="width: 100%; font-size: 16px;
+                                border: 0px transparent !important;" border="0">
+                                    <tr>
+                                        <td class="pb-3">
+                                            <strong>Challan No.:</strong>
+                                            <strong>
+                                                <t t-esc="doc.name"/>
+                                            </strong>
+                                        </td>
+                                        <td>
+                                            <strong>Date:</strong>
+                                            <span style="border-bottom: 1px dotted black;">
+                                                <t t-esc="doc.scheduled_date.strftime('%d-%m-%Y') if doc.scheduled_date else ''"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-1">
+                                            <strong>Purchaser:</strong>
+                                            <span style="border-bottom: 1px dotted black;">
+                                                <t t-esc="doc.partner_id.name"/>
+                                            </span>
+                                        </td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2" class="py-1">
+                                            <strong>Address:</strong>
+                                            <!--                                        <t t-esc="doc.partner_id.contact_address or ''"/>-->
+                                            <t t-if="doc.partner_id.contact_address">
+                                                <span style="border-bottom: 1px dotted black;">
+                                                    <t t-if="contact_address.name">
+                                                        <t t-esc="contact_address.name"/>,
+                                                    </t>
+                                                    <t t-if="contact_address.street">
+                                                        <t t-esc="contact_address.street"/>,
+                                                    </t>
+                                                    <t t-if="contact_address.street2">
+                                                        <t t-esc="contact_address.street2"/>,
+                                                    </t>
+                                                    <t t-if="contact_address.city">
+                                                        <t t-esc="contact_address.city"/>,
+                                                    </t>
+                                                    <t t-if="contact_address.state_id">
+                                                        <t t-esc="contact_address.state_id.name"/>
+                                                    </t>
+                                                    <t t-if="contact_address.zip">
+                                                        -
+                                                        <t t-esc="contact_address.zip"/>,
+                                                    </t>
+                                                    <t t-if="contact_address.country_id">
+                                                        <t t-esc="contact_address.country_id.name"/>
+                                                    </t>
+                                                </span>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    <br/>
+                                    <tr style="padding-top:10px;">
+                                        <td colspan="2" class="py-1">
+                                            <strong>Final Destination:</strong>
+                                            <span style="border-bottom: 1px dotted black;">
+                                                <t t-if="delivery_address">
+                                                    <t t-if="delivery_address.name">
+                                                        <t t-esc="delivery_address.name"/>,
+                                                    </t>
+
+                                                    <t t-if="delivery_address.street">
+                                                        <t t-esc="delivery_address.street"/>,
+                                                    </t>
+
+                                                    <t t-if="delivery_address.street2">
+                                                        <t t-esc="delivery_address.street2"/>,
+                                                    </t>
+                                                    <t t-if="delivery_address.city">
+                                                        <t t-esc="delivery_address.city"/>,
+                                                    </t>
+                                                    <t t-if="delivery_address.state_id">
+                                                        <t t-esc="delivery_address.state_id.name"/>,
+                                                    </t>
+                                                    <t t-if="delivery_address.zip">
+                                                        -
+                                                        <t t-esc="delivery_address.zip"/>,
+                                                    </t>
+                                                    <t t-if="delivery_address.country_id">
+                                                        <t t-esc="delivery_address.country_id.name"/>
+                                                    </t>
+                                                </t>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <br/>
+                                    <tr>
+                                        <td class="py-1">
+                                            <strong>Contract &amp; Contract Date:</strong>
+                                            <span style="border-bottom: 1px dotted black;">
+                                                <t t-esc="doc.scheduled_date.strftime('%d-%m-%Y') if doc.scheduled_date else ''"/>
+                                            </span>
+                                        </td>
+                                        <td class="py-1">
+                                            <strong>L/C No.:</strong>
+                                            <span style="border-bottom: 1px dotted black;">
+                                                <t t-esc="doc.lc_no or ''"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <strong>Truck No.:</strong>
+                                            <span style="border-bottom: 1px dotted black;">
+                                                <t t-esc="doc.truck_no or ''"/>
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <strong>Driver’s Name:</strong>
+                                            <span style="border-bottom: 1px dotted black;">
+                                                <t t-esc="doc.driver_name or ''"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </table>
+
+                                <!-- Product Table Section -->
+                                <table style="width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 16px;"
+                                       border="1">
+                                    <thead>
+                                        <tr class="text-start">
+                                            <th style="width: 20%; padding: 8px;" class="text-center">SL.No</th>
+                                            <th style="width: 20%; padding: 8px;" class="text-center">Description of Goods</th>
+                                            <th style="width: 20%; padding: 8px;" class="text-center">Quantity</th>
+                                            <th style="width: 20%; padding: 8px;" class="text-center">Remarks</th>
+                                        </tr>
+                                    </thead>
+
+                                    <!--     for   has_serial_number   -->
+                                    <t t-if="doc.move_line_ids and doc.state!='done'">
+                                        <tbody>
+                                            <t t-set="sl_no" t-value="1"/>
+                                            <t t-set="lines"
+                                               t-value="doc.move_ids.filtered(lambda x: x.product_uom_qty)"/>
+                                            <t t-foreach="lines" t-as="line">
+                                                <tr>
+                                                    <td class="px-2">
+                                                        <t t-esc="sl_no"/>
+                                                        <t t-set="sl_no" t-value="sl_no + 1"/>
+                                                    </td>
+                                                    <td class="px-2">
+                                                        <t t-esc="line.product_id.display_name"/>
+                                                        <!--                                    <t t-if="line.lot_id">- -->
+                                                        <!--                                        <t t-esc="line.lot_id.name"/>-->
+                                                        <!--                                    </t>-->
+                                                    </td>
+                                                    <td style="text-align: right;" class="px-2">
+                                                        <t t-esc="line.quantity"/>
+                                                    </td>
+                                                    <td class="px-2">
+                                                        <t t-esc="line.picking_id.remarks or ''"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </t>
+                                </table>
+
+
+                                <!--  for merged product line(updating....)     -->
+                                <t t-if="not has_serial_number">
+                                    <!--                                    <div>-->
+                                    <!--                                    <h4>... Merged Serial Product line ...</h4>-->
+                                    <t t-set="aggregated_lines"
+                                       t-value="doc.move_line_ids._get_aggregated_product_quantities()"/>
+                                    <!--                                    <t t-call="stock.stock_report_delivery_aggregated_move_lines"/>-->
+
+                                    <!--  custom table[needed future modification](below)-->
+                                    <!--                                    <table class="table table-borderless mt48"-->
+                                    <table class="table"
+                                           t-if="doc.move_line_ids and doc.state=='done'"
+                                           name="">
+
+                                        <t t-set="sl_no" t-value="1"/>
+
+                                        <t t-set="aggregated_lines"
+                                           t-value="doc.move_line_ids._get_aggregated_product_quantities()"/>
+
+
+                                        <tr t-foreach="aggregated_lines" t-as="line">
+                                            <td class="" style="width: 20%">
+                                                <t t-esc="sl_no"/>
+                                                <t t-set="sl_no" t-value="sl_no + 1"/>
+                                            </td>
+
+                                            <td class="" style="width: 20%">
+                                                <span t-esc="aggregated_lines[line]['name']"/>
+                                                <p t-if="aggregated_lines[line]['description']">
+                                                    <span t-esc="aggregated_lines[line]['description']"
+                                                          t-options="{'widget': 'text'}"/>
+                                                </p>
+                                            </td>
+
+                                            <td class="text-center" style="width: 20%"
+                                                name="move_line_aggregated_quantity">
+                                                <t t-if="aggregated_lines[line]['quantity']">
+                                                    <span t-esc="aggregated_lines[line]['quantity']"
+                                                          t-options="{'widget': 'float', 'decimal_precision': 'Product Unit of Measure'}"/>
+                                                    <span t-esc="aggregated_lines[line]['product_uom'].name"/>
+                                                    <span t-if="aggregated_lines[line]['packaging'].name">
+                                                        (
+                                                        <span t-out="aggregated_lines[line]['packaging_quantity']"
+                                                              t-options='{"widget": "integer"}'/>
+                                                        <span t-out="aggregated_lines[line]['packaging'].name"/>)
+                                                    </span>
+                                                </t>
+                                            </td>
+
+                                            <td class="text-center" style="width: 20%"
+                                                name="move_line_aggregated_qty_ordered">
+                                                <!--                                                    <span t-esc="aggregated_lines[line]['qty_ordered']"-->
+                                                <!--                                                          t-options="{'widget': 'float', 'decimal_precision': 'Product Unit of Measure'}"/>-->
+                                                <!--                                                    <span t-esc="aggregated_lines[line]['product_uom'].name"/>-->
+                                                <!--                                                    <span t-if="aggregated_lines[line]['packaging'].name">-->
+                                                <!--                                                        (-->
+                                                <!--                                                        <span t-out="aggregated_lines[line]['packaging_qty']"-->
+                                                <!--                                                              t-options='{"widget": "integer"}'/>-->
+                                                <!--                                                        <span t-out="aggregated_lines[line]['packaging'].name"/>)-->
+                                                <!--                                                    </span>-->
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    <!--                                    </div>-->
+                                </t>
+                                <!--  for merged product line(updating....)[end]     -->
+                            </div>
+
+                            <!-- Footer Section: Signature & Total -->
+                            <div style="margin-top: 30px;">
+                                <p>
+                                    <strong>Total Quantity:</strong>
+                                    <t t-esc="sum(line.quantity for line in doc.move_line_ids_without_package)"/>
+                                </p>
+                            </div>
+
+                            <table style="width: 100%; margin-top: 40px; font-size: 14px;">
+                                <tr>
+                                    <td style="width: 50%; text-align: left;" class="px-2">
+                                        Receiver's Signature:
+                                        <br/>
+                                        <br/>
+                                        _________________________
+                                        <br/>
+                                        Date:
+                                        <t t-esc="doc.scheduled_date.strftime('%d-%m-%Y') if doc.scheduled_date else ''"/>
+                                    </td>
+                                    <td style="width: 50%; text-align: right;" class="px-2">
+                                        For PASHA TRANSFORMERS LIMITED:
+                                        <br/>
+                                        <br/>
+                                        _________________________
+                                        <br/>
+                                        (Authorized Signature)
+                                    </td>
+                                </tr>
+                            </table>
+                        </t>
+                    </div>
+                </t>
+
+            </t>
+        </template>
+
+    </data>
+</odoo>

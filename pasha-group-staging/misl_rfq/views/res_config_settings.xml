@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="res_config_settings_view_po" model="ir.ui.view">
+            <field name="name">Res Config Settings</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="misl_requisition.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form/app[@name='requisition_settings']" postition="inside">
+                    <block name="pr_module" title="Purchase Requisition">
+                        <group>
+                            <field name="po_vendor_id" options="{'no_create': True}"/>
+                        </group>
+                    </block>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

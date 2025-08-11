@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="module_category_sale_advance" model="ir.module.category">
+        <field name="name">Sale Advance</field>
+        <field name="description">Helps you handle your sale advance</field>
+    </record>
+
+    <record id="sale_advance_approver" model="res.groups">
+        <field name="name">Advance Approver</field>
+        <field name="category_id" ref="pasha_sale_advance.module_category_sale_advance"/>
+    </record>
+
+    <record id="sale_advance_journal" model="res.groups">
+        <field name="name">Post Journal</field>
+        <field name="category_id" ref="pasha_sale_advance.module_category_sale_advance"/>
+    </record>
+
+    <record id="advance_multi_company_rule" model="ir.rule">
+        <field name="name">Advance: Multi-company</field>
+        <field name="model_id" ref="pasha_sale_advance.model_pasha_advance_management"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+</odoo>

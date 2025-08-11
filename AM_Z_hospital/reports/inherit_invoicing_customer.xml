@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit the existing invoice report template -->
+    <template id="inherit_invoicing_customer" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[@class='oe_structure']" position="after">
+            <!-- Add Customer Information after the main content -->
+            <div class="oe_structure" id="test_inherit">
+                    <strong>Test Report Customizationnnn</strong>
+    name: <t t-esc="o.partner_id.name"/>
+<!--                <h3>Customer Information</h3>-->
+<!--                <p><strong>Name:</strong> <t t-esc="customer_info.get('name', 'N/A')"/></p>-->
+<!--                <p><strong>Email:</strong> <t t-esc="customer_info.get('email', 'N/A')"/></p>-->
+<!--                <p><strong>Phone:</strong> <t t-esc="customer_info.get('phone', 'N/A')"/></p>-->
+            </div>
+<!--            <div class="customer-info">-->
+<!--                <h3>Customer Information</h3>-->
+<!--                <p><strong>Name:</strong> <t t-esc="customer_info.get('name', 'N/A')"/></p>-->
+<!--                <p><strong>Email:</strong> <t t-esc="customer_info.get('email', 'N/A')"/></p>-->
+<!--                <p><strong>Phone:</strong> <t t-esc="customer_info.get('phone', 'N/A')"/></p>-->
+<!--            </div>-->
+        </xpath>
+    </template>
+</odoo>

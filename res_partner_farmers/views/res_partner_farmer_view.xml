@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_inherit_farmer" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.farmer</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='function']" position="after">
+                <field name="type_custom"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_tree_inherit_farmer" model="ir.ui.view">
+        <field name="name">res.partner.tree.inherit.farmer</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="type_custom"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

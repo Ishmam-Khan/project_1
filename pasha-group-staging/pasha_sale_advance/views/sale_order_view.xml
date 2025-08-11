@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="sale_order_advance_view_pasha" model="ir.ui.view">
+        <field name="name">Sale Order Advance</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/div[hasclass('oe_button_box')]" position="inside">
+                <button name="action_view_advance_payments" type="object"
+                    class="oe_stat_button" icon="fa-money" invisible="advance_count == 0">
+                    <field name="total_advance" widget="statinfo" string="Advance"/>
+                </button>
+            </xpath>
+
+            <xpath expr="//header" position="inside">
+                <button name="button_create_advance_payment" string="Create Advance Payment"
+                        type="object" class="btn-success" icon="fa-money" invisible="state != 'sale'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

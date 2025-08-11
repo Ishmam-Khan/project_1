@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- PDF Report Template -->
+        <template id="production_planning_print_report_preview">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style>
+                            .report-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            margin-top: 20px;
+                            }
+                            .report-table th, .report-table td {
+                            border: 1px solid #ddd;
+                            padding: 8px;
+                            text-align: left;
+                            }
+                            .report-table th {
+                            background-color: #f2f2f2;
+                            }
+                            .text-center { text-align: center; }
+                            .text-right { text-align: right; }
+                        </style>
+
+                        <h2 class="text-center">Production Planning Report</h2>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <strong>Company:</strong>
+                                <span t-esc="docs.company_id.name"/>
+                            </div>
+                            <div class="col-6 text-right">
+                                <strong>Period:</strong>
+                                <span t-esc="docs.date_from.strftime('%d/%m/%Y')"/>
+                                -
+                                <span t-esc="docs.date_to.strftime('%d/%m/%Y')"/>
+                            </div>
+                        </div>
+
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>SL</th>
+                                    <th>Plan Ref</th>
+                                    <th>SO Ref</th>
+                                    <th>Product</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Target Qty</th>
+                                    <th>MO Ref</th>
+                                    <th>Status</th>
+                                    <th>Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="total_target_quantity" t-value="0"/>
+                                <t t-foreach="docs.lines" t-as="line">
+                                    <tr>
+                                        <td class="text-center" t-esc="line['sn']"/>
+                                        <td t-esc="line['plan_ref']"/>
+                                        <td t-esc="line['so_ref']"/>
+                                        <td t-esc="line['product']"/>
+                                        <td class="text-center" t-esc="line['start_date'].strftime('%d/%m/%Y')"/>
+                                        <td class="text-center" t-esc="line['end_date'].strftime('%d/%m/%Y')"/>
+                                        <td class="text-end" t-esc="line['target_quantity']"/>
+                                        <t t-set="total_target_quantity"
+                                           t-value="total_target_quantity + line['target_quantity']"/>
+                                        <td t-esc="line['mo_ref'] or '-'"/>
+                                        <td class="text-center">
+                                            <span t-attf-class="label label-{{ 'success' if line['mo_state'] == 'done' else 'warning' }}">
+                                                <t t-esc="line['mo_state']"/>
+                                            </span>
+                                        </td>
+                                        <td t-esc="line['remarks'] or ''"/>
+                                    </tr>
+                                </t>
+                                <tr>
+                                    <td colspan="6" class="text-end fw-bold">Total Target Qty</td>
+                                    <td class="text-end fw-bold">
+                                        <t t-esc="total_target_quantity"/>
+                                    </td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </template>
+
+
+    </data>
+</odoo>

@@ -1,0 +1,31 @@
+<odoo>
+    <record id="view_budget_plan_other_cost_wizard_form" model="ir.ui.view">
+        <field name="name">budget.plan.other.cost.wizard.form</field>
+        <field name="model">budget.plan.other.cost.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Plan Other Cost Consumption">
+                <sheet>
+                    <group>
+                         <group>
+                            <field name="product_id"/>
+                            <field name="cost_type"/>
+                            <field name="account_id"/>
+                            <field name="uom_id"/>
+                        </group>
+                        <group>
+<!--                            <field name="month"/>-->
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="unit_price"/>
+<!--                            <field name="quantity"/>-->
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Confirm" name="action_confirm_plan" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

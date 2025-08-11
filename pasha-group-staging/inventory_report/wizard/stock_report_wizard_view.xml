@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="stock_report_wizard_view" model="ir.ui.view">
+        <field name="name">stock.report.wizard.view</field>
+        <field name="model">stock.report.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="from_date"/>
+                        <field name="to_date"/>
+                        <field name="product_ids" options="{'no_create': True}" widget="many2many_tags"
+                               domain="[('type', '=', 'consu')]"/>
+                        <field name="location_id" options="{'no_create': True}" domain="[('usage', '=', 'internal')]"/>
+                    </group>
+                </group>
+
+                <footer>
+                    <button name="download_excel_action" string="Download Excel" type="object" icon="fa-file-excel-o"
+                            class="btn-outline-success" confirm="Are you sure want to download excel report"/>
+
+                    <button string="Cancel" class="btn-outline-danger" special="cancel" icon="fa-close"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_main_stock_report_wizard" model="ir.actions.act_window">
+        <field name="name">Stock Report</field>
+        <field name="res_model">stock.report.wizard</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="stock_report_wizard_view"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_stock_report_wizard"
+              name="Stock Report"
+              action="action_main_stock_report_wizard"
+              sequence="10"
+              groups="inventory_report.group_inventory_main_report"
+              web_icon="inventory_report,static/description/icon.png"/>
+
+</odoo>

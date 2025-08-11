@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Form View -->
+        <record id="inherit_account_payment_view" model="ir.ui.view">
+            <field name="name">inherit.account.payment.collection</field>
+            <field name="model">account.payment</field>
+            <field name="inherit_id" ref="account.view_account_payment_form"/>
+            <field name="arch" type="xml">
+                <!-- Make amount readonly when payment method is custom -->
+
+
+                <!-- Add custom fields after partner_id -->
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="sale_order_id"
+                           options='{"no_create": True}'
+                           invisible="partner_type != 'customer'"
+                           />
+                    <field name="sale_order_name" invisible="1"/>
+
+                    <field name="invoice_id"
+
+                           options='{"no_create": True}'
+                           invisible="partner_type != 'customer'"
+                           />
+
+<!--                    <field name="purchase_order_id" options='{"no_create": True}' invisible="partner_type != 'supplier'" />-->
+<!--                    <field name="purchase_order_name" invisible="1"/>-->
+
+<!--                    <field name="vendor_bill_id" options='{"no_create": True}' invisible="partner_type != 'supplier'" />-->
+
+                    <label for="invoice_amount" invisible="partner_type != 'customer'" />
+                    <div name="invoice_amount_div" class="o_row" invisible="partner_type != 'customer'" >
+                        <field name="invoice_amount"/>
+                        <field name="currency_id" options="{'no_create': True, 'no_open': True}" readonly="1" groups="base.group_multi_currency"/>
+                    </div>
+
+                                     </xpath>
+
+                <xpath expr="//button[@name='action_validate']" position="attributes">
+                    <attribute name="invisible">state != 'in_process'</attribute>
+                    <attribute name="groups">pasha_invoice_payment.group_payment_approval</attribute>
+                </xpath>
+                <xpath expr="//field[@name='partner_id'][last()]" position="after">
+                    <field name="purchase_order_id" options='{"no_create": True}' invisible="partner_type != 'supplier'" />
+                    <field name="purchase_order_name" invisible="1"/>
+
+                    <field name="vendor_bill_id" options='{"no_create": True}' invisible="partner_type != 'supplier'" />
+<!--                    <label for="vendor_bill_amount" invisible="partner_type != 'supplier'" />-->
+                    <label for="vendor_bill_amount" invisible="partner_type != 'supplier'" />
+                    <div name="vendor_bill_amount_div" class="o_row" invisible="partner_type != 'supplier'" >
+                        <field name="vendor_bill_amount"/>
+                        <field name="currency_id" options="{'no_create': True, 'no_open': True}" readonly="1" groups="base.group_multi_currency"/>
+                    </div>
+
+                </xpath>
+
+            </field>
+        </record>
+
+        <!-- Tree View -->
+        <record id="inherit_view_account_payment_tree" model="ir.ui.view">
+            <field name="name">inherit.account.payment.tree</field>
+            <field name="model">account.payment</field>
+            <field name="inherit_id" ref="account.view_account_payment_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='state']" position="replace">
+                    <field name="state" widget="badge"
+                           decoration-muted="state == 'draft'"
+                           decoration-info="state == 'paid'"
+                           decoration-warning="state == 'cancel'"
+                           decoration-success="state == 'adjusted'"/>
+                </xpath>
+
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="invoice_id"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="inherit_view_account_payment_search" model="ir.ui.view">
+            <field name="name">inherit.account.payment.search</field>
+            <field name="model">account.payment</field>
+            <field name="inherit_id" ref="account.view_account_payment_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="invoice_id"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="report_actual_cost_print_report">
+    <t t-call="web.html_container">
+      <t t-set="company" t-value="docs.company_id.sudo() if docs and docs.company_id else env.company.sudo()"/>
+      <t t-call="web.external_layout">
+
+        <div class="report-container" style="font-family: 'Times New Roman';">
+
+          <!-- Report Header -->
+          <div class="header" style="text-align: center; margin-bottom: 30px;">
+            <h1 style="font-size: 24px; font-weight: bold; margin-bottom: 5px;">
+              Actual Cost Report
+            </h1>
+            <div style="font-size: 14px; margin-bottom: 10px;">
+              <span t-esc="company.name"/>
+            </div>
+            <div style="font-size: 12px;">
+              <span t-if="docs.date_from or docs.date_to">
+                Period:
+                <span t-if="docs.date_from" t-esc="docs.date_from"/>
+                <span t-if="docs.date_from and docs.date_to"> to </span>
+                <span t-if="docs.date_to" t-esc="docs.date_to"/>
+              </span>
+            </div>
+          </div>
+
+          <!-- Main Report Content -->
+          <div class="content" style="font-size: 12px;">
+
+            <t t-if="report_data">
+              <t t-foreach="report_data" t-as="mo">
+
+                <!-- MO Header -->
+                <div style="margin-top: 20px; margin-bottom: 10px;">
+                  <strong>Manufacturing Order:</strong> <span t-esc="mo['mo_name']"/>
+                  <br/>
+                  <strong>Date:</strong> <span t-esc="mo['date']"/>
+                </div>
+
+                <!-- MO Lines Table -->
+                <table style="width: 100%; border-collapse: collapse; border: 1px solid #333; margin-bottom: 20px;">
+                  <thead>
+                    <tr style="background-color: #e6e6e6;">
+                      <th style="border: 1px solid #333; padding: 8px; text-align: left;">Product</th>
+                      <th style="border: 1px solid #333; padding: 8px; text-align: left;">Quantity</th>
+                      <th style="border: 1px solid #333; padding: 8px; text-align: left;">UOM</th>
+                      <th style="border: 1px solid #333; padding: 8px; text-align: left;">Unit Cost</th>
+                      <th style="border: 1px solid #333; padding: 8px; text-align: left;">Subtotal</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <t t-foreach="mo['lines']" t-as="line">
+                      <tr>
+                        <td style="border: 1px solid #ddd; padding: 6px;"><span t-esc="line['product']"/></td>
+                        <td style="border: 1px solid #ddd; padding: 6px;"><span t-esc="line['quantity']"/></td>
+                        <td style="border: 1px solid #ddd; padding: 6px;"><span t-esc="line['uom']"/></td>
+                        <td style="border: 1px solid #ddd; padding: 6px;"><span t-esc="line['unit_cost']"/></td>
+                        <td style="border: 1px solid #ddd; padding: 6px;"><span t-esc="line['subtotal']"/></td>
+                      </tr>
+                    </t>
+                  </tbody>
+                </table>
+              </t>
+            </t>
+
+            <t t-if="not report_data">
+              <p style="text-align: center; margin-top: 20px;">
+                No manufacturing data found for selected criteria.
+              </p>
+            </t>
+
+          </div>
+        </div>
+
+      </t>
+    </t>
+  </template>
+</odoo>

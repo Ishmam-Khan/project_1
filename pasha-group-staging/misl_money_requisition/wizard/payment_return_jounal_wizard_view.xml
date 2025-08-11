@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="view_payment_return_journal_form" model="ir.ui.view">
+            <field name="name">payment.return.journal.wizard.form</field>
+            <field name="model">payment.return.journal.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Return Remaining Money Amount">
+                    <group>
+                        <group>
+                            <field name="money_requisition_id" readonly="True"/>
+                            <field name="money_requisition_state" force_save="1" invisible="1"/>
+                            <field name="payment_return_journal"/>
+                        </group>
+                        <group>
+                            <field name="returned_date"/>
+                            <field name="company_id" readonly="True"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <!--  adjusting amount(emp-acc)-->
+                        <button string="Return Remaining Money" name="action_return_remaining" type="object"
+                                class="oe_highlight"
+                                invisible="money_requisition_state not in ('disbursed')"
+                                confirm="Are you sure you want to Return the IOU?"/>
+                        <!--  adjusting amount()-->
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

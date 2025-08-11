@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <record id="view_order_form_budget" model="ir.ui.view">
+            <field name="name">sale.order.form.budget</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+
+                <!-- Smart buttons inside button_box -->
+                <xpath expr="//div[@name='button_box']" position="inside">
+
+                    <!-- Budget Button (Project Budgets) -->
+                    <button
+                        name="action_view_budgets"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-calculator"
+                        invisible="budget_count == 0">
+                        <field name="budget_count" widget="statinfo" string="Budgets"/>
+                    </button>
+
+                    <!-- Costing Button (Product Budgets) -->
+                    <button
+                        name="action_view_costings"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-cogs"
+                        invisible="costing_count == 0">
+                        <field name="costing_count" widget="statinfo" string="Costings"/>
+                    </button>
+
+                </xpath>
+
+                <!-- Create Budget Button in Header -->
+                <xpath expr="//header/button[@name='action_confirm']" position="before">
+                    <button
+                        name="action_create_budget"
+                        string="Create Budget"
+                        type="object"
+                        invisible="not is_initial_stage"
+                        class="btn-primary"/>
+                </xpath>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

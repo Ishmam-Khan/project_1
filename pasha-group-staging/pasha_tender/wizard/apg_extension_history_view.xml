@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="apg_extension_view" model="ir.ui.view">
+        <field name="name">Adv Performance Guarantee Extension</field>
+        <field name="model">apg.extension.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Advance Performance Guarantee Extension">
+                <sheet>
+                    <group>
+                        <group string="Tender &amp; APG Details">
+                            <field name="adv_performance_guarantee_id" readonly="1" force_save="1"/>
+                            <field name="tender_id"/>
+                            <field name="actual_tender_amount"/>
+                            <field name="extension_date"/>
+                            <field name="no_of_quarters"/>
+                        </group>
+                        <group string="Extension Amount">
+                            <field name="margin_percentage"/>
+                            <field name="margin_amount"/>
+                            <field name="commission_percentage"/>
+                            <field name="commission_amount"/>
+                            <field name="bangladesh_bank_vat_percentage"/>
+                            <field name="vat_percentage"/>
+                            <field name="vat_amount"/>
+                            <field name="total_extension_amount"/>
+                        </group>
+                    </group>
+                     <group>
+                         <group string="Reason">
+                             <field name="extension_reason" placeholder="Please enter the reason of extension here ..."/>
+                         </group>
+                     </group>
+                </sheet>
+                <footer>
+                    <button name="button_confirm_extension" string="Confirm" type="object" class="btn-success"
+                            confirm="Are you sure want to extend this Performance Guarantee?" icon="fa-check"/>
+
+                    <button string="Cancel" class="btn-danger" special="cancel" icon="fa-close"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

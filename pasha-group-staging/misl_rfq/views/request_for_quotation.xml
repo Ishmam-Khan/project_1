@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Tree View -->
+        <record id="view_request_for_quotation_tree" model="ir.ui.view">
+            <field name="name">request.for.quotation.tree</field>
+            <field name="model">request.for.quotation</field>
+            <field name="arch" type="xml">
+                <list string="Requests for Quotation">
+                    <field name="name"/>
+                    <field name="initiator"/>
+                    <field name="department_name"/>
+                    <field name="requisition_date"/>
+                    <field name="state"/>
+                    <field name="company_id" widget="many2one"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_request_for_quotation_form" model="ir.ui.view">
+            <field name="name">request.for.quotation.form</field>
+            <field name="model">request.for.quotation</field>
+            <field name="arch" type="xml">
+                <form string="Request for Quotation" readonly="state in ('done', 'cancel', 'closed')">
+                    <header>
+                        <button string="Approve"
+                                name="approve_rfq"
+                                type="object"
+                                class="oe_highlight"
+                                invisible="state in ('draft', 'done','cancel', 'closed') or not is_user_approver"
+                        />
+                        <button string="Confirm" name="confirm" type="object" class="oe_highlight"
+                                invisible="state in ('approval_pending','done', 'cancel', 'closed')"
+                                confirm="Are you sure you want to confirm this RFQ?"/>
+                        <button string="Send Back" name="rfq_send_back_note" type="object" class="oe_highlight"
+                                invisible="state in ('draft', 'done', 'cancel', 'closed') or not is_user_approver"/>
+
+                        <button name="button_generate_cs" string="Generate Comparative Statement" type="object"
+                                invisible="state != 'done' or comparative_statement_id" class="btn-outline-success"/>
+
+                        <button string="Submit Quotation" class="btn btn-primary"
+                                name="action_for_generate_quotation_order" type="object"
+                                invisible="state in ('draft', 'approval_pending', 'cancel', 'closed') or comparative_statement_id"/>
+
+                        <button string="Cancel"
+                                invisible="state in ('done','cancel', 'closed') or not is_user_approver"
+                                name="action_approval_cancel"
+                                type="object"
+                                class="oe_highlight btn-warning"
+                                confirm="Are you sure you want to cancel this RFQ?"/>
+
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="draft,approval_pending,receive,done" readonly="1"/>
+                        <field name="stage_id" widget="statusbar"/>
+                    </header>
+                    <sheet readonly="state == 'done'" force_save="1">
+                        <div class="oe_button_box" name="button_box">
+                            <field name="quotation_count" invisible="1"/>
+                            <button name="button_view_quotation" type="object" class="oe_stat_button" icon="fa-gift"
+                                    invisible="quotation_count == 0">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_value">
+                                        <field name="quotation_count"/>
+                                    </span>
+                                    <span class="o_stat_text">View Quotations</span>
+                                </div>
+                            </button>
+                            <button name="button_view_cs" type="object" class="oe_stat_button" icon="fa-eye"
+                                    invisible="comparative_statement_id == False">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">View CS</span>
+                                </div>
+                            </button>
+
+                        </div>
+                        <group readonly="state in ('done', 'cancel', 'closed')">
+                            <field name="name"/>
+                            <field name="initiator"/>
+                            <field name="is_user_approver"/>
+                            <field name="department_name" readonly="true" force_save="1"/>
+                            <field name="approval_config_id" readonly="state != 'draft'"
+                                   options="{'no_quick_create': True, 'no_create_edit': True}" force_save="1"
+                                   required="1"/>
+                            <field name="company_id"/>
+                            <!--                            <field name="purchase_payment_type" readonly="1" force_save="1"/>-->
+                        </group>
+                        <group>
+                            <field name="requisition_date" readonly="1" force_save="1"/>
+                            <field name="qo_deadline_date" readonly="state in ('done', 'cancel', 'closed')" required="1" force_save="1"/>
+                            <field name="requisition_master_ids" widget="many2many_tags" readonly="1" force_save="1"/>
+                        </group>
+                        <group readonly="state in ('done', 'cancel', 'closed')">
+                            <field name="remarks" readonly="state in ('done', 'cancel', 'closed')"/>
+                        </group>
+                        <notebook>
+                            <page string="RFQ Lines">
+                                <field name="line_ids">
+                                    <list editable="bottom" create="false" edit="true" delete="false">
+                                        <field name="rfq_id" column_invisible="1"/>
+                                        <field name="product_id" readonly="parent.state in ('done','close','cancel')"
+                                               force_save="1"/>
+                                        <field name="specification" readonly="parent.state in ('done','close','cancel')"
+                                               force_save="1"/>
+                                        <field name="product_uom_qty"
+                                               readonly="parent.state in ('done','close','cancel')" force_save="1"/>
+                                        <field name="uom_id" readonly="parent.state in ('done','close','cancel')"
+                                               force_save="1"/>
+                                        <field name="unit_price" optional="show"
+                                               readonly="parent.state in ('done','close','cancel')" force_save="1"/>
+                                        <field name="price_subtotal" optional="hide" readonly="1" force_save="1"/>
+                                        <field name="remarks" readonly="parent.state in ('done','close','cancel')"
+                                               force_save="1"/>
+                                        <field name="requisition_id" readonly="1" force_save="1"/>
+                                        <field name="requisition_line_id" column_invisible="1"/>
+                                    </list>
+                                </field>
+                            </page>
+
+                            <page string="Approval History">
+                                <field name="rfq_approval_history_ids" readonly="1">
+                                    <list create="false" edit="true" delete="false">
+                                        <field name="date"/>
+                                        <field name="stage_id"/>
+                                        <field name="user_id"/>
+                                        <field name="action_type"/>
+                                        <field name="note"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="view_request_for_quotation_search" model="ir.ui.view">
+            <field name="name">request.for.quotation.search</field>
+            <field name="model">request.for.quotation</field>
+            <field name="arch" type="xml">
+                <search string="Search Requests for Quotation">
+                    <field name="name"/>
+                    <field name="initiator"/>
+                    <field name="department_name"/>
+                    <field name="requisition_date"/>
+                    <field name="state"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_request_for_quotation" model="ir.actions.act_window">
+            <field name="name">Requests for Quotation</field>
+            <field name="res_model">request.for.quotation</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="action_rfq_approval" model="ir.actions.act_window">
+            <field name="name">RFQ Approval</field>
+            <field name="res_model">approval.config</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'default_approval_type': 'rfq','default_has_employee_id': 1}</field>
+            <field name="domain">[('approval_type', '=', 'rfq')]</field>
+        </record>
+
+        <!-- Menu Item -->
+        <menuitem id="root_rfq_menu" name="RFQ" web_icon="misl_rfq,static/description/icon.png"  groups="misl_rfq.rfq_admin" sequence="40"/>
+        <menuitem id="menu_request_for_quotation" name="Requests for Quotation" parent="misl_rfq.root_rfq_menu"
+                  groups="misl_rfq.rfq_admin" action="action_request_for_quotation" sequence="1"/>
+    </data>
+</odoo>

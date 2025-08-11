@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="loan_multi_company_rule" model="ir.rule">
+        <field name="name">Loan: Multi-company</field>
+        <field name="model_id" ref="pasha_loan_management.model_loan_management"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="loan_config_multi_company_rule" model="ir.rule">
+        <field name="name">Loan Configuration: Multi-company</field>
+        <field name="model_id" ref="pasha_loan_management.model_loan_configuration"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="loan_category" model="ir.module.category">
+        <field name="name">Loan Management</field>
+    </record>
+
+    <record id="loan_root_group" model="res.groups">
+        <field name="name">Loan User</field>
+        <field name="category_id" ref="loan_category"/>
+    </record>
+
+    <record id="loan_approver" model="res.groups">
+        <field name="name">Loan Approver</field>
+        <field name="category_id" ref="loan_category"/>
+    </record>
+
+    <record id="loan_configuration" model="res.groups">
+        <field name="name">Loan Configuration</field>
+        <field name="category_id" ref="loan_category"/>
+    </record>
+</odoo>

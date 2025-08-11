@@ -1,0 +1,56 @@
+<odoo>
+
+    <record id="production_planning_print_report_action" model="ir.actions.act_window">
+            <field name="name">Production Planning Print</field>
+            <field name="res_model">production.planning.print.report.wizard</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">form</field>
+<!--            <field name="view_id" ref="production_planning_print_report_wizard"/>-->
+            <field name="target">new</field>
+    </record>
+    <menuitem parent="mrp.menu_mrp_reporting"
+              id="production_planning_print_report_menu"
+              name="Production Planning Report"
+              sequence="1" action="production_planning_print_report_action"/>
+
+
+    <record id="action_daily_production_report_wizard" model="ir.actions.act_window">
+        <field name="name">Daily Production Report</field>
+        <field name="res_model">daily.production.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+<!--        <field name="binding_model_id" ref="model_mrp_production"/>-->
+        <field name="binding_view_types">list,form</field>
+        <field name="groups_id" eval="[(4, ref('mrp.group_mrp_manager'))]"/>
+    </record>
+
+    <menuitem
+        id="menu_daily_production_report"
+        name="Daily Production Report"
+        parent="mrp.menu_mrp_reporting"
+        action="action_daily_production_report_wizard"
+        sequence="2"
+        groups="mrp.group_mrp_manager"
+    />
+
+
+    <record id="action_production_planning_report_wizard" model="ir.actions.act_window">
+        <field name="name">Production Planning Actual</field>
+        <field name="res_model">production.planning.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+<!--        <field name="binding_model_id" ref="model_so_production_planning"/>-->
+        <field name="binding_view_types">list,form</field>
+        <field name="groups_id" eval="[(4, ref('mrp.group_mrp_manager'))]"/>
+    </record>
+
+    <menuitem
+        id="menu_production_planning_report"
+        name="Production Planning Actual Report"
+        parent="mrp.menu_mrp_reporting"
+        action="action_production_planning_report_wizard"
+        sequence="3"
+        groups="mrp.group_mrp_manager"
+    />
+</odoo>
+

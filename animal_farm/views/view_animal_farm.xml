@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_animal_list" model="ir.ui.view">
+        <field name="name">dairy.farm.animal.list</field>
+        <field name="model">dairy.farm.animal</field>
+        <field name="type">list</field>
+        <field name="arch" type="xml">
+            <list string="Animal List">
+                <field name="name"/>
+                <field name="animal_name"/>
+                <field name="animal_type_id"/>
+                <field name="breed"/>
+                <field name="color"/>
+                <field name="birth_date"/>
+                <field name="current_age"/>
+                <field name="weight_at_birth"/>
+                <field name="age_at_first_service"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_animal_form" model="ir.ui.view">
+        <field name="name">dairy.farm.animal.form</field>
+        <field name="model">dairy.farm.animal</field>
+        <field name="arch" type="xml">
+            <form string="Animal Form">
+                <header>
+                    <!--Remark Wizard Button -->
+                    <button name="action_open_remark_wizard"
+                            string="Add Remark"
+                            type="object"
+                            class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="animal_name"/>
+                            <field name="animal_type_id"/>
+                            <field name="breed"/>
+                            <field name="color"/>
+                            <field name="remarks"/>
+                        </group>
+                        <group>
+                            <field name="birth_date"/>
+                            <field name="current_age" readonly="1"/>
+                            <field name="weight_at_birth"/>
+                            <field name="age_at_first_service"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Daily Milk Sheet">
+                            <field name="milk_sheet_ids">
+                                <list editable="bottom">
+                                    <field name="animal_id"/>
+                                    <field name="start_date"/>
+                                    <field name="end_date"/>
+                                    <field name="am_total"/>
+                                    <field name="noon_total"/>
+                                    <field name="pm_total"/>
+                                    <field name="full_total"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Health">
+                            <field name="health_ids">
+                                <list editable="bottom">
+                                    <field name="date"/>
+                                    <field name="event_type"/>
+                                    <field name="diagnosis"/>
+                                    <field name="treatment"/>
+                                    <field name="vet_name"/>
+                                    <field name="cost"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Breeding">
+                        <field name="breeding_ids">
+                            <list editable="bottom">
+                                <field name="heat_date"/>
+                                <field name="breed_date"/>
+                                <field name="pregnancy_diagnosis_date"/>
+                                <field name="date_due_to_calve"/>
+                                <field name="calved_date"/>
+                                <field name="calving_notes"/>
+                                <field name="age_of_cow_at_calving"/>
+                            </list>
+                        </field>
+                        </page>
+                        <page string="Weight">
+                        <field name="weight_ids">
+                            <list editable="bottom">
+                                <field name="date_recorded"/>
+                                <field name="age"/>
+                                <field name="weight"/>
+                            </list>
+                        </field>
+                        </page>
+                        <page string="Other Info"/>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="view_animal_milk_sheet_list" model="ir.ui.view">
+        <field name="name">dairy.farm.animal.milk.sheet</field>
+        <field name="model">dairy.milk.sheet</field>
+        <field name="type">list</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="animal_id"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="am_total"/>
+                <field name="noon_total"/>
+                <field name="pm_total"/>
+                <field name="full_total"/>
+            </list>
+        </field>
+    </record>
+
+
+    <record id="view_animal_health_list" model="ir.ui.view">
+        <field name="name">dairy.farm.animal.health.list</field>
+        <field name="model">dairy.farm.animal.health</field>
+        <field name="type">list</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="animal_id"/>
+                <field name="date"/>
+                <field name="event_type"/>
+                <field name="vet_name"/>
+                <field name="diagnosis"/>
+                <field name="treatment"/>
+            </list>
+        </field>
+    </record>
+
+
+    <record id="view_animal_health_form" model="ir.ui.view">
+        <field name="name">dairy.farm.animal.health.form</field>
+        <field name="model">dairy.farm.animal.health</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="animal_id"/>
+                            <field name="date"/>
+                            <field name="event_type"/>
+                            <field name="vet_name"/>
+                            <field name="diagnosis"/>
+                        </group>
+
+                        <group>
+                            <field name="treatment"/>
+                            <field name="cost"/>
+                            <field name="user_id" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- views/breeding_record_views.xml -->
+    <record id="view_breeding_record_list" model="ir.ui.view">
+        <field name="name">breeding.record.list</field>
+        <field name="model">breeding.record</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="animal_id"/>
+                <field name="heat_date"/>
+                <field name="breed_date"/>
+                <field name="pregnancy_diagnosis_date"/>
+                <field name="date_due_to_calve"/>
+                <field name="calved_date"/>
+                <field name="calving_notes"/>
+                <field name="age_of_cow_at_calving"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_breeding_record_form" model="ir.ui.view">
+        <field name="name">breeding.record.form</field>
+        <field name="model">breeding.record</field>
+        <field name="arch" type="xml">
+            <form string="Breeding Record">
+                <sheet>
+                    <group>
+                        <field name="animal_id"/>
+                        <field name="heat_date"/>
+                        <field name="breed_date"/>
+                        <field name="pregnancy_diagnosis_date"/>
+                        <field name="date_due_to_calve"/>
+                        <field name="calved_date"/>
+                        <field name="calving_notes"/>
+                        <field name="age_of_cow_at_calving"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+<!-- views/animal_weight_views.xml -->
+    <record id="view_animal_weight_list" model="ir.ui.view">
+        <field name="name">animal.weight.list</field>
+        <field name="model">animal.weight</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="animal_id"/>
+                <field name="date_recorded"/>
+                <field name="age"/>
+                <field name="weight"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_animal_weight_form" model="ir.ui.view">
+        <field name="name">animal.weight.form</field>
+        <field name="model">animal.weight</field>
+        <field name="arch" type="xml">
+            <form string="Animal Weight Record">
+                <sheet>
+                    <group>
+                        <field name="animal_id"/>
+                        <field name="date_recorded"/>
+                        <field name="age"/>
+                        <field name="weight"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

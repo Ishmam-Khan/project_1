@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="ld_project_report_xlsx" model="ir.actions.report">
+        <field name="name">LD Delivery Schedule XLSX</field>
+        <field name="model">ld.report.wizard</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">sales_delivery_report.ld_delivery_schedule_xlsx_report</field>
+        <field name="report_file">sales_delivery_report.ld_delivery_schedule_xlsx_report</field>
+    </record>
+</odoo>

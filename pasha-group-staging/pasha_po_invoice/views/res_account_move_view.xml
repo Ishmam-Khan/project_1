@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Inherit the form view of account.move to add custom fields -->
+    <record id="view_move_form_inherit_custom" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.custom</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//form/header/button[@name='action_post'][1]" position="attributes">
+                <!-- invisible for custom approval -->
+                <attribute name="invisible">move_type == 'in_invoice' or state in ('draft','posted','cancelled')</attribute>
+            </xpath>
+
+            <xpath expr="//button[@name='action_post'][2]" position="attributes">
+                <attribute name="invisible">state in ('posted','cancelled') or move_type == 'in_invoice'</attribute>
+            </xpath>
+
+            <xpath expr="//header" position="inside">
+                <!-- Approve button -->
+                <button name="approve_invoice" type="object" string="Approve" class="oe_highlight"
+                        invisible="state in ('posted') or move_type != 'in_invoice' or not is_user_approver"/>
+                <button string="Send Back" name="send_back_note" type="object" class="oe_highlight"
+                        invisible="state in ('posted','cancel') or move_type != 'in_invoice' or not is_user_approver"/>
+
+                <field name="stage_id" widget="statusbar" invisible="move_type != 'in_invoice'"/>
+            </xpath>
+
+
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button string="Picking"
+                        name="action_view_pickings"
+                        type="object"
+                        class="oe_stat_button"
+                        invisible="pic_count == 0"
+                        icon="fa-credit-card">
+                    <field string="Picking Count" name="pic_count" widget="statinfo"/>
+                </button>
+            </xpath>
+
+            <xpath expr="//field[@name='ref']" position="after">
+                <field name="is_user_approver" invisible="1"/>
+                <field name="approval_config_id" invisible="1"/>
+                <field name="picking_ids" widget="many2many_tags" invisible="move_type != 'in_invoice'" readonly="1"
+                       force_save="1"/>
+            </xpath>
+
+            <!-- Add a new notebook page to display approval history -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Approval History" invisible="move_type != 'in_invoice'">
+                    <field name="invoice_approval_history_ids" readonly="1" force_save="1" create="false">
+                        <list>
+                            <field name="user_id"/>
+                            <field name="action_type"/>
+                            <field name="stage_id"/>
+                            <field name="date"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

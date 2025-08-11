@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <template id="report_gate_pass_template">
+            <t t-call="web.html_container">
+                <t t-call="web.basic_layout">
+                    <div class="page" style="padding: 20px; font-size: 14px; font-family: Arial, sans-serif;">
+                        <t t-foreach="docs" t-as="doc">
+                        <!-- Header -->
+                            <t t-set="has_serial_number" t-value="False"/>
+                            <t t-set="has_serial_number" t-value="doc.move_line_ids.mapped('lot_id')"
+                               groups="stock.group_lot_on_delivery_slip"/>
+
+
+                        <t t-set="company" t-value="docs.company_id"/>
+
+                        <div class="header" style="border: none;
+                             padding-bottom: 20px;">
+                            <div style="padding-bottom: 5px; margin-bottom: 10px;
+                                 margin: auto;">
+                                <div class="row pt-5">
+                                    <!-- Company Logo -->
+                                    <div class="col-2">
+                                        <img t-if="company.logo"
+                                             t-att-src="'data:image/png;base64,%s' % (company.logo.decode())"
+                                             style="height: 70px;"/>
+                                    </div>
+                                    <div class="col-10 text-center">
+                                        <span style="text-align: center; vertical-align: middle; font-weight: bold;"
+                                              class="h2">
+                                            <t t-esc="company.name"/>
+                                            <!-- Company Info -->
+                                            <div class="row pt-1" style="margin: auto">
+                                                <div class="text-center" style="font-size: 13px;">
+                                                    <!--                                            <p style="margin: 0; font-size: 13px;">-->
+                                                    <strong>Head Office:</strong>
+                                                    <t t-if="company.street">
+                                                        <t t-esc="company.street or ''"/>
+                                                    </t>
+                                                    <t t-if="company.street2">
+                                                        <t t-esc="company.street2"/>,
+                                                    </t>
+
+                                                    <t t-if="company.city">
+                                                        <br/>
+                                                        <t t-esc="company.city"/>,
+                                                    </t>
+
+                                                    <t t-if="company.state_id">
+                                                        <br/>
+                                                        <t t-esc="company.state_id.name"/>,
+                                                    </t>
+                                                    <t t-if="company.country_id">
+                                                        <t t-esc="company.country_id.name"/>
+                                                    </t>
+                                                </div>
+                                            </div>
+                                        </span>
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                            <!-- SALE and checkboxes section -->
+                            <table style="width: 100%; margin-top: 10px; border: 0px transparent !important;">
+                                <tr>
+                                    <!-- Checkboxes -->
+                                    <td style="vertical-align: top; width: 33%;">
+                                        <table style="border: 0px transparent !important;">
+                                            <tr>
+                                                <td>
+                                                    <div class="text-end">
+                                                        <div style="font-weight: bold;">SALE:
+                                                            <!--  <input type="checkbox" size="7"-->
+                                                            <!--  style="height: 22px;" checked="checked"/>-->
+                                                            <input type="text" name="sale" size="7"
+                                                                   style="height: 24px; font-size: 21px;
+                                                                       text-align: center; vertical-align: middle;
+                                                                        padding-top: 2px; line-height: 18px;"
+                                                                   value="&#10004;"/>
+                                                        </div>
+                                                        <div class="mt-2">
+                                                            <span style="font-weight: bold;">REPAIRING:</span>
+                                                            <input type="text" name="repairing" size="7"
+                                                                   style="height: 24px; font-size: 21px;
+                                                                       text-align: center; vertical-align: middle;
+                                                                        padding-top: 2px; line-height: 18px;"/>
+                                                        </div>
+                                                        <div class="mt-2">
+                                                            <span style="font-weight: bold;">BACKUP:</span>
+                                                            <input type="text" name="backup" size="7"
+                                                                   style="height: 24px; font-size: 21px;
+                                                                       text-align: center; vertical-align: middle;
+                                                                        padding-top: 2px; line-height: 18px;"/>
+                                                        </div>
+                                                        <div class="mt-2">
+                                                            <span style="font-weight: bold;">RETURNABLE:</span>
+                                                            <input type="text" name="returnable" size="7"
+                                                                   style="height: 24px; font-size: 21px;
+                                                                       text-align: center; vertical-align: middle;
+                                                                        padding-top: 2px; line-height: 18px;"/>
+                                                        </div>
+                                                        <div class="mt-2">
+                                                            <span style="font-weight: bold;">NON RETURNABLE:</span>
+                                                            <input type="text" name="non_refundable" size="7"
+                                                                   style="height: 24px; font-size: 21px;
+                                                                       text-align: center; vertical-align: middle;
+                                                                        padding-top: 2px; line-height: 18px;"/>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                    <td style="vertical-align: middle; text-align: center;">
+                                        <div style="text-align: center; margin-top: 5px;
+                                                border: 2px solid black;
+                                                border-radius: 6px;
+                                                background-color: #f5f5f5;
+                                                display: inline-block;
+                                                padding: 5px 20px;">
+                                            <h2 style="margin: 0;">GATE PASS</h2>
+                                        </div>
+                                        <!-- Challan/Invoice section -->
+                                        <div style="margin-top: 25px;">
+                                            <strong>Challan / Invoice / Repair Memo / Purchase Reg. No.</strong>
+                                        </div>
+                                    </td>
+
+
+                                    <!-- Date (Right aligned) -->
+                                    <td style="text-align: right; white-space: nowrap;">
+                                        <div>
+                                            <strong>Serial No.:</strong>
+                                            <strong>
+                                                <t t-esc="doc.name"/>
+                                            </strong>
+                                        </div>
+                                        <div style="margin-top: 15px;">
+                                            <strong>Date:</strong>
+                                            <span style="border: 1px solid grey; padding: 9px 15px 5px 15px;"
+                                                  class="ms-3 text-center">
+                                                <span t-esc="doc.scheduled_date.strftime('%d-%m-%y') if doc.scheduled_date else ''"/>
+                                            </span>
+                                        </div>
+
+                                        <!-- Chalan no input box-->
+                                        <div style="margin-top: 28px;">
+                                            <input type="text" size="11" style="height: 30px;"/>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Name & Address -->
+                            <div style="margin-top: 10px;">
+                                <p>
+                                    <strong>Name:</strong>
+                                    <span t-esc="doc.partner_id.name"/>
+                                </p>
+                                <p>
+                                    <strong>Address:</strong>
+                                    <t t-if="doc.partner_id.street">
+                                        <t t-esc="doc.partner_id.street"/>
+                                    </t>
+                                    <t t-if="doc.partner_id.city">,
+                                        <t t-esc="doc.partner_id.city"/>
+                                    </t>
+                                    <t t-if="doc.partner_id.state_id">,
+                                        <t t-esc="doc.partner_id.state_id.name"/>
+                                    </t>
+                                </p>
+                            </div>
+
+                            <!-- Goods Table -->
+
+
+                            <!-- Product Table Section -->
+                            <table style="width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 16px;"
+                                   border="1">
+                                <thead>
+                                    <tr class="text-start">
+                                        <th style="width: 20%; padding: 8px;" class="text-center">SL.No</th>
+                                        <th style="width: 20%; padding: 8px;" class="text-center">Description of Goods</th>
+                                        <th style="width: 20%; padding: 8px;" class="text-center">Quantity</th>
+                                        <th style="width: 20%;" class="px-2 text-center" >Purpose</th>
+
+                                        <th style="width: 20%; padding: 8px;" class="text-center">Remarks</th>
+                                    </tr>
+                                </thead>
+
+                                <!--     for   has_serial_number   -->
+                                <t t-if="doc.move_line_ids and doc.state!='done'">
+                                    <tbody>
+                                        <t t-set="sl_no" t-value="1"/>
+                                        <t t-set="lines"
+                                           t-value="doc.move_ids.filtered(lambda x: x.product_uom_qty)"/>
+                                        <t t-foreach="lines" t-as="line">
+                                            <tr>
+                                                <td class="px-2">
+                                                    <t t-esc="sl_no"/>
+                                                    <t t-set="sl_no" t-value="sl_no + 1"/>
+                                                </td>
+                                                <td class="px-2">
+                                                    <t t-esc="line.product_id.display_name"/>
+                                                    <!--                                    <t t-if="line.lot_id">- -->
+                                                    <!--                                        <t t-esc="line.lot_id.name"/>-->
+                                                    <!--                                    </t>-->
+                                                </td>
+                                                <td style="text-align: right;" class="px-2">
+                                                    <t t-esc="line.quantity"/>
+                                                </td>
+                                                <td class="px-2"></td>
+                                                <td class="px-2">
+                                                    <t t-esc="line.picking_id.remarks or ''"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </t>
+                            </table>
+
+
+                            <!--  for merged product line(updating....)     -->
+                            <t t-if="not has_serial_number">
+                                <!--                                    <div>-->
+                                <!--                                    <h4>... Merged Serial Product line ...</h4>-->
+                                <t t-set="aggregated_lines"
+                                   t-value="doc.move_line_ids._get_aggregated_product_quantities()"/>
+                                <!--                                    <t t-call="stock.stock_report_delivery_aggregated_move_lines"/>-->
+
+                                <!--  custom table[needed future modification](below)-->
+                                <!--                                    <table class="table table-borderless mt48"-->
+                                <table class="table"
+                                       t-if="doc.move_line_ids and doc.state=='done'"
+                                       name="">
+
+                                    <t t-set="sl_no" t-value="1"/>
+
+                                    <t t-set="aggregated_lines"
+                                       t-value="doc.move_line_ids._get_aggregated_product_quantities()"/>
+
+
+                                    <tr t-foreach="aggregated_lines" t-as="line">
+                                        <td class="" style="width: 20%">
+                                            <t t-esc="sl_no"/>
+                                            <t t-set="sl_no" t-value="sl_no + 1"/>
+                                        </td>
+
+                                        <td class="" style="width: 20%">
+                                            <span t-esc="aggregated_lines[line]['name']"/>
+                                            <p t-if="aggregated_lines[line]['description']">
+                                                <span t-esc="aggregated_lines[line]['description']"
+                                                      t-options="{'widget': 'text'}"/>
+                                            </p>
+                                        </td>
+
+                                        <td class="text-center" style="width: 20%"
+                                            name="move_line_aggregated_quantity">
+                                            <t t-if="aggregated_lines[line]['quantity']">
+                                                <span t-esc="aggregated_lines[line]['quantity']"
+                                                      t-options="{'widget': 'float', 'decimal_precision': 'Product Unit of Measure'}"/>
+                                                <span t-esc="aggregated_lines[line]['product_uom'].name"/>
+                                                <span t-if="aggregated_lines[line]['packaging'].name">
+                                                    (
+                                                    <span t-out="aggregated_lines[line]['packaging_quantity']"
+                                                          t-options='{"widget": "integer"}'/>
+                                                    <span t-out="aggregated_lines[line]['packaging'].name"/>
+                                                    )
+                                                </span>
+                                            </t>
+                                        </td>
+                                        <td class="px-2" style="width: 20%"></td>
+
+                                        <td class="text-center" style="width: 20%"
+                                            name="move_line_aggregated_qty_ordered">
+                                            <!--                                                    <span t-esc="aggregated_lines[line]['qty_ordered']"-->
+                                            <!--                                                          t-options="{'widget': 'float', 'decimal_precision': 'Product Unit of Measure'}"/>-->
+                                            <!--                                                    <span t-esc="aggregated_lines[line]['product_uom'].name"/>-->
+                                            <!--                                                    <span t-if="aggregated_lines[line]['packaging'].name">-->
+                                            <!--                                                        (-->
+                                            <!--                                                        <span t-out="aggregated_lines[line]['packaging_qty']"-->
+                                            <!--                                                              t-options='{"widget": "integer"}'/>-->
+                                            <!--                                                        <span t-out="aggregated_lines[line]['packaging'].name"/>)-->
+                                            <!--                                                    </span>-->
+                                        </td>
+                                    </tr>
+                                </table>
+                                <!--                                    </div>-->
+                            </t>
+                            <!--  for merged product line(updating....)[end]     -->
+
+                        <!-- Signature Footer Section(Pasha) -->
+                        <div style="margin-top: 60px;">
+                            <table style="width: 100%;  border: 0px transparent !important;">
+                                <tr>
+                                    <td style="text-align: left; width: 33%;">
+                                        <p style="margin-bottom: 8px;">_________________________</p>
+                                        <p>RECEIVED BY</p>
+                                    </td>
+                                    <td style="text-align: center; width: 34%;">
+                                        <p style="margin-bottom: 8px;">_________________________</p>
+                                        <p>AUTHORIZED SIGNATURE</p>
+                                    </td>
+                                    <td style="text-align: right; width: 33%;">
+                                        <p style="margin-bottom: 8px;">_________________________</p>
+                                        <p>APPROVED BY</p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                    </div>
+                </t>
+            </div>
+        </t>
+    </t>
+</template>
+
+<record id="paperformat_gate_pass_custom" model="report.paperformat">
+<field name="name">A4</field>
+<field name="default" eval="True"/>
+<field name="format">A4</field>
+<field name="page_height">0</field>
+<field name="page_width">0</field>
+<field name="orientation">Portrait</field>
+<field name="margin_top">52</field>
+<field name="margin_bottom">32</field>
+<field name="margin_left">12</field>
+<field name="margin_right">8</field>
+<field name="header_line" eval="False"/>
+<field name="header_spacing">52</field>
+<field name="dpi">90</field>
+<!--            <field name="css_margins" eval="True" />-->
+</record>
+
+<record id="action_report_gate_pass" model="ir.actions.report">
+<field name="name">Delivery Gate Pass</field>
+<field name="model">stock.picking</field>
+<field name="report_type">qweb-pdf</field>
+<field name="report_name">pasha_delivery_chalan.report_gate_pass_template</field>
+<field name="report_file">pasha_delivery_chalan.report_gate_pass_template</field>
+<field name="paperformat_id" ref="pasha_delivery_chalan.paperformat_gate_pass_custom"/>
+<field name="binding_model_id" ref="stock.model_stock_picking"/>
+<field name="print_report_name">'GatePass - %s' % (object.name)</field>
+</record>
+        </data>
+        </odoo>

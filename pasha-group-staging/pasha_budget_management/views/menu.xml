@@ -1,0 +1,51 @@
+<odoo>
+    <!-- Actions with domain and context -->
+    <record id="action_budget_project" model="ir.actions.act_window">
+        <field name="name">Budget</field>
+        <field name="res_model">budget.management</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('budget_type','=','project')]</field>
+        <field name="context">{'default_budget_type': 'project'}</field>
+    </record>
+
+    <record id="action_budget_costing" model="ir.actions.act_window">
+        <field name="name">Costing</field>
+        <field name="res_model">budget.management</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('budget_type','=','product')]</field>
+        <field name="context">{'default_budget_type': 'product'}</field>
+    </record>
+
+    <!-- Single App Root Menu -->
+    <menuitem id="menu_budget_management_root"
+              name="Budget"
+              sequence="2"
+              web_icon="pasha_budget_management,static/description/icon.png"/>
+
+    <!-- Two submenus under app -->
+    <menuitem id="menu_budget_project"
+              name="Budget"
+              parent="menu_budget_management_root"
+              action="action_budget_project"
+              sequence="1"/>
+
+    <menuitem id="menu_budget_costing"
+              name="Costing"
+              parent="menu_budget_management_root"
+              action="action_budget_costing"
+              sequence="2"/>
+
+    <menuitem id="menu_budget_cost_report" name="Reports" parent="menu_budget_management_root"/>
+    <menuitem id="menu_actual_cost_report" name="Material Costs" parent="menu_budget_cost_report" action="action_actual_cost_print_report_wizard"/>
+    <menuitem id="menu_budgeted_report" name="Budget Report" parent="menu_budget_cost_report" action="action_budget_report_wizard"/>
+    <menuitem id="menu_costing_config" name="Configuration" parent="menu_budget_management_root" sequence="10"/>
+    <menuitem id="menu_budget_costing_type" name="Budget Costing Types"
+              parent="menu_costing_config"
+              action="action_budget_costing_type" sequence="10"/>
+
+    <menuitem id="menu_budget_cost_report" name="Reports" parent="menu_budget_management_root"/>
+    <menuitem id="menu_costing_report" name="Costing Reports" parent="menu_budget_cost_report" action="action_costing_print_report_wizard"/>
+
+
+
+</odoo>

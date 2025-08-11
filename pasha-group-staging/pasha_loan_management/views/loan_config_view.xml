@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="loan_config_view_pasha" model="ir.ui.view">
+        <field name="name">Loan Configuration Form</field>
+        <field name="model">loan.configuration</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="loan_type" required="1"/>
+                            <field name="interest_rate" required="1"/>
+                            <field name="overdue_rate"/>
+                            <field name="payment_type" required="1"/>
+                        </group>
+
+                        <group>
+                            <field name="bank_id" options="{'no_create': True, 'no_create_edit': True}"/>
+                            <field name="limit"/>
+                            <field name="liability_account_id" options="{'no_create': True, 'no_create_edit': True}"
+                                   required="1" domain="[('company_ids', 'in', company_id), ('account_type', '=', 'liability_payable')]"/>
+                            <field name="bank_interest_account_id" required="1"
+                                   options="{'no_create': True, 'no_create_edit': True}"
+                            domain="[('company_ids', 'in', company_id), ('account_type', '=', 'expense')]"/>
+                            <field name="company_id" readonly="1" force_save="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="loan_config_view_pasha_list" model="ir.ui.view">
+        <field name="name">Loan Configuration List</field>
+        <field name="model">loan.configuration</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="loan_type"/>
+                <field name="interest_rate"/>
+                <field name="overdue_rate"/>
+                <field name="payment_type"/>
+                <field name="bank_id"/>
+                <field name="limit"/>
+                <field name="liability_account_id"/>
+                <field name="bank_interest_account_id"/>
+                <field name="company_id"/>
+            </list>
+        </field>
+    </record>
+
+
+    <record id="loan_config_action" model="ir.actions.act_window">
+        <field name="name">Loan Configuration</field>
+        <field name="res_model">loan.configuration</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new Loan
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="root_config_menu"
+              name="Configuration"
+              parent="pasha_loan_management.root_loan_menu"
+              groups="pasha_loan_management.loan_configuration"
+              sequence="40"/>
+
+    <menuitem id="loan_config_menu"
+              name="Loan Configuration"
+              action="loan_config_action"
+              parent="pasha_loan_management.root_config_menu"
+              groups="pasha_loan_management.loan_configuration"
+              sequence="10"/>
+</odoo>

@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_production_planning_report_wizard,production.planning.report.wizard,model_production_planning_report_wizard,base.group_user,1,0,0,0
+access_production_planning_report_wizard_mrp,production.planning.report.wizard,model_production_planning_report_wizard,mrp.group_mrp_manager,1,1,1,0
+
+access_daily_production_report_wizard,production.planning.report.wizard,model_daily_production_report_wizard,base.group_user,1,0,0,0
+access_daily_production_report_wizard_mrp,production.planning.report.wizard,model_daily_production_report_wizard,mrp.group_mrp_manager,1,1,1,0
+
+access_production_planning_print_report_wizard,access_production_planning_print_report_wizard,pasha_production_report.model_production_planning_print_report_wizard,base.group_user,1,1,1,1

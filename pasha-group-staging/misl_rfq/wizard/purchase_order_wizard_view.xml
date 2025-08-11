@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="purchase_order_wizard" model="ir.ui.view">
+            <field name="name">Purchase Order Wizard</field>
+            <field name="model">purchase.order.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="cs_id" readonly="1" force_save="1"/>
+                            <field name="company_id" readonly="1" force_save="1"/>
+                            <field name="purchase_payment_type" readonly="is_pp_type_change == False" force_save="1"/>
+                            <field name="is_pp_type_change" invisible="1"/>
+                        </group>
+                        <notebook>
+                            <page string="CS Lines">
+                                <field name="cs_line_ids">
+                                    <list editable="bottom" create="false" edit="false" no_open="true">
+                                        <field name="rfq_id" readonly="1" force_save="1"/>
+                                        <field name="requisition_master_ids" widget="many2many_tags" readonly="1" force_save="1"/>
+                                        <field name="quotation_order_id" readonly="1" force_save="1"/>
+                                        <field name="partner_id" readonly="1" force_save="1"/>
+                                        <field name="total_price" readonly="1" force_save="1"/>
+<!--                                        <field name="status" widget="badge" decoration-success="status == 'chosen'" readonly="1" force_save="1"/>-->
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <footer>
+                        <button name="generate_po"
+                                string="Generate PO"
+                                type="object"
+                                class="btn-primary"
+                        />
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="view_sales_delivery_report_wizard_form" model="ir.ui.view">
+            <field name="name">sales.delivery.report.wizard.form</field>
+            <field name="model">sales.delivery.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Sales Delivery Report Wizard">
+                    <group>
+                        <group>
+                                                    <field name="from_date" required="1"/>
+                                                    <field name="to_date" required="1"/>
+                            <field name="company_id" options="{'no_create': True}"/>
+<!--                            <field name="year_ids" widget="many2many_tags" domain="[('company_id', '=', company_id)]"-->
+<!--                                   options="{'no_create': True}"/>-->
+                        </group>
+                        <group>
+                            <field name="product_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="project_ids" options="{'no_create': True}"
+                                   domain="[('company_id', '=', company_id)]" widget="many2many_tags" invisible="1"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <!--                            <button name="preview_pdf_report" string="Preview Report" type="object"-->
+                        <!--                                    class="btn-secondary"/>-->
+                        <button name="download_excel_action" type="object"
+                                string="Download XLSX Report" class="btn-primary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_sales_delivery_report_wizard" model="ir.actions.act_window">
+            <field name="name">Sales Delivery Report Wizard</field>
+            <field name="res_model">sales.delivery.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_sales_delivery_report_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!--        <menuitem name="Sales Delivery" id="sale_delivery_report_ico_menu" sequence="1"-->
+        <!--                  web_icon="sales_delivery_report,static/description/icon.png"/>-->
+
+        <!--        <menuitem name="Reporting" id="inherited_menu_reporting_sale_reporting"-->
+        <!--                  parent="sales_delivery_report.sale_delivery_report_ico_menu"-->
+        <!--                  action="action_sales_delivery_report_wizard"-->
+        <!--                  sequence="10"/>-->
+        <menuitem name="Sale Delivery Report" id="inherited_menu_sale_reporting"
+                  parent="sale.menu_sale_report"
+                  action="sales_delivery_report.action_sales_delivery_report_wizard"
+                  sequence="20"/>
+    </data>
+</odoo>

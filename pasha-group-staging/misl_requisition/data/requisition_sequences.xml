@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <record id="seq_requi_master" model="ir.sequence">
+            <field name="name">Requisition Master Sequence</field>
+            <field name="code">requisition.master</field>
+            <field name="prefix">SR/%(year)s/%(month)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!--  Purchase Sequence -->
+        <record id="seq_requi_master_to_purchase" model="ir.sequence">
+            <field name="name">Requisition Purchase Sequence</field>
+            <field name="code">requisition.master.purchase</field>
+            <field name="prefix">PR/%(year)s/%(month)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Inventory Sequence-->
+        <record id="seq_requi_master_to_inventory" model="ir.sequence">
+            <field name="name">Requisition Inventory Sequence</field>
+            <field name="code">requisition.master.inventory</field>
+            <field name="prefix">INV/%(year)s/%(month)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_requi_line" model="ir.sequence">
+            <field name="name">Requisition Line Sequence</field>
+            <field name="code">requisition.line</field>
+            <field name="prefix">RqL-</field>
+            <field name="padding">7</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+<!--        <record id="misl_money_requisition_record_rule_admin" model="ir.rule">-->
+<!--            <field name="name">Requisition Supervisor Rule</field>-->
+<!--            <field name="model_id" ref="misl_money_requisition.model_money_requisition"/>-->
+<!--            <field name="domain_force">['&amp;', '|', ('initiator_id', '=', user.id),-->
+<!--                ('employee_id.user_id', '=', user.id),-->
+<!--                ('employee_id.parent_id.user_id', '=', user.id)-->
+<!--                ]-->
+<!--            </field>-->
+<!--            <field name="groups" eval="[(4, ref('misl_requisition.misl_requisition_supervisor'))]"/>-->
+<!--        </record>-->
+
+
+        <!--        <record id="misl_money_requisition_record_rule_admin" model="ir.rule">-->
+        <!--            <field name="name">Money Requisition Admin Rule</field>-->
+        <!--            <field name="model_id" ref="misl_money_requisition.model_money_requisition"/>-->
+        <!--            <field name="domain_force">[(1, '=', 1)]</field>-->
+        <!--            <field name="groups" eval="[(4, ref('misl_requisition.misl_requisition_admin'))]"/>-->
+        <!--        </record>-->
+    </data>
+</odoo>

@@ -1,0 +1,11 @@
+<odoo>
+    <record id="action_report_stock_picking" model="ir.actions.report">
+        <field name="name">Delivery Chalan</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">pasha_delivery_chalan.report_delivery_chalan_template</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+    </record>
+</odoo>
+
+

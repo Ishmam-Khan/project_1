@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sales_lead_stage_search" model="ir.ui.view">
+        <field name="name">Sales Stage Search</field>
+        <field name="model">sales.stage</field>
+        <field name="arch" type="xml">
+            <search string="Stage Search">
+                <field name="name"/>
+                <field name="sequence"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- STAGES LIST VIEW + MUTI_EDIT -->
+    <record id="sales_stage_tree" model="ir.ui.view">
+        <field name="name">sales.stage.list</field>
+        <field name="model">sales.stage</field>
+        <field name="arch" type="xml">
+            <list string="Stages" multi_edit="1">
+                <field name="sequence" widget="handle"/>
+                <field name="name" readonly="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sales_stage_form" model="ir.ui.view">
+        <field name="name">sales.stage.form</field>
+        <field name="model">sales.stage</field>
+        <field name="priority" eval="1"/>
+        <field name="arch" type="xml">
+            <form string="Stage">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Negotiation"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="is_costing"/>
+                            <field name="is_offering"/>
+                            <field name="is_negotiation"/>
+                            <field name="user_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <separator string="Requirements"/>
+                    <field name="requirements" nolabel="1"
+                           placeholder="Give your team the requirements to move an opportunity to this stage."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="sales_stage_action" model="ir.actions.act_window">
+        <field name="name">Stages</field>
+        <field name="res_model">sales.stage</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Set a new stage in your opportunity pipeline
+            </p>
+            <p>
+                Stages allow salespersons to easily track how a specific opportunity
+                is positioned in the sales cycle.
+            </p>
+        </field>
+    </record>
+
+    <!--    private_sales_action -->
+    <record id="private_sales_action" model="ir.actions.act_window">
+        <field name="name">Private Sale</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{"default_is_private_sale": True}</field>
+        <field name="domain">[("is_private_sale", "=", True)]</field>
+    </record>
+
+    <!-- Add menuitem for Stages -->
+    <menuitem id="menu_sale_stage"
+              name="Stages"
+              parent="sale.menu_sales_config"
+              action="sales_stage_action"
+              sequence="100" groups="base.group_no_one"/>
+
+    <!--    private sales -->
+    <menuitem id="menu_private_sale"
+              name="Private Sales" groups="sales_team.group_sale_salesman"
+              parent="sale.sale_order_menu"
+              action="private_sales_action"
+              sequence="100"/>
+
+</odoo>

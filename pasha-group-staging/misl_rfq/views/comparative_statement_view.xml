@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_comparative_statement_form" model="ir.ui.view">
+        <field name="name">comparative.statement.form</field>
+        <field name="model">comparative.statement</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve_stage" type="object" string="Approve" class="btn-success"
+                            invisible="state in ('cancel', 'approved')"/>
+                    <button name="button_sent_back" type="object" string="Sent Back" class="btn-info"
+                            invisible="state in ('cancel', 'approved')"/>
+                    <button name="button_cancel" type="object" string="Cancel" class="btn-danger"
+                            invisible="state in ('cancel', 'approved')"/>
+                    <button name="action_compare_quotation_lines" type="object" string="Compare &amp; Choose Vendor"
+                            class="btn-info"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approval_pending,approved"/>
+                    <field name="approval_stage_id" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <field name="purchase_order_id" invisible="True"/>
+                        <button name="button_view_purchase_order" type="object" class="oe_stat_button" icon="fa-eye"
+                                invisible="purchase_order_id == False">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">View Purchase Order</span>
+                            </div>
+                        </button>
+                        <button name="button_view_purchase_requisition" type="object" class="oe_stat_button" icon="fa-eye"
+                                invisible="state != 'approved'"> Purchase Requisition
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="General Information">
+                            <field name="date" readonly="state == 'approved'" force_save="1"/>
+                            <field name="user_id" readonly="state == 'approved'" force_save="1"/>
+                            <field name="company_id" readonly="state == 'approved'" force_save="1"/>
+                            <field name="rfq_id" readonly="1" force_save="1"/>
+                            <field name="approval_config_id" invisible="1"/>
+                            <field name="quotation_chosen" invisible="True"/>
+                        </group>
+                        <group string="Lowest Bid">
+                            <field name="requisition_master_ids" string="Purchase Requisitions" widget="many2many_tags" readonly="1" force_save="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Comparative Statement Lines" name="comparative_statement">
+                            <field name="cs_line_ids" mode="list" readonly="True">
+                                <list edit="false" delete="false" create="false">
+                                    <field name="rfq_id"/>
+                                    <field name="requisition_master_ids" string="Purchase Requisition" widget="many2many_tags"/>
+                                    <field name="quotation_order_id"/>
+                                    <field name="partner_id"/>
+                                    <field name="total_price"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="CS Product Lines" name="cs_product_line">
+                            <field name="cs_product_line_ids" readonly="true" force_save="1">
+                                <list>
+                                    <field name="rfq_id" column_invisible="1"/>
+                                    <field name="pr_id" column_invisible="1"/>
+                                    <field name="pr_line_id" column_invisible="1"/>
+                                    <field name="product_id"/>
+                                    <field name="product_uom_qty"/>
+                                    <field name="uom_id"/>
+                                    <field name="unit_price"/>
+                                    <field name="price_subtotal"/>
+                                    <field name="selected_partner_id"/>
+                                    <field name="lowest_bidding_price"/>
+                                    <field name="lowest_bidder_id"/>
+                                    <field name="status"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Approval History" name="approval_history">
+                            <field name="approval_history_line_ids" readonly="true" force_save="1">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="stage_id"/>
+                                    <field name="user_id"/>
+                                    <field name="action_type"/>
+                                    <field name="note"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_comparative_statement_list" model="ir.ui.view">
+        <field name="name">comparative.statement.list</field>
+        <field name="model">comparative.statement</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'approved'" decoration-danger="state == 'cancel'"
+                  decoration-info="state == 'draft'" decoration-warning="state == 'approval_pending'" delete="false">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="company_id"/>
+                <field name="user_id"/>
+                <field name="rfq_id"/>
+                <field name="state"/>
+                <field name="approval_stage_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_comparative_statement" model="ir.actions.act_window">
+        <field name="name">Comparative Statement</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">comparative.statement</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!--    Menu-->
+    <menuitem id="comparative_statement_menu" name="Comparative Statement" action="action_comparative_statement"
+              parent="misl_rfq.root_rfq_menu" sequence="2" groups="misl_rfq.rfq_admin"/>
+</odoo>

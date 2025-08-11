@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+pasha_access_sent_back_wizard_invoice,pasha_access_sent_back_wizard_invoice,pasha_po_invoice.model_sent_back_wizard_invoice,base.group_user,1,1,1,1
+pasha_access_invoice_approval_history,pasha_access_invoice_approval_history,pasha_po_invoice.model_invoice_approval_history,base.group_user,1,1,1,1

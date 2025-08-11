@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data>
+          <!--        inherited project for embedding actions of Store requisitions -->
+            <record id="action_store_requisition_to_project_embed_inherit" model="ir.embedded.actions">
+            <field name="parent_res_model">project.project</field>
+            <field name="sequence">90</field>
+            <field name="name">Store Requisitions</field>
+            <field name="parent_action_id" ref="project.act_project_project_2_project_task_all"/>
+            <field name="python_method">action_view_store_requisitions</field>
+            <field name="groups_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+            <record id="action_purchase_requisition_to_project_embed_inherit" model="ir.embedded.actions">
+            <field name="parent_res_model">project.project</field>
+            <field name="sequence">90</field>
+            <field name="name">Purchase Requisitions</field>
+            <field name="parent_action_id" ref="project.act_project_project_2_project_task_all"/>
+            <field name="python_method">action_view_purchase_requisitions</field>
+            <field name="groups_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+            <record id="action_inventory_requisition_to_project_embed_inherit" model="ir.embedded.actions">
+            <field name="parent_res_model">project.project</field>
+            <field name="sequence">90</field>
+            <field name="name">Inventory Requisitions</field>
+            <field name="parent_action_id" ref="project.act_project_project_2_project_task_all"/>
+            <field name="python_method">action_view_inventory_requisitions</field>
+            <field name="groups_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+    </data>
+</odoo>

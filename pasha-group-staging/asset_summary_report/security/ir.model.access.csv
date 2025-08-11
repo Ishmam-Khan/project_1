@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+asset_summary_report.access_asset_summary_report_wizard,access_asset_summary_report_wizard,asset_summary_report.model_asset_summary_report_wizard,base.group_user,1,1,1,1

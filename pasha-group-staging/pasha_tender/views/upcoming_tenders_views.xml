@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="upcoming_tender_form_view" model="ir.ui.view">
+            <field name="name">UpComing Tenders</field>
+            <field name="model">upcoming.tender</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_create_floating_tender"
+                                string="Create Tender Floating" type="object"
+                            class="oe_highlight"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button class="oe_stat_button" name="action_view_tender_floating" type="object"
+                                    icon="fa-handshake-o" invisible="not floating_tender_ids"> Tender Floating
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="company_id"/>
+                                <field name="floating_tender_ids" widget="many2many_tags" invisible="1"/>
+                                <field name="bid_package_no"/>
+                                <field name="submission_datetime"/>
+                                <field name="description"/>
+                                <field name="product_id"/>
+                                <field name="quantity"/>
+                                <field name="bg_amount"/>
+                                <field name="uom_id"/>
+                            </group>
+                            <group>
+                                <field name="tender_list_id"/>
+                                <field name="source_of_fund"/>
+                                <field name="estimated_unit_price"/>
+                                <field name="estimated_total_price"/>
+                                <field name="pre_bid_meeting_datetime"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="upcoming_tender_list_view" model="ir.ui.view">
+            <field name="name">UpComing Tenders</field>
+            <field name="model">upcoming.tender</field>
+            <field name="arch" type="xml">
+                <list string="ModelTitle">
+                    <field name="name"/>
+                    <field name="bid_package_no"/>
+                    <field name="submission_datetime"/>
+                    <field name="description"/>
+                    <field name="quantity"/>
+                    <field name="bg_amount"/>
+                    <field name="source_of_fund"/>
+                    <field name="estimated_unit_price"/>
+                    <field name="estimated_total_price"/>
+                    <field name="pre_bid_meeting_datetime"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="upcoming_tender_search" model="ir.ui.view">
+            <field name="name">UpComing Tenders</field>
+            <field name="model">upcoming.tender</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="bid_package_no"/>
+                    <field name="submission_datetime"/>
+                    <field name="source_of_fund"/>
+                    <group expand="1" string="Group By">
+                        <filter name="name" domain="[]" context="{'group_by':'name'}"/>
+                        <filter name="bid_package_no" domain="[]" context="{'group_by':'bid_package_no'}"/>
+                        <filter name="source_of_fund" domain="[]" context="{'group_by':'source_of_fund'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="upcoming_tender_action" model="ir.actions.act_window">
+            <field name="name">UpComing Tenders</field>
+            <field name="res_model">upcoming.tender</field>
+            <field name="view_mode">list,form,search</field>
+        </record>
+
+        <menuitem name="UpComing Tender" id="upcoming_tenders_menu" parent="pasha_tender.tender_list_root"
+                  action="upcoming_tender_action" sequence="2" groups="pasha_tender.tender_admin"/>
+    </data>
+</odoo>

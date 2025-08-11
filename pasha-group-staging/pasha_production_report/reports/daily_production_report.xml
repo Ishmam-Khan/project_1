@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_daily_production">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="text-center mb-3">Daily Production Report</h2>
+
+                        <div t-if="report_data">
+                            <t t-foreach="report_data" t-as="plan">
+                                <t t-if="plan['lines']">
+                                    <div class="mb-4">
+                                        <hr class="mb-2"/>
+
+                                        <div class="d-flex justify-content-between mb-3 px-1">
+                                            <div>
+                                                <span class="fw-bold">Plan:</span>
+                                                <span t-esc="plan['name']"/>
+                                            </div>
+                                            <div>
+                                                <span class="fw-bold">Sales Order:</span>
+                                                <span t-esc="plan['sale_order']"/>
+                                            </div>
+                                            <div>
+                                                <span class="fw-bold">Plan Date:</span>
+                                                <span t-esc="plan['date']"/>
+                                            </div>
+                                        </div>
+
+                                        <table class="table table-bordered" style="width: 100%; border-collapse: collapse; border: 1px solid black;">
+                                            <thead>
+                                                <tr>
+                                                    <th class="px-2 py-1" style="border: 1px solid black;">Manufacturing Order</th>
+                                                    <th class="px-2 py-1" style="border: 1px solid black;">Date</th>
+                                                    <th class="px-2 py-1 text-end" style="border: 1px solid black;">Quantity</th>
+                                                    <th class="px-2 py-1" style="border: 1px solid black;">Remarks</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-set="total_quantity" t-value="0"/>
+                                                <t t-foreach="plan['lines']" t-as="line">
+                                                    <tr>
+                                                        <td class="px-2 py-1" style="border: 1px solid black;">
+                                                            <span class="fw-normal" t-esc="line['mrp']"/>
+                                                        </td>
+                                                        <td class="px-2 py-1" style="border: 1px solid black;">
+                                                            <span class="fw-normal" t-esc="line['date']"/>
+                                                        </td>
+                                                        <td class="px-2 py-1 text-end" style="border: 1px solid black;">
+                                                            <span class="fw-normal" t-esc="line['quantity']"/>
+                                                            <t t-set="total_quantity" t-value="total_quantity + line['quantity']"/>
+                                                        </td>
+                                                        <td class="px-2 py-1" style="border: 1px solid black;">
+                                                            <span class="fw-normal" t-esc="line['remarks']"/>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+
+                                                <tr t-if="plan['lines']">
+                                                    <td colspan="2" class="fw-bold text-end px-2 py-1" style="border: 1px solid black;">Total Quantity</td>
+                                                    <td class="fw-bold text-end px-2 py-1" style="border: 1px solid black;">
+                                                        <t t-esc="total_quantity"/>
+                                                    </td>
+                                                    <td style="border: 1px solid black;"></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </t>
+                            </t>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

@@ -1,0 +1,196 @@
+<odoo>
+    <data>
+
+        <!-- 1A. PDF Layout with Sl. No. and Total -->
+        <template id="report_money_requisition_document">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.external_layout">
+                        <style>
+                            .signature-table {
+                            width: 100%;
+                            margin-top: 130px;
+                            border: 0px transparent !important;
+                            }
+                            .signature-table td {
+                            border: none;
+                            text-align: center;
+                            vertical-align: bottom;
+                            padding: 0 5px;
+                            }
+                            .signature-line {
+                            display: block;
+                            border-top: 1px solid #000;
+                            width: 80%;
+                            margin: 0 auto;
+                            }
+
+                        </style>
+                        <div class="page">
+                            <div class="row pb-2">
+                                <div class="col-6">
+                                    <h5>SL No.:
+                                        <t t-esc="o.name"/>
+                                    </h5>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <h5 class="text-end">Priority Level:
+                                        <t t-esc="dict(o.fields_get(allfields=['priority'])['priority']['selection'])[o.priority]"/>
+                                    </h5>
+                                </div>
+                            </div>
+
+
+                            <table class="table table-sm">
+                                <tr>
+                                    <th class="fw-bold px-2">Name of Indentor</th>
+                                    <td class="px-2">
+                                        <t t-esc="o.indentor_name.name"/>
+                                    </td>
+
+                                    <th class="fw-bold px-2">Designation</th>
+                                    <td class="px-2">
+                                        <t t-esc="o.designation"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th class="fw-bold px-2">Submitted By</th>
+                                    <td class="px-2">
+                                        <t t-esc="o.submitted_user.name"/>
+                                    </td>
+
+                                    <th class="fw-bold px-2">Department</th>
+
+                                    <t t-if="o.department_id">
+                                        <td class="px-2">
+                                            <t t-esc="o.department_id.name"/>
+                                        </td>
+                                    </t>
+                                    <t t-else="">
+                                        <td class="px-2">N/A</td>
+                                    </t>
+                                </tr>
+                                <tr>
+                                    <th class="fw-bold px-2">Date</th>
+                                    <td class="px-2">
+                                        <t t-esc="o.date"/>
+                                    </td>
+
+                                    <th class="fw-bold px-2">Status</th>
+                                    <td class="px-2">
+                                        <t t-esc="o.state"/>
+                                    </td>
+                                </tr>
+                            </table>
+
+
+                            <h3>Line Items</h3>
+                            <!-- initialize total -->
+                            <t t-set="total_amt" t-value="0.0"/>
+
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th class="px-2">Sl. No.</th>
+                                        <th class="px-2">Product</th>
+                                        <th class="px-2">Requested Qty</th>
+                                        <th class="px-2">UoM</th>
+                                        <!--                                        <th class="px-2">Received</th>-->
+                                        <!--                                        <th class="px-2">Remaining</th>-->
+                                        <th class="px-2">Purpose</th>
+                                        <th class="px-2">Money Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- loop with index -->
+                                    <t t-foreach="o.product_service_money_req_ids" t-as="l">
+                                        <tr>
+                                            <!-- serial number -->
+                                            <td class="text-center">
+                                                <t t-esc="l_index + 1"/>
+                                            </td>
+                                            <td class="px-2">
+                                                <t t-esc="l.product_id.display_name"/>
+                                            </td>
+                                            <td class="text-end px-2">
+                                                <t t-esc="l.product_qty"/>
+                                            </td>
+                                            <td class="px-2">
+                                                <t t-esc="l.product_uom_id.name"/>
+                                            </td>
+                                            <!--                                            <td class="text-end px-2">-->
+                                            <!--                                                <t t-esc="l.received_qty"/>-->
+                                            <!--                                            </td>-->
+                                            <!--                                            <td class="text-end px-2">-->
+                                            <!--                                                <t t-esc="l.remaining_qty"/>-->
+                                            <!--                                            </td>-->
+                                            <td class="text-end px-2">
+                                                <t t-esc="l.reason"/>
+                                            </td>
+                                            <td class="text-end px-2">
+                                                <t t-esc="l.price_subtotal"/> 
+                                                <t t-esc="l.company_currency.symbol"/>
+                                            </td>
+                                            <!-- accumulate -->
+                                            <t t-set="total_amt" t-value="total_amt + l.price_subtotal"/>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <!-- colspan = number of cols before Amount -->
+                                        <td colspan="5" class="text-end">
+                                            <strong>Total:</strong>
+                                        </td>
+                                        <td class="text-end px-2">
+                                            <strong>
+                                                <t t-esc="total_amt"/> 
+                                                <t t-esc="o.company_id.currency_id.symbol"/>
+                                            </strong>
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                            <table class="signature-table"
+                                   style="width:100%; border:0px transparent; border-collapse:collapse;">
+                                <tr style="border: 0px transparent !important;">
+                                    <td style="width:25%;">
+                                        <h6>
+                                            <t t-esc="o.submitted_user.name"/>
+                                        </h6>
+                                        <span class="signature-line"/>
+                                        Submitted by
+                                    </td>
+                                    <td style="width:25%;">
+                                        <span class="signature-line"/>
+                                        Checked by
+                                    </td>
+                                    <td style="width:25%;">
+                                        <span class="signature-line"/>
+                                        HOD / Recommended by
+                                    </td>
+                                    <td style="width:25%;">
+                                        <span class="signature-line"/>
+                                        Approved by Director / MD
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+        <!-- Report Action -->
+        <record id="action_report_money_requisition" model="ir.actions.report">
+            <field name="name">Print Money Requisition</field>
+            <field name="model">money.requisition</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">misl_money_requisition.report_money_requisition_document</field>
+            <field name="report_file">misl_money_requisition.report_money_requisition_document</field>
+            <field name="print_report_name">'MRQ-'+object.name</field>
+            <field name="binding_model_id" ref="misl_money_requisition.model_money_requisition"/>
+        </record>
+
+    </data>
+</odoo>

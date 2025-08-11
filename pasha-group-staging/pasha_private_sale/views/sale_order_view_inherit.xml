@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="view_order_form_inherit" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[@name='partner_details']//field[@name='partner_shipping_id']" position="after">
+                    <field name="project_id" options="{'no_create_edit': True, 'no_create':True}"/>
+                    <field name="contact_number"/>
+                    <field name="order_collected_by" readonly="True"/>
+                    <field name="is_private_sale" widget="boolean_toggle" invisible="1"/>
+                </xpath>
+                <xpath expr="//field[@name='payment_term_id']" position="after">
+                    <field name="is_outside_manufacture" widget="boolean_toggle"/>
+                    <field name="name_of_outside_manufacture"/>
+                </xpath>
+                <xpath expr="//button[@name='action_quotation_send']" position="after">
+                    <field name="is_negotiation" invisible="True"/>
+                    <field name="is_approval_toggle" invisible="True"/>
+                    <field name="is_offering" invisible="True"/>
+                    <field name="is_initial_stage" invisible="True"/>
+                    <!--                    <button name="button_create_costing" type="object" string="Create Budget" invisible="not is_initial_stage"/>-->
+                    <button name="approve_quotation" type="object" string="Approve"
+                            class="btn-primary" invisible="is_approval_toggle"/>
+                    <button name="button_offer" type="object" string="Offer" class="btn-info" invisible="not is_offering"/>
+                    <button name="action_log_negotiation" type="object" string="Log Negotiation" class="btn-primary"
+                            invisible="not is_negotiation or state == 'sale'"/>
+                </xpath>
+                <xpath expr="//field[@name='state']" position="after">
+                    <field name="sales_stage_id" widget="statusbar"/>
+                </xpath>
+                <xpath expr="//list//field[@name='price_total']" position="after">
+                    <field name="part_section"/>
+                </xpath>
+                <!-- Hide Send by Email button -->
+                <xpath expr="//button[@id='send_by_email_primary']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//button[@id='send_by_email']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <!-- Hide Preview button -->
+                <xpath expr="//button[@name='action_preview_sale_order']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <!--                <xpath expr="//button[@name='action_confirm'][2]" position="attributes">-->
+                <!--                    <attribute name="invisible"></attribute>-->
+                <!--                </xpath>-->
+                <xpath expr="//page[last()]" position="after">
+                    <page string="Quotation Section" name="quotation_selection_page">
+                        <field name="quotation_selection_id">
+                            <list editable="bottom">
+                                <field name="part_section"/>
+                                <field name="description"/>
+                            </list>
+                        </field>
+                    </page>
+                </xpath>
+
+                <xpath expr="//field[@name='validity_date']" position="before">
+                    <field name="quotation_title"/>
+                </xpath>
+
+                <xpath expr="//field[@name='partner_id']" position="attributes">
+                    <attribute name="options">{'no_create': True, 'no_create_edit': True}</attribute>
+                    <attribute name="domain">[('is_customer', '=', True)]</attribute>
+                </xpath>
+
+
+
+            </field>
+
+        </record>
+    </data>
+</odoo>
+

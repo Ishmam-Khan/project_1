@@ -1,0 +1,47 @@
+<odoo>
+    <data>
+        <record id="view_quality_check_form_inherit_pasha" model="ir.ui.view">
+            <field name="name">quality.check.form.inherit.pasha</field>
+            <field name="model">quality.check</field>
+            <field name="inherit_id" ref="quality_control.quality_check_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="action_repair_orders_view"
+                            string="Repair Orders"
+                            type="object"
+                            icon="fa-building"
+                            class="oe_stat_button" invisible="repair_order_count == 0">
+                        <field name="repair_order_count" widget="statinfo" string="Repair Orders"/>
+                    </button>
+
+                    <button name="action_view_scrap_orders"
+                            string="Scrap Orders"
+                            type="object"
+                            icon="fa-trash"
+                            class="oe_stat_button" invisible="scrap_order_count == 0">
+                        <field name="scrap_order_count" widget="statinfo" string="Scrap Orders"/>
+                    </button>
+                </xpath>
+
+                <!-- Add state field somewhere appropriate -->
+                <xpath expr="//form/header/field[@name='quality_state']" position="before">
+                    <field name="custom_state" widget="statusbar" invisible="not custom_state"/>
+                </xpath>
+
+                <xpath expr="//form/header" position="inside">
+                    <button name="action_create_custom_repair"
+                            string="Create Repair"
+                            type="object"
+                            class="oe_highlight"
+                            invisible="quality_state not in ('fail',) or custom_state in ('on_scrap', 'scrap')"/>
+                    <button name="action_on_scrap"
+                            string="Scrap"
+                            type="object"
+                            class="oe_highlight"
+                            invisible="quality_state not in ('fail',) or custom_state in ('on_scrap', 'scrap')"/>
+                </xpath>
+
+            </field>
+        </record>
+    </data>
+</odoo>

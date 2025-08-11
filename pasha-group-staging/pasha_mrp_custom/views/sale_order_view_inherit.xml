@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="view_order_form_mrp_custom" model="ir.ui.view">
+            <field name="name">sale.order.form.mrp.custom</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='payment_term_id']" position="after">
+                    <field name="is_project_created" readonly="True" force_save="1" invisible="1"/>
+                </xpath>
+                <xpath expr="//field[@name='payment_term_id']" position="after">
+                    <field name="is_project_closed" readonly="True" force_save="1" invisible="1"/>
+                </xpath>
+                <!-- Add planning Smart Button inside the button_box -->
+
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button
+                            name="action_view_plannings"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-sitemap"
+                            invisible="planning_count == 0">
+                        <field name="planning_count" widget="statinfo" string="Plannings"/>
+                    </button>
+                </xpath>
+
+                <!-- Optional: Add a "Create planning" button in the header -->
+                <xpath expr="//header/button[@name='action_confirm']" position="before">
+                    <button
+                            name="action_create_planning"
+                            string="Create Production Planning"
+                            type="object"
+                            invisible="state != 'sale'"
+                            class="btn-primary"/>
+                     <button
+                            name="action_close_project"
+                            string="Close Project"
+                            type="object"
+                            invisible="state != 'sale' or is_project_closed or not project_id"
+                            class="btn-primary"/>
+                    <button
+                            name="%(pasha_mrp_custom.action_sale_order_create_project_wizard)d"
+                            string="Create Project"
+                            type="action"
+                            class="btn-primary"
+                            invisible="is_project_created or state in ['sale', 'cancel']"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="pr_to_po_wizard" model="ir.ui.view">
+            <field name="name">res.purchase.order.wizard</field>
+            <field name="model">res.purchase.order.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Send Back Note">
+                    <sheet>
+                        <group>
+                            <field name="purchase_requisition_ids" widget="many2many_tags" readonly="1" force_save="1"/>
+                            <field name="company_id" readonly="1" force_save="1"/>
+                            <field name="currency_id" required="1"/>
+                        </group>
+                        <notebook>
+                            <page string="PR Lines">
+                                <field name="po_wizard_line_ids">
+                                    <list editable="bottom" create="false" edit="true">
+                                        <field name="requisition_id" column_invisible="1"/>
+                                        <field name="requisition_line_id" column_invisible="1"/>
+                                        <field name="product_id" readonly="1" force_save="1"/>
+                                        <field name="product_qty" readonly="1" force_save="1"/>
+                                        <field name="product_uom" readonly="1" force_save="1"/>
+                                        <field name="price_unit"/>
+                                        <field name="purchase_currency_type" readonly="1" force_save="1"/>
+                                        <field name="price_subtotal" readonly="1" force_save="1"/>
+                                        <field name="payment_type" readonly="1" force_save="1"/>
+                                        <field name="qo_partner_id" width="50px" optional="show" required="1"
+                                               readonly="payment_type=='local_purchase'" force_save="1"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <footer>
+                        <button name="generate_po"
+                                string="Generate PO"
+                                type="object"
+                                class="btn-primary"
+                        />
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

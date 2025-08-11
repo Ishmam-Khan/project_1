@@ -1,0 +1,34 @@
+<odoo>
+    <!-- Add this to your views XML file -->
+    <record id="view_budget_consumption_plan_wizard_form" model="ir.ui.view">
+        <field name="name">budget.consumption.plan.wizard.form</field>
+        <field name="model">budget.consumption.plan.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Prepare Consumption Plan">
+                <sheet>
+                    <group>
+                        <field name="budget_id" invisible="1"/>
+                        <group>
+                            <field name="planning_period" widget="radio"/>
+                            <field name="prepare_raw_material"/>
+                            <field name="prepare_cost_plan"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_prepare_consumption_plan" string="Prepare Plan" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_budget_consumption_plan_wizard" model="ir.actions.act_window">
+        <field name="name">Prepare Consumption Plan</field>
+        <field name="res_model">budget.consumption.plan.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_budget_id': active_id}</field>
+    </record>
+
+</odoo>

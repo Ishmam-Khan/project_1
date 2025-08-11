@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_ld_report_wizard_form" model="ir.ui.view">
+        <field name="name">ld.report.wizard.form</field>
+        <field name="model">ld.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="LD Calculation Report Wizard">
+                <group>
+                    <field name="project_id" options="{'no_create': 1, 'no_edit': 1, 'no_create_edit': 1}"/>
+                    <field name="product_id" options="{'no_create': 1, 'no_edit': 1, 'no_create_edit': 1}"/>
+<!--                    <field name="delivery_date"/>-->
+                    <field name="date_from" options="{'no_create': 1, 'no_edit': 1, 'no_create_edit': 1, 'no_open': 1}"/>
+                    <field name="date_to" options="{'no_create': 1, 'no_edit': 1, 'no_create_edit': 1, 'no_open': 1}"/>
+                </group>
+                <footer>
+                    <button name="download_ld_xlsx_report"
+                            string="Download XLSX Report"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-primary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ld_report_wizard" model="ir.actions.act_window">
+        <field name="name">LD Report Wizard</field>
+        <field name="res_model">ld.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_ld_report_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_ld_report_wizard_root"
+              name="LD Delivery Report"
+              parent="sale.menu_sale_report"
+              action="sales_delivery_report.action_ld_report_wizard"/>
+</odoo>

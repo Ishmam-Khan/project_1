@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_category_deadline_update" model="ir.module.category">
+        <field name="name">Deadline Update Access</field>
+        <field name="description">Groups related to Deadline Update operations</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="group_deadline_update_user" model="res.groups">
+        <field name="name">Deadline Update User</field>
+        <field name="category_id" ref="deadline_assigned.group_category_deadline_update"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_qc_scrap_wizard,pasha_qc_repair.access_qc_scrap_wizard,model_qc_scrap_wizard,base.group_user,1,1,1,1
+access_qc_repair_wizard_user,pasha_qc_repair.access_qc_repair_wizard_user,model_qc_repair_wizard,base.group_user,1,1,1,1
+access_stock_picking_inspection_line,pasha_qc_repair.access_stock_picking_inspection_line,model_stock_picking_inspection_line,base.group_user,1,1,1,1
+

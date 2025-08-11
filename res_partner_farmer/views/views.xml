@@ -1,0 +1,61 @@
+<odoo>
+    <record id="view_partner_form_inherit_farmer" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.farmer</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//span[@name='address_name']" position="before">
+                <field name="is_farmer"/>
+                <field name="is_society_manager"/>
+            </xpath>
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Farmer Info" invisible="not is_farmer">
+                    <group string="Farmer Registration Form">
+                        <group>
+                            <field name="name"/>
+                            <field name="father_or_husband_name"/>
+                            <field name="village"/>
+                            <field name="sub_district"/>
+                            <field name="nationality"/>
+                            <field name="gender"/>
+                            <field name="marital_status"/>
+                            <field name="mobile_number" widget="char" placeholder="Enter 11-digit Mobile Number"/>
+                            <field name="nid_number" widget="char" placeholder="Enter 17-digit NID Number"/>
+                        </group>
+                        <group>
+                            <field name="post_office"/>
+                            <field name="district"/>
+                        </group>
+                    </group>
+
+                    <group string="Livestock Info">
+                        <field name="cow_native_cross"/>
+                        <field name="heifer_native_cross"/>
+                        <field name="ox_native_cross"/>
+                        <field name="calf_native_cross"/>
+                        <field name="daily_milk_production"/>
+                        <field name="milk_manufacture_system"/>
+                        <field name="institution" invisible="milk_manufacture_system != 'manufacturer'"/>
+                        <field name="reason_to_leave_institution"
+                               invisible="milk_manufacture_system != 'manufacturer'"/>
+                    </group>
+
+                    <group string="Transaction Description">
+                        <field name="transaction_type"/>
+                        <group invisible="transaction_type != 'bank'">
+                            <field name="bank_name"/>
+                            <field name="bank_branch"/>
+                            <field name="bank_account_number"/>
+                            <field name="bank_account_holder"/>
+                            <field name="bank_routing_number"/>
+                        </group>
+                        <group invisible="transaction_type != 'mobile_banking'">
+                            <field name="bkash_account_number"/>
+                            <field name="bkash_account_holder"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

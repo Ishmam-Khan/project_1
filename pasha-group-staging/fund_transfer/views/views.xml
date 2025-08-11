@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Receive Fund Tree View -->
+        <record id="view_receive_fund_tree" model="ir.ui.view">
+            <field name="name">receive.fund.tree</field>
+            <field name="model">receive.fund</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="from_company_id"/>
+                    <field name="to_company_id"/>
+                    <field name="date"/>
+                    <field name="amount"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Receive Fund Form View -->
+        <record id="view_receive_fund_form" model="ir.ui.view">
+            <field name="name">receive.fund.form</field>
+            <field name="model">receive.fund</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button string="Confirm"
+                                name="action_confirm"
+                                type="object"
+                                class="oe_highlight btn-info"
+                                confirm="Are you sure you want to confirm this funds?"/>
+                        <button string="Send"
+                                name="action_sent"
+                                type="object"
+                                class="oe_highlight btn-success"
+                                confirm="Are you sure you want to send this funds?"/>
+                        <button string="Cancel"
+                                name="action_cancel"
+                                type="object"
+                                class="oe_highlight btn-warning"
+                                confirm="Are you sure you want to cancel this fund transfer"/>
+                        <field name="state" widget="statusbar" readonly="1"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="requesting_person_id"/>
+                                <field name="from_company_id" readonly="1" force_save="1"/>
+                                <field name="to_company_id"/>
+                                <field name="date"/>
+                                <field name="amount"/>
+                                <field name="to_journal_id"/>
+                                <field name="is_sent" readonly="1"/>
+                                <field name="is_settled" readonly="1"/>
+                                <field name="send_fund_id" readonly="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <!-- Send Fund Tree View -->
+        <record id="view_send_fund_tree" model="ir.ui.view">
+            <field name="name">send.fund.tree</field>
+            <field name="model">send.fund</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="from_company_id"/>
+                    <field name="to_company_id"/>
+                    <field name="date"/>
+                    <field name="amount"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Send Fund Form View -->
+        <record id="view_send_fund_form" model="ir.ui.view">
+            <field name="name">send.fund.form</field>
+            <field name="model">send.fund</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button string="Confirm"
+                                name="action_confirm"
+                                type="object"
+                                class="oe_highlight btn-info"
+                                confirm="Are you sure you want to confirm this funds?"/>
+                        <button string="Settle"
+                                name="action_settled"
+                                type="object"
+                                class="oe_highlight btn-primary"
+                                confirm="Are you sure you want to settle this funds transfer?"/>
+                        <button string="Cancel"
+                                name="action_cancel"
+                                type="object"
+                                class="oe_highlight btn-warning"
+                                confirm="Are you sure you want to cancel this fund transfer"/>
+                        <field name="state" widget="statusbar" readonly="1"/>
+                    </header>
+
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="from_company_id"/>
+                                <field name="to_company_id"/>
+                                <field name="date"/>
+                                <field name="amount"/>
+                                <field name="from_journal_id"/>
+                                <field name="is_received"/>
+                                <field name="is_settled"/>
+                                <field name="receive_fund_id"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <!-- Actions -->
+        <record id="action_receive_fund" model="ir.actions.act_window">
+            <field name="name">Receive Funds</field>
+            <field name="res_model">receive.fund</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="action_send_fund" model="ir.actions.act_window">
+            <field name="name">Send Funds</field>
+            <field name="res_model">send.fund</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Menus -->
+        <menuitem id="menu_fund_transfer_root"
+                  name="Fund Transfer"
+                  sequence="10"
+                  web_icon="fund_transfer,static/img/icon.png"/>
+
+        <menuitem id="menu_receive_fund"
+                  name="Receive Funds"
+                  parent="menu_fund_transfer_root"
+                  action="action_receive_fund"
+                  sequence="20"/>
+
+        <menuitem id="menu_send_fund"
+                  name="Send Funds"
+                  parent="menu_fund_transfer_root"
+                  action="action_send_fund"
+                  sequence="30"/>
+    </data>
+</odoo>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="sales_stage_new" model="sales.stage">
+        <field name="name">New</field>
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="sales_stage_cost_offer" model="sales.stage">
+        <field name="name">Costing</field>
+        <field name="is_costing">1</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="sales_stage_md_approval" model="sales.stage">
+        <field name="name">MD Approval</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="sales_stage_ceo_approval" model="sales.stage">
+        <field name="name">CEO Approval</field>
+        <field name="sequence">4</field>
+    </record>
+    <record id="sales_stage_offering" model="sales.stage">
+        <field name="name">Offering</field>
+        <field name="is_offering">1</field>
+        <field name="sequence">5</field>
+    </record>
+    <record id="sales_stage_negotiation" model="sales.stage">
+        <field name="name">Negotiation</field>
+        <field name="is_negotiation">1</field>
+        <field name="sequence">6</field>
+    </record>
+</odoo>
+

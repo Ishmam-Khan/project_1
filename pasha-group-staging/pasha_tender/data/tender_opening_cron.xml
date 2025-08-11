@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="contract_sign_mail_cron"  model="ir.cron">
+            <field name="name">Tender Contract Send Mail Cron</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="model_id" ref="model_tender_floating"/>
+            <field name="state">code</field>
+            <field name="code">model.contact_mail_send()</field>
+        </record>
+
+        <record id="pg_mail_cron"  model="ir.cron">
+            <field name="name">Performance Guarantee Mail Cron</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="model_id" ref="model_tender_floating"/>
+            <field name="state">code</field>
+            <field name="code">model.pg_mail_send()</field>
+        </record>
+
+        <record id="warranty_expire_mail_cron"  model="ir.cron">
+            <field name="name">Warranty Expiration Mail Cron</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="model_id" ref="model_tender_floating"/>
+            <field name="state">code</field>
+            <field name="code">model.warranty_expire_mail_send()</field>
+        </record>
+    </data>
+</odoo>

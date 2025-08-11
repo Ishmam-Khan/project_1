@@ -1,0 +1,292 @@
+<odoo>
+    <record id="view_budget_management_form" model="ir.ui.view">
+        <field name="name">budget.management.form</field>
+        <field name="model">budget.management</field>
+        <field name="arch" type="xml">
+            <form string="Budget Management">
+                <header>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            invisible="state not in ['confirmed', 'approved', 'closed']"/>
+                    <button name="action_confirm" string="Confirm" type="object" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_update_prices" string="Update Prices" type="object" class="btn-secondary"
+                            invisible="state not in ['draft', 'confirmed']"/>
+                    <button name="action_update_sales_order"
+                        string="Update Sales Order"
+                        type="object"
+                        class="btn-primary"
+                        invisible="sale_order_id == 'False' or   budget_type == 'product'"
+                        confirm="This will replace all products in the sales order. Continue?"/>
+
+                    <button name="action_approve" string="Approve" type="object" class="btn-primary"
+                            invisible="state != 'confirmed'"/>
+                    <button name="action_close" string="Close" type="object"
+                            invisible="state != 'approved'"/>
+
+                     <button
+                        name="action_create_budget"
+                        string="Create Product Wise Costing"
+                        type="object"
+                        invisible="budget_type == 'product'"
+                        class="btn-primary"/>
+
+                    <!-- Add this button to your budget.management form view -->
+                    <button name="%(action_budget_consumption_plan_wizard)d"
+                            string="Prepare Consumption Plan"
+                            type="action"
+                            class="btn-primary" invisible="budget_type == 'product'"/>
+
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,approved,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                         <!-- Add this inside the <header> tag of your form view -->
+                        <button name="print_costing_excel_report"
+                                string="Costing Sheet"
+                                type="object"
+                                icon="fa-file-excel-o"
+                                invisible="budget_type == 'project'"
+                                class="btn-primary"/>
+                        <button name="print_cost_vs_actual_excel_report"
+                                string="Costing Vs Actual Sheet"
+                                type="object"
+                                icon="fa-file-excel-o"
+                                class="btn-primary" invisible="budget_type == 'project'"/>
+
+
+                        <button name="print_budget_report"
+                            string="Budgetary Costing Report"
+                            type="object"
+                            class="btn-primary"
+                            icon="fa-print" invisible="budget_type == 'product'"/>
+                        <button name="action_show_merged_budgets"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-cogs"
+                                invisible ="merged_budget_count == 0">
+                            <field name="merged_budget_count" widget="statinfo" string="Products Costing"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" class="oe_inline"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="budget_type" readonly="1"/>
+                            <field name="project_id" required="budget_type == 'project'" options="{'no_create_edit': True, 'no_create':True}"/>
+                            <field name="sale_order_id" required="budget_type == 'project'"/>
+                            <field name="product_id" required="budget_type == 'product'" invisible="budget_type == 'project'" />
+                        </group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="company_id"/>
+                            <field name="analytic_account_id"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                       <page string="Manufacturing Products">
+                            <field name="finish_product_line_ids">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_id"/>
+                                    <field name="unit_price"/>
+                                     <!-- Calculated Fields -->
+                                    <field name="sale_price" readonly="1"/>
+
+                                    <!-- Margin Input Fields -->
+                                    <field name="margin_price"
+                                           attrs="{'invisible': [('margin_percent', '!=', 0)]}"
+                                           options="{'always_reload': True}"/>
+                                    <field name="margin_percent"
+                                           attrs="{'invisible': [('margin_price', '!=', 0)]}"
+                                           options="{'always_reload': True}"/>
+
+                                    <field name="subtotal" readonly="1"/>
+
+                                </list>
+                            </field>
+                           <group class="oe_subtotal_footer oe_right">
+                                <field name="total_finish_product_cost" readonly="1"/>
+                            </group>
+                        </page>
+                        <page string="Other Products" >
+                            <field name="other_product_line_ids">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="quantity" readonly="False"/>
+                                    <field name="uom_id"/>
+                                    <field name="unit_price"/>
+                                     <!-- Calculated Fields -->
+                                    <field name="sale_price" readonly="1" column_invisible="parent.budget_type == 'product'"/>
+
+                                    <!-- Margin Input Fields -->
+                                    <field name="margin_price"
+                                          column_invisible="parent.budget_type == 'product'"
+                                           options="{'always_reload': True}"/>
+                                    <field name="margin_percent"
+                                           column_invisible="parent.budget_type == 'product'"
+                                           options="{'always_reload': True}"/>
+                                    <field name="subtotal" readonly="1"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="total_other_product_cost" readonly="1"/>
+                            </group>
+                        </page>
+                        <page string="Other Costs">
+                            <field name="other_cost_line_ids">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="cost_type"/>
+
+                                    <field name="account_id"/>
+                                    <field name="quantity" readonly="False"/>
+                                    <field name="uom_id"/>
+                                    <field name="unit_price"/>
+
+                                    <field name="subtotal" readonly="1"/>
+                                    <button invisible="parent.budget_type == 'product'" name="action_open_plan_wizard" string="Consume Plan" type="object" icon="fa-calendar-check-o" class="btn-primary"/>
+
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="total_other_cost" readonly="1" force_save="1"/>
+                            </group>
+                        </page>
+                         <page string="Costs Consumption Plan" invisible="budget_type == 'product'" name="other_cost_budgeted_line_ids" id="other_cost_budgeted_line_ids">
+                            <field name="other_cost_budgeted_line_ids" >
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="cost_type"/>
+
+                                    <field name="account_id"/>
+                                    <field name="date_from" widget="date"/>
+                                    <field name="date_to" widget="date"/>
+                                    <field name="quantity" readonly="False"/>
+                                    <field name="uom_id"/>
+                                    <field name="unit_price"/>
+
+                                    <field name="subtotal" readonly="1"/>
+
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="total_other_cost_consumption" string="Other Cost Consumption Total" readonly="1" force_save="1"/>
+                            </group>
+                        </page>
+                        <page string="Raw Materials">
+                            <field name="raw_material_line_ids">
+                                <list editable="bottom">
+<!--                                    <field name="is_section" column_invisible="1"/>-->
+<!--                                    <field name="finished_product_id" invisible="not is_section" decoration-bold="is_section"/>-->
+                                    <field name="product_id" />
+                                    <field name="item_origin" />
+                                    <field name="quantity" readonly="False"/>
+                                    <field name="uom_id" />
+                                    <field name="unit_price" />
+<!--                                    <field name="sale_price" invisible="is_section"/>-->
+                                    <field name="subtotal" />
+                                    <button invisible="parent.budget_type == 'product'" name="action_open_plan_consumption_wizard" string="Consume Plan" type="object" icon="fa-calendar-check-o" class="btn-primary"/>
+
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right fw-bold">
+                                <field name="total_raw_material_cost" readonly="1"/>
+                            </group>
+                        </page>
+
+                        <page string="Material Consumption Plan" invisible="budget_type == 'product'">
+                            <field name="material_consumption_line_ids">
+                                <list editable="bottom">
+                                    <field name="product_id" />
+                                    <field name="item_origin" />
+                                    <field name="from_date"/>
+                                    <field name="to_date"/>
+                                    <field name="quantity" readonly="False"/>
+                                    <field name="uom_id" />
+                                    <field name="unit_price" />
+                                    <field name="subtotal" />
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right fw-bold">
+                                <field name="total_material_consumption" string="Raw Material Consumption Total" readonly="1"/>
+                            </group>
+                        </page>
+                        <page string="Summary">
+                            <group>
+                                <group>
+                                    <field name="total_raw_material_cost" readonly="1"/>
+                                    <field name="total_other_product_cost" readonly="1" />
+                                    <field name="total_other_cost" readonly="1" />
+                                    <field name="total_budget" readonly="1" class="oe_subtotal_footer oe_right" invisible="budget_type == 'product'" />
+                                </group>
+                                 <group>
+                                     <field name="total_finish_product_cost" readonly="1"/>
+
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes" string="Describe your important notes."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+<record id="view_budget_management_list" model="ir.ui.view">
+    <field name="name">budget.management.list</field>
+    <field name="model">budget.management</field>
+    <field name="arch" type="xml">
+        <list default_order="create_date desc">
+            <header>
+                <button name="action_merge_budgets"
+                        string="Merge Budgets"
+                        type="object"
+                        class="btn-primary"
+                        icon="fa-object-group"
+                        confirm="Are you sure you want to merge selected budgets?"
+                        groups="project.group_project_manager"/>
+            </header>
+            <field name="name"/>
+            <field name="budget_type"/>
+            <field name="project_id" options="{'no_create_edit': True, 'no_create':True}"/>
+            <field name="sale_order_id"/>
+            <field name="total_budget"/>
+            <field name="state" widget="badge"
+                   decoration-danger="state == 'cancel'"
+                   decoration-success="state == 'approved'"
+                   decoration-info="state == 'Approval_pending'"
+                   decoration-warning="state == 'confirmed'"
+                   decoration-muted="state == 'draft'"/>
+        </list>
+    </field>
+</record>
+
+     <!-- Example of corrected syntax -->
+    <record id="view_budget_management_search" model="ir.ui.view">
+        <field name="name">budget.management.search</field>
+        <field name="model">budget.management</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="[('name', 'ilike', self)]"/>
+                <field name="budget_type"/>
+                <field name="sale_order_id"/>
+                <field name="state"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Confirmed" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter string="Approved" name="approved" domain="[('state', '=', 'approved')]"/>
+                <separator/>
+                <filter string="Current Year" name="current_year" domain="[('date_from', '&gt;=', context_today().replace(month=1, day=1)), ('date_to', '&lt;=', context_today().replace(month=12, day=31))]"/>
+            </search>
+        </field>
+    </record>
+
+
+</odoo>

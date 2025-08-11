@@ -1,0 +1,18 @@
+<odoo>
+    <data>
+        <record id="account_move_inherited_form_view" model="ir.ui.view">
+            <field name="name">account.move.inherit.form.view</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='invoice_date']" position="after">
+                    <field name="invoice_origin" invisible="1"/>
+                    <field name="all_money_requisitions_ids" invisible="not all_money_requisitions_ids" widget="many2many_tags"/>
+                    <field name="purchase_requisition_type" readonly="all_money_requisitions_ids or purchase_requisition_type"
+                           invisible="move_type != 'in_invoice'"  required="True" force_save="1"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

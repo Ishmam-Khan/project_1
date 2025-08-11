@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="tender_list_form_view" model="ir.ui.view">
+            <field name="name">Tenders</field>
+            <field name="model">tender.list</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="bid_package_no"/>
+                                <field name="sub_package_no"/>
+                                <field name="description"/>
+                                <field name="uom_id"/>
+                                <field name="quantity"/>
+                                <field name="upcomming_tender_ids" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="estimated_unit_cost"/>
+                                <field name="procurement_method"/>
+                                <field name="tender_opening_date"/>
+                                <field name="remarks"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="tender_list_list_view" model="ir.ui.view">
+            <field name="name">Tenders</field>
+            <field name="model">tender.list</field>
+            <field name="arch" type="xml">
+                <list string="ModelTitle">
+                    <header>
+                        <button name="action_generate_upcoming_tender"
+                                string="Upcoming Tenders" type="object"
+                            class="oe_highlight"/>
+                    </header>
+                    <field name="name"/>
+                    <field name="bid_package_no"/>
+                    <field name="sub_package_no"/>
+                    <field name="description"/>
+                    <field name="uom_id"/>
+                    <field name="quantity"/>
+                    <field name="estimated_unit_cost"/>
+                    <field name="procurement_method"/>
+                </list>
+            </field>
+        </record>
+
+
+        <record id="tender_list_search" model="ir.ui.view">
+            <field name="name">Tenders List</field>
+            <field name="model">tender.list</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="bid_package_no"/>
+                    <field name="sub_package_no"/>
+                    <field name="description"/>
+                    <field name="uom_id"/>
+                    <field name="quantity"/>
+                    <field name="estimated_unit_cost"/>
+                    <field name="procurement_method"/>
+                    <group expand="1" string="Group By">
+                        <filter name="name" domain="[]" context="{'group_by':'name'}"/>
+                        <filter name="bid_package_no" domain="[]" context="{'group_by':'bid_package_no'}"/>
+                        <filter name="sub_package_no" domain="[]" context="{'group_by':'sub_package_no'}"/>
+                        <filter name="procurement_method" domain="[]" context="{'group_by':'procurement_method'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="tender_list_action" model="ir.actions.act_window">
+            <field name="name">Tenders List</field>
+            <field name="res_model">tender.list</field>
+            <field name="view_mode">list,form,search</field>
+        </record>
+        <menuitem name="Tenders" id="tender_list_root" web_icon="pasha_tender,static/description/tenders.png" groups="pasha_tender.tender_admin"/>
+        <menuitem name="All Tender" id="tenders_list_menu" parent="pasha_tender.tender_list_root" groups="pasha_tender.tender_admin"
+                  action="tender_list_action" sequence="1"/>
+    </data>
+</odoo>

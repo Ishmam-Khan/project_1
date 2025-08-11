@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_asset_summary_report" model="ir.actions.act_window">
+        <field name="name">Asset Summary Report</field>
+        <field name="res_model">your.model.name</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_asset_summary_report"
+              name="Asset Summary Report"
+              parent="account.menu_finance_reports"
+              sequence="60"
+              action="action_asset_summary_report"/>
+</odoo>

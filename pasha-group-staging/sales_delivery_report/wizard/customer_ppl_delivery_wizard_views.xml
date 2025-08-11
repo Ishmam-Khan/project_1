@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_ppl_customer_delivery_report_wizard_form" model="ir.ui.view">
+        <field name="name">sales.delivery.customer.report.wizard.form</field>
+        <field name="model">sales.delivery.customer.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Customer PPL Delivery Report">
+                <group>
+                    <group>
+                        <field name="date_from" options="{'no_create': True}"/>
+                        <field name="date_to" options="{'no_create': True}"/>
+                        <field name="company_id" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="product_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="download_ppl_customer_delivery_xlsx"
+                            string="Download XLSX"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!--    ppl customer delivery action report    -->
+    <record id="action_ppl_customer_sales_delivery_report_wizard" model="ir.actions.act_window">
+        <field name="name">PPL Customer Delivery Report Wizard</field>
+        <field name="res_model">sales.delivery.customer.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_ppl_customer_delivery_report_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem name="Delivery Status Report" id="menu_ppl_customer_inherited_reporting"
+              parent="sale.menu_sale_report"
+              action="sales_delivery_report.action_ppl_customer_sales_delivery_report_wizard"
+              sequence="25"/>
+</odoo>

@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+pasha_loan_management.access_loan_management,access_loan_management,pasha_loan_management.model_loan_management,base.group_user,1,1,1,1
+pasha_loan_management.access_loan_management_line,access_loan_management_line,pasha_loan_management.model_loan_management_line,base.group_user,1,1,1,1
+pasha_loan_management.access_loan_configuration,access_loan_configuration,pasha_loan_management.model_loan_configuration,base.group_user,1,1,1,1
+pasha_loan_management.access_loan_interest_wizard,access_loan_interest_wizard,pasha_loan_management.model_loan_interest_wizard,base.group_user,1,1,1,1
+pasha_loan_management.access_installment_line,access_installment_line,pasha_loan_management.model_installment_line,base.group_user,1,1,1,1
+

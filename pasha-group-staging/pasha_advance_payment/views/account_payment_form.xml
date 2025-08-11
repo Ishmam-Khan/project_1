@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_account_payment_approval_form" model="ir.ui.view">
+        <field name="name">account.payment.approval.form</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="is_approved" invisible="1"/>
+
+                <button name="action_approve_stage" type="object" string="Approve" class="btn-success"
+                        invisible="payment_type == 'outbound' and is_approved == True or payment_type == 'outbound' and state in ('cancel','posted') or payment_type == 'inbound'"/>
+
+                <button name="button_sent_back" type="object" string="Sent Back" class="btn-info"
+                        invisible="payment_type == 'outbound' and is_approved == True or payment_type == 'outbound' and state in ('cancel','posted') or payment_type == 'inbound'"/>
+            </xpath>
+
+            <xpath expr="//header/button[@name='action_post']" position="attributes">
+                <attribute name="invisible">payment_type == 'outbound' and is_approved != True or payment_type == 'outbound' and state != 'draft' or payment_type == 'outbound' and state in ('cancel','paid') or payment_type == 'inbound' and state != 'draft'</attribute>
+            </xpath>
+
+            <xpath expr="//header/button[@name='action_validate']" position="attributes">
+                <attribute name="invisible">payment_type == 'inbound' and state != 'in_process' or payment_type == 'outbound' and is_approved != True or payment_type == 'outbound' and state in ('cancel','paid')</attribute>
+            </xpath>
+
+            <xpath expr="//header/field[@name='state']" position="before">
+                <field name="approval_stage_id" widget="statusbar" invisible="payment_type == 'inbound'"/>
+            </xpath>
+
+            <xpath expr="//sheet/group[2]" position="after">
+                <notebook invisible="payment_type == 'inbound'">
+                    <page name="approval_history" string="Approval History" invisible="payment_type == 'inbound'">
+                        <field name="approval_history_line_ids" readonly="1" invisible="payment_type == 'inbound'">
+                            <list>
+                                <field name="date"/>
+                                <field name="from_stage_id"/>
+                                <field name="to_stage_id"/>
+                                <field name="user_id"/>
+                                <field name="notes"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+</odoo>

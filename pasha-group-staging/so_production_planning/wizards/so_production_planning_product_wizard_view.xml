@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="so_production_planning_product_wizard_form" model="ir.ui.view">
+            <field name="name">so.production.planning.product.wizard.view</field>
+            <field name="model">so.production.planning.product.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="so_planning_id" readonly="1" force_save="1"/>
+                                <field name="so_planning_line_id" readonly="1" force_save="1"/>
+                                <field name="product_id" readonly="1" force_save="1"/>
+                                <field name="quantity"/>
+                            </group>
+                            <group>
+                                <field name="date_from"/>
+                                <field name="date_to"/>
+                                <field name="uom_id" readonly="1" force_save="1"/>
+                            </group>
+                        </group>
+                        <footer>
+                            <button name="action_confirm_plan" string="Confirm" type="object" class="btn-primary"/>
+                            <button string="Cancel" class="btn-secondary" special="cancel"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

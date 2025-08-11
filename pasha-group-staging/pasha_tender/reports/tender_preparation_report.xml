@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="report_tender_preparation">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-size: 14px;">
+                        <div class="row">
+                            <div class="col-6">
+                                Ref:
+                                <span style="font-weight:bold;" t-esc="o.board_meeting_ref_no"/>
+                            </div>
+
+                            <div class="col-6 text-end">
+                                Date:
+                                <span style="font-weight:bold;"
+                                      t-esc="o.preparation_date.strftime('%d/%m/%Y')"/>
+                            </div>
+                        </div>
+
+                        <div class="row text-center mt-2">
+                            <h2>
+                                <u>
+                                    RESOLUTION OF THE BOARD MEETING
+                                </u>
+                            </h2>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                A meeting of the Board of Directors of
+                                <t t-esc="o.tender_id.client_id.name"/>
+                                was held on
+                                <t t-esc="o.board_meeting_location"/>
+                                at the Board Room of the Company while the following directors were Present:
+                                <br/>
+                                <br/>
+                                <table class="table table-bordered">
+                                    <thead class="text-center" style="font-weight: bold; border: 1px solid black;">
+                                        <tr class="text-center" style="font-weight: bold; border: 1px solid black;">
+                                            <th style="font-weight: bold; border: 1px solid black; text-align: center;">
+                                                SL
+                                            </th>
+                                            <th style="font-weight: bold; border: 1px solid black; text-align: center;">
+                                                Name
+                                            </th>
+                                            <th style="font-weight: bold; border: 1px solid black; text-align: center;">
+                                                Designation
+                                            </th>
+                                            <th style="font-weight: bold; border: 1px solid black; text-align: center;">
+                                                Signature
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-center" style="font-weight: bold; border: 1px solid black;">
+                                        <tr class="text-center" style="font-weight: bold; border: 1px solid black;">
+                                            <td style="font-weight: bold; border: 1px solid black;">
+                                                1
+                                            </td>
+                                            <td style="font-weight: bold; border: 1px solid black;">
+                                                Mr. Ahmed Samir Pasha
+                                            </td>
+                                            <td style="font-weight: bold; border: 1px solid black;">
+                                                Managing Director
+                                            </td>
+                                            <td style="font-weight: bold; border: 1px solid black;">
+
+                                            </td>
+                                        </tr>
+                                        <tr class="text-center" style="font-weight: bold; border: 1px solid black;">
+                                            <td style="font-weight: bold; border: 1px solid black;">
+                                                2
+                                            </td>
+                                            <td style="font-weight: bold; border: 1px solid black;">
+                                                Mr. Tanvir Pasha
+                                            </td>
+                                            <td style="font-weight: bold; border: 1px solid black;">
+                                                Chairman
+                                            </td>
+                                            <td style="font-weight: bold; border: 1px solid black;">
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row mt-2">
+                            The meeting was presided over by Mr. Ahmed Samir Pasha, Managing Director of the company and
+                            the following resolutions were passed unanimously.
+                        </div>
+
+                        <div class="row mt-3">
+                            It is hereby unanimously resolved that:
+                            <br/>
+                            <br/>
+                            A) Mr. Ahmed Samir Pasha, Managing Director presided over the meeting. The Managing
+                            Director appraised the up-to-date position in connection with the participation in the
+                            competitive Bid for Tender Package No.:<t t-esc="o.tender_id.bid_package_no"/>, Tender
+                            Proposal
+                            ID:<t t-esc="o.name"/>; of Invitation Reference No:
+                            <t t-esc="o.board_meeting_ref_no"/>
+                            for Tender Name -
+                            <t t-esc="o.tender_id.tender_name"/>
+                            by the Procuring Entity Name -
+                            <t t-esc="o.pe_name"/>. The Managing
+                            Director also state that in order to facilitate the submission and signing of the tender
+                            document of the In the use of legal attributes as the Managing Director of the company
+                            grants special power of attorney to
+                            <t t-esc="o.authorized_person_name"/>
+                            of the company is
+                            authorized and empowered to sign all the papers and documents and to negotiate with
+                            <t t-esc="o.pe_name"/>
+                            Against above mentioned tender and incur liabilities,
+                            receive payment &amp; receive instructions for &amp; on behalf of the company
+                            in connection with the
+                            Tender of
+                            <t t-esc="o.pe_name"/>
+                            Input under<t t-esc="o.tender_id.source_of_fund"/>".
+                            <br/>
+                            <br/>
+                            B) Further resolved that Copy of this Resolution to be forwarded to concern department of
+                            <t t-esc="o.pe_name"/>
+                            for information and necessary steps.
+                        </div>
+
+                        <div class="row mt-3">
+                            Since there were no other issues to discuss, the meeting ended with vote of thanks to the
+                            chair.
+                        </div>
+
+                        <div class="row mt-5 mb-5" style="margin-top: 80px; font-weight: bold;">
+                            <div class="col-2" style="border-top: 1px solid black">
+                                Ahmed Samir Pasha
+                                <br/>
+                                Managing Director
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_tender_preparation" model="ir.actions.report">
+        <field name="name">Tender Preparation Report</field>
+        <field name="model">tender.preparation</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">pasha_tender.report_tender_preparation</field>
+        <field name="report_file">pasha_tender.report_tender_preparation</field>
+        <field name="binding_model_id" ref="pasha_tender.model_tender_preparation"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

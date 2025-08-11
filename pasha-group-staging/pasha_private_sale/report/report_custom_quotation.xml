@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+        <record id="paperformat_offer_letter" model="report.paperformat">
+          <field name="name">Offer Letter Format</field>
+          <field name="default" eval="False"/>
+          <field name="format">A4</field>
+          <field name="orientation">Portrait</field>
+          <field name="margin_top">40</field>
+          <field name="margin_bottom">25</field>
+          <field name="margin_left">25</field>     <!-- Wider left margin -->
+          <field name="margin_right">15</field>    <!-- Wider right margin -->
+          <field name="header_line" eval="False"/>
+          <field name="dpi">90</field>
+        </record>
+
+
+  <record id="pasha_private_sale_quotation" model="ir.actions.report">
+            <field name="name">Sales Quotation/Offer</field>
+            <field name="model">sale.order</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">pasha_private_sale.sales_quotation</field>
+            <field name="report_file">pasha_private_sale.sales_quotation</field>
+            <field name="binding_model_id" ref="sale.model_sale_order"/>
+            <field name="paperformat_id" ref="pasha_private_sale.paperformat_offer_letter"/>
+            <field name="binding_type">report</field>
+        </record>
+
+
+  <template id="sales_quotation">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="doc">
+        <t t-call="web.external_layout">
+          <div class="page" style="font-family: 'Arial'; font-size: 15px;">
+
+            <!-- Header Logo and Title -->
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <img t-att-src="doc.company_id.logo or '/web/static/src/img/logo.png'" style="height: 60px;"/>
+              <h2 style="text-align: right;">TRANSFORMERS <i>LTD.</i></h2>
+            </div>
+
+            <!-- Reference and Date -->
+            <div style="margin-top: 10px;">
+              <strong>Ref:</strong> PTL/CHL/Shahina/26052024-129<br/>
+              <strong>Date:</strong> 26.05.2024
+            </div>
+
+            <!-- Recipient Info -->
+            <p style="margin-top: 10px;">
+              The Managing Director<br/>
+              Credence Houshing Limited<br/>
+              Dhanmondi, Dhaka
+            </p>
+
+            <!-- Subject -->
+            <p style="font-weight: bold; text-decoration: underline;">
+              Sub: Offer for Supply, Installation, Testing &amp; Commissioning of <t t-esc="doc.quotation_title.upper()"/>.
+            </p>
+
+            <!-- Body -->
+            <p>
+              Dear Sir,<br/><br/>
+              We are very proud and pleased to introduce <strong>PASHA Transformers Ltd.</strong> a Sister Concern of
+              PASHA GROUP...
+              <!-- (rest of the paragraph content continues as seen in your image) -->
+            </p>
+
+            <!-- Terms & Conditions -->
+            <h4><u>Terms &amp; Conditions:</u></h4>
+            <ol>
+              <li><strong>Price:</strong> Our price is Including of VAT &amp; AIT.</li>
+              <li><strong>Payment:</strong>
+                <ul style="list-style: lower-alpha;">
+                  <li>50% of total value will be paid as advance with work order.</li>
+                  <li>40% will be paid after satisfactory inspection at our factory.</li>
+                  <li>10% will be paid after commissioning within 01 Month.</li>
+                </ul>
+              </li>
+              <li><strong>Offer Validity:</strong> 30 (Thirty) days from the date of offering.</li>
+              <li><strong>Time of Delivery:</strong> 35 days from the date of signing...</li>
+              <li><strong>Warranty:</strong> Standard warranty for 12 months from delivery.</li>
+            </ol>
+
+            <!-- Footer -->
+            <p>
+              Thanking you and assuring you of our best attention at all times.<br/><br/>
+              For <strong>PASHA Transformers Ltd.</strong>
+            </p>
+
+            <div style="display: flex; justify-content: space-between;">
+              <div>
+                <strong>Engr. Shahina Khatun</strong><br/>
+                Assistant Manager (Marketing &amp; Sales)<br/>
+                Mobile: 01827425502
+              </div>
+              <div>
+                <strong>Sonjoy Kumar Das</strong><br/>
+                Assistant General Manager (Marketing &amp; Sales)<br/>
+                Mobile: 01715155054
+              </div>
+            </div>
+
+            <!-- Contact Info -->
+
+
+            <div style="page-break-after: always;"></div>
+
+
+            <div style="text-align: center;">
+              <img t-att-src="doc.company_id.logo or '/web/static/src/img/logo.png'" style="height: 60px;"/>
+              <h2 style="font-weight: bold;">TRANSFORMERS LTD.</h2>
+              <h3 style="border: 1px solid #000; padding: 5px;">PRICE PROPOSAL FOR <t t-esc="doc.quotation_title.upper()"/></h3>
+            </div>
+
+
+            <t t-set="counter" t-value="1"/>
+            <t t-foreach="section_lines.items()" t-as="section_item">
+              <t t-set="part_key" t-value="section_item[0]"/>
+              <t t-set="lines" t-value="section_item[1]"/>
+              <div style="width: 100%; border: 1px solid #000; text-align: center; margin: 10px 0; padding: 5px;">
+                <t t-esc="part_key"/>
+                <span t-if="part_descriptions.get(part_key)">
+                  - <t t-esc="part_descriptions.get(part_key)"/>
+                </span>
+              </div>
+              <table class="table table-sm" style="width: 100%; border: 1px solid #000; border-collapse: collapse;">
+                <thead>
+                  <tr style="background-color: #eee;">
+                    <th style="border: 1px solid #000;">Sl#</th>
+                    <th style="border: 1px solid #000;">Description of Items</th>
+                    <th style="border: 1px solid #000;">U/P (Tk)</th>
+                    <th style="border: 1px solid #000;">Qty</th>
+                    <th style="border: 1px solid #000;">Total (Tk)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <t t-set="counter" t-value="1"/>
+                  <t t-foreach="lines" t-as="line">
+
+                    <tr>
+                      <td style="border: 1px solid #000;">
+                        <t t-esc="counter"/>
+                      </td>
+                      <td style="border: 1px solid #000;">
+                        <t t-esc="line.name"/>
+                      </td>
+                      <td style="border: 1px solid #000; text-align: right;">
+                        <t t-esc="'%.0f' % line.price_unit"/>
+                      </td>
+                      <td style="border: 1px solid #000;">
+                        <t t-esc="line.product_uom_qty"/>
+                        <t t-esc="line.product_uom.name"/>
+                      </td>
+                      <td style="border: 1px solid #000; text-align: right;">
+                        <t t-esc="'%.0f' % line.price_subtotal"/>
+                      </td>
+                    </tr>
+                    <t t-set="counter" t-value="counter + 1"/>
+                  </t>
+                </tbody>
+              </table>
+              <p style="text-align: right; font-weight: bold; margin-top: 5px;">
+                Sub Total Amount in Taka <t t-esc="part_key"/>:
+                <t t-esc="'%.0f' % part_subtotals.get(part_key, 0)"/>
+              </p>
+
+
+            </t>
+
+            <table class="table table-sm" style="width: 100%; margin-top: 20px;">
+              <tr>
+                <th colspan="3" style="text-align: center; font-size: 16px; font-weight: bold; background: #f5f5f5;">
+                  Price Summary
+                </th>
+              </tr>
+              <tr style="background-color: #eee;">
+                <th style="border: 1px solid #000;">Part</th>
+                <th style="border: 1px solid #000;">Description</th>
+                <th style="border: 1px solid #000; text-align: right;">Total (Tk)</th>
+              </tr>
+              <t t-set="grand_total" t-value="0"/>
+              <t t-foreach="part_subtotals.items()" t-as="item">
+                <t t-set="part_key" t-value="item[0]"/>
+                <t t-set="subtotal" t-value="item[1]"/>
+                <tr>
+                  <td style="border: 1px solid #000;">
+                    <strong><t t-esc="part_key"/></strong>
+                  </td>
+                  <td style="border: 1px solid #000;">
+                    <t t-esc="part_descriptions.get(part_key)"/>
+                  </td>
+                  <td style="border: 1px solid #000; text-align: right;">
+                    <t t-esc="'%.0f' % subtotal"/>
+                  </td>
+                </tr>
+                <t t-set="grand_total" t-value="grand_total + subtotal"/>
+              </t>
+              <tr style="font-weight: bold; border-top: 1px solid #000;">
+                <td colspan="2" style="text-align: right; border: 1px solid #000;">
+                  Grand Total Amount in Taka (All Parts) Including VAT &amp; AIT:
+                </td>
+                <td style="text-align: right; border: 1px solid #000;">
+                  <t t-esc="'%.2f' % grand_total"/>
+                </td>
+              </tr>
+            </table>
+
+            <div style="page-break-after: always;"></div>
+
+
+      <div>
+
+        <style>
+         tr, th, td{
+            border: 1px solid #000;
+            border-collapse: collapse;
+            padding: 5px;
+          }
+
+          th {
+            background-color: #f2f2f2;
+          }
+
+          h2, h3, h4 {
+            margin: 10px 0;
+          }
+
+          ul {
+            list-style-type: disc;
+            margin-left: 20px;
+          }
+
+          .table-bordered {
+            width: 100%;
+            border-collapse: collapse;
+          }
+
+         table {
+           border: 1px solid #000 !important;
+         }
+
+         .center-row {
+           border-left: 1px solid black !important;
+           border-right: 1px solid black !important;
+           border-top: none;
+           border-bottom: none;
+           padding-top: 0;
+           padding-bottom: 0;
+           text-align: center;
+         }
+
+
+        </style>
+
+        <h2 style="text-align: center;">TECHNICAL SPECIFICATION</h2>
+
+        <table class="table table-bordered" style="width: 100%;">
+          <thead>
+            <tr style="border: 1px solid #000; background-color: #f5f5f5;">
+              <th style="width: 10%;">Sl. No.</th>
+              <th style="width: 10%;">Qty.</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <t t-foreach="grouped_products" t-as="product">
+              <tr style="page-break-inside: avoid; border-bottom: none" >
+                <td class="text-center" style="border-bottom: none"><t t-esc="product['serial']"></t></td>
+                <td style="border-bottom: none"></td>
+                <td style="border-bottom: none">
+                  <span>
+                    <t t-esc="product['technical_specification']"></t>
+                  </span>
+                  <br/>
+                  <t t-if="product['has_raw_material']">
+                    <strong>Raw Materials</strong>
+                  </t>
+
+                </td>
+              </tr>
+              <t t-if="product['none_type']">
+                <t t-foreach="product['none_type']" t-as="none_type">
+                  <tr style="border: none">
+                    <td style="border: none"></td>
+                    <td style="border: none" class="center-row"><t t-esc="none_type.quantity"></t></td>
+                    <td style="border: none">
+                      <span>
+                        <t t-esc="none_type.product_id.name"></t> <br/>
+                        <t t-esc="none_type.raw_material_description"></t>
+                      </span>
+                    </td>
+                  </tr>
+              </t>
+              </t>
+
+              <t t-if="product['incoming_raw_materials']">
+                <tr style="border: none">
+                  <td style="border: none"></td>
+                  <td style="border: none" class="center-row"></td>
+                  <td style="border: none"><strong style="border-bottom: 1px solid black;">Incoming</strong></td>
+                </tr>
+                <t t-foreach="product['incoming_raw_materials']" t-as="incoming">
+                  <tr style="border: none">
+                    <td style="border: none"></td>
+                    <td style="border: none" class="center-row"><t t-esc="incoming.quantity"></t></td>
+                    <td style="border: none">
+                      <span>
+                        <t t-esc="incoming.product_id.name"></t>
+                      </span>
+                      <br/>
+                        <span>
+                            <t t-esc="incoming.raw_material_description"></t>
+                        </span>
+                    </td>
+                  </tr>
+                </t>
+              </t>
+              <t t-if="product['outgoing_raw_materials']">
+                <tr style="border: none">
+                  <td style="border: none"></td>
+                  <td style="border: none" class="center-row"></td>
+                  <td style="border: none"><strong style="border-bottom: 1px solid black;">Outgoing</strong></td>
+                </tr>
+                <t t-foreach="product['outgoing_raw_materials']" t-as="outgoing">
+                  <tr style="border: none">
+                    <td style="border: none"></td>
+                    <td style="border: none" class="center-row"><t t-esc="outgoing.quantity"></t></td>
+                    <td style="border: none">
+                      <span>
+                        <t t-esc="outgoing.product_id.name"></t>
+                      </span>
+                      <br/>
+                      <span>
+                        <t t-esc="outgoing.raw_material_description"></t>
+                      </span>
+                    </td>
+                  </tr>
+                </t>
+              </t>
+
+
+            </t>
+
+
+
+          </tbody>
+        </table>
+
+      </div>
+
+
+
+            <div class="footer" style="margin-top: 20px; font-size: 15px; border-top: 5px solid #ccc; padding-top: 10px;">
+              <table width="100%" style="border: none;">
+                <tr style="border: none;">
+                  <td style="border: none;">
+                    <strong>Head Office:</strong> South Avenue Tower<br/>
+                    Block-B (2nd Floor), H# 50, R# 03<br/>
+                    Gulshan-1, Dhaka 1212, Bangladesh
+                  </td>
+                  <td style="border: none;"><strong>Factory:</strong> Plot # 1664-1672,<br/>
+                    Mawna, Shailat Bazar Road, <br/>
+                    Sreepur, Gazipur, Bangladesh
+
+                  </td>
+                  <td style="border: none;"><strong>PH:</strong> +88 02 8835409, Fax: 8835410 <br/>
+                    <strong>Email:</strong>
+                    info@pashagroup.com.bd<br/>
+                    <strong>Web:</strong> www.pashagroup.com.bd
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </t>
+      </t>
+    </t>
+  </template>
+</odoo>

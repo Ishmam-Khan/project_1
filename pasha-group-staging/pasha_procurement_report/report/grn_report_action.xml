@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="grn_report_action" model="ir.actions.report">
+            <field name="name">GRN</field>
+            <field name="model">stock.picking</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">pasha_procurement_report.grn_report_templates</field>
+            <field name="report_file">pasha_procurement_report.grn_report_templates</field>
+            <field name="print_report_name">'GRN - %s ' % (object.name)</field>
+            <field name="binding_model_id" ref="stock.model_stock_picking"/>
+            <field name="paperformat_id" ref="pasha_procurement_report.pasha_procurement_report_paperformat"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

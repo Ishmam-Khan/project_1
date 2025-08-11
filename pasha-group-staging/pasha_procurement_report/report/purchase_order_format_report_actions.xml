@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="purchase_order_format_report_action" model="ir.actions.report">
+        <field name="name">PO format report</field>
+        <field name="model">purchase.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">pasha_procurement_report.purchase_order_format_report_template</field>
+        <field name="report_file">pasha_procurement_report.purchase_order_format_report_template</field>
+        <field name="print_report_name">'Purchase Order format - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="misl_rfq.model_purchase_order"/>
+        <field name="paperformat_id" ref="pasha_procurement_report.pasha_procurement_report_paperformat"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

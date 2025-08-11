@@ -1,0 +1,88 @@
+.smile_ribbon {
+    position: absolute;
+    right: var(--right, 10px);
+    top: var(--top, -3px);
+    filter: drop-shadow(2px 3px 2px rgba(0, 0, 0, 0.5));
+}
+
+.smile_ribbon > .content {
+    color: white;
+    font-size: 1.25rem;
+    text-align: center;
+    font-weight: 400;
+    background: var(--color, #2ca7d8) linear-gradient(45deg, rgba(0, 0, 0, 0) 0%, rgba(255, 255, 255, 0.25) 100%);
+    padding: 8px 2px 4px;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 100%, 0 100%);
+    width: var(--width, 32px);
+    min-height: var(--height, 36px);
+    transition: clip-path 1s, padding 1s, background 1s;
+}
+
+.smile_ribbon.slant-up > .content {
+    clip-path: polygon(
+            0 0,
+            100% 0,
+            100% calc(100% - 12px),
+            50% calc(100% - 6px),
+            0 100%
+    );
+}
+
+.smile_ribbon.slant-down > .content {
+    clip-path: polygon(
+            0 0,
+            100% 0,
+            100% 100%,
+            50% calc(100% - 6px),
+            0 calc(100% - 12px)
+    );
+}
+
+.smile_ribbon.down > .content {
+    clip-path: polygon(
+            0 0,
+            100% 0,
+            100% calc(100% - 8px),
+            50% 100%,
+            0 calc(100% - 8px)
+    );
+}
+
+.smile_ribbon.up > .content {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 8px), 0 100%);
+}
+
+.smile_ribbon.check > .content {
+    clip-path: polygon(
+            0 0,
+            100% 0,
+            100% calc(100% - 20px),
+            40% 100%,
+            0 calc(100% - 12px)
+    );
+}
+
+.text-bolder {
+    font-weight: bolder;
+}
+
+.text-bold {
+    font-weight: bold;
+}
+
+.o_form_view .o_form_sheet_bg > .o_form_sheet {
+    max-width: 1550px !important;
+}
+
+
+.signature-blocks hr {
+    width: 160px;
+    box-shadow: none;
+    border: 0;
+    border-bottom: 1px solid #ddd;
+    margin: auto auto 10px;
+}
+
+.signature-blocks img {
+    max-height: 50px;
+}

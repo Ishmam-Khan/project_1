@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data noupdate="0">
+        <record id="module_category_tender" model="ir.module.category">
+            <field name="name">Tender</field>
+            <field name="description">Helps you handle your sale advance</field>
+        </record>
+
+        <record id="tender_admin" model="res.groups">
+            <field name="name">Admin</field>
+            <field name="category_id" ref="pasha_tender.module_category_tender"/>
+        </record>
+
+        <record id="tender_accounts" model="res.groups">
+            <field name="name">Accounts</field>
+            <field name="category_id" ref="pasha_tender.module_category_tender"/>
+        </record>
+
+        <record id="tender_floating_multi_company_rule" model="ir.rule">
+            <field name="name">TF: Multi-company</field>
+            <field name="model_id" ref="pasha_tender.model_tender_floating"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <record id="tender_bank_guarantee_multi_company_rule" model="ir.rule">
+            <field name="name">BG: Multi-company</field>
+            <field name="model_id" ref="pasha_tender.model_bank_guarantee"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <record id="tender_joint_venture_multi_company_rule" model="ir.rule">
+            <field name="name">JV: Multi-company</field>
+            <field name="model_id" ref="pasha_tender.model_joint_venture"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <record id="tender_opening_multi_company_rule" model="ir.rule">
+            <field name="name">Tender Opening: Multi-company</field>
+            <field name="model_id" ref="pasha_tender.model_tender_opening"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <record id="tender_tender_preparation_multi_company_rule" model="ir.rule">
+            <field name="name">Tender Preparation: Multi-company</field>
+            <field name="model_id" ref="pasha_tender.model_tender_preparation"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <record id="performance_guarantee_multi_company_rule" model="ir.rule">
+            <field name="name">Performance Guarantee: Multi-company</field>
+            <field name="model_id" ref="pasha_tender.model_performance_guarantee"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <record id="advance_performance_guarantee_multi_company_rule" model="ir.rule">
+            <field name="name">Advance Performance Guarantee: Multi-company</field>
+            <field name="model_id" ref="pasha_tender.model_advance_performance_guarantee"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+    </data>
+</odoo>

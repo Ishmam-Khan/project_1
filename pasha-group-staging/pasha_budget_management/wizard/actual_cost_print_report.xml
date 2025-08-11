@@ -1,0 +1,40 @@
+<odoo>
+    <record id="view_actual_cost_print_report_wizard_form" model="ir.ui.view">
+        <field name="name">actual.cost.print.report.wizard.form</field>
+        <field name="model">actual.cost.print.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generate Actual Cost Report">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="date_from" widget="date"/>
+                            <field name="date_to" widget="date"/>
+
+                        </group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="project_id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_print_report" string="Print Report" type="object" class="oe_highlight"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_actual_cost_print_report_wizard" model="ir.actions.act_window">
+        <field name="name">Actual Cost Report</field>
+        <field name="res_model">actual.cost.print.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+
+
+
+</odoo>

@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_dairy_animal" model="ir.actions.act_window">
+        <field name="name">Animals</field>
+        <field name="res_model">dairy.farm.animal</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first animal record
+            </p>
+        </field>
+    </record>
+
+    <record id="action_animal_health" model="ir.actions.act_window">
+        <field name="name">Health</field>
+        <field name="res_model">dairy.farm.animal.health</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first animal health record
+            </p>
+        </field>
+    </record>
+
+    <record id="action_milk_sheet" model="ir.actions.act_window">
+        <field name="name">Milk Sheet</field>
+        <field name="res_model">dairy.milk.sheet</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first animal milk sheet
+            </p>
+        </field>
+    </record>
+
+
+    <record id="action_breeding_record" model="ir.actions.act_window">
+        <field name="name">Breeding Records</field>
+        <field name="res_model">breeding.record</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_animal_weight" model="ir.actions.act_window">
+        <field name="name">Animal Weights</field>
+        <field name="res_model">animal.weight</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_daily_milk_sheet" model="ir.actions.act_window">
+        <field name="name">Daily Milk Sheets</field>
+        <field name="res_model">daily.milk.sheet</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+<!--    <menuitem id="menu_daily_milk" -->
+<!--              name="Milk Management" -->
+<!--              parent="menu_dairy_farm_root"/>-->
+<!--    <menuitem id="menu_daily_milk_sheet_action" name="Daily Milk Sheet" parent="menu_daily_milk" action="action_daily_milk_sheet"/>-->
+
+    <record id="action_milk_inventory" model="ir.actions.act_window">
+        <field name="name">Milk Inventory</field>
+        <field name="res_model">milk.inventory</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first ..
+            </p>
+        </field>
+    </record>
+
+    <record id="action_manure" model="ir.actions.act_window">
+        <field name="name">Manure</field>
+        <field name="res_model">dairy.farm.animal</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first ..
+            </p>
+        </field>
+    </record>
+
+    <record id="action_distributions" model="ir.actions.act_window">
+        <field name="name">Distributions</field>
+        <field name="res_model">dairy.farm.animal</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first ..
+            </p>
+        </field>
+    </record>
+
+    <record id="action_purchase" model="ir.actions.act_window">
+        <field name="name">Purchase</field>
+        <field name="res_model">dairy.farm.animal</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first ..
+            </p>
+        </field>
+    </record>
+
+    <record id="action_accounting" model="ir.actions.act_window">
+        <field name="name">Accounting</field>
+        <field name="res_model">dairy.farm.animal</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first ..
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_dairy_farm_root"
+              name="Dairy Farm"
+              sequence="10"/>
+
+    <menuitem id="menu_dairy_animal"
+              name="Animal"
+              parent="menu_dairy_farm_root"
+              action="action_dairy_animal"
+              sequence="20"/>
+
+    <menuitem id="menu_dairy_animal_main"
+              name="Animal Main Menu"
+              parent="menu_dairy_animal"
+              action="action_dairy_animal"
+              sequence="200"/>
+
+      <menuitem id="menu_milk_sheet"
+                name="Milk Sheet"
+                parent="menu_dairy_animal"
+                action="action_milk_sheet"
+                sequence="2" />
+
+    <menuitem id="menu_animal_health"
+              name="Health"
+              parent="menu_dairy_animal"
+              action="action_animal_health"
+              sequence="40"/>
+
+    <menuitem id="menu_animal_breeding"
+              name="Breeding"
+              parent="menu_dairy_animal"
+              action="action_breeding_record"
+              sequence="41"/>
+
+
+    <menuitem id="menu_animal_weight"
+              name="Weight"
+              parent="menu_dairy_animal"
+              action="action_animal_weight"
+    />
+
+    <menuitem id="menu_dairy_milk"
+              name="Milk"
+              parent="menu_dairy_farm_root"
+              action="action_dairy_animal"
+              sequence="21"/>
+
+    <menuitem id="menu_daily_milk_milksheet"
+              name="Milk Sheet Management"
+              parent="menu_dairy_milk"
+              action="action_daily_milk_sheet"
+              sequence="350"
+    />
+    <!--  <menuitem id="menu_"-->
+    <!--            name=""-->
+    <!--            parent="menu_dairy_farm_root"-->
+    <!--            action="action_"-->
+    <!--            sequence="2" />-->
+    <menuitem id="menu_milk_inventory"
+              name="Milk Inventory"
+              parent="menu_dairy_farm_root"
+              action="action_milk_inventory"
+              sequence="22"/>
+
+    <menuitem id="menu_manure"
+              name="Manure"
+              parent="menu_dairy_farm_root"
+              sequence="23"
+              action="action_manure"/>
+
+    <!-- Updated Submenus with Actions -->
+
+    <menuitem id="menu_farmer_manure_storage"
+              name="Storage"
+              parent="menu_manure"
+              action="action_manure_storage"
+              sequence="1"/>
+
+    <menuitem id="menu_farmer_manure_application"
+              name="Application"
+              parent="menu_manure"
+              action="action_manure_application"
+              sequence="2"/>
+
+    <menuitem id="menu_farmer_manure_composting"
+              name="Composting"
+              parent="menu_manure"
+              action="action_manure_composting"
+              sequence="3"/>
+
+    <menuitem id="menu_distributions"
+              name="Distributions"
+              parent="menu_dairy_farm_root"
+              action="action_distributions"
+              sequence="24"/>
+    <menuitem id="menu_purchase"
+              name="Purchase"
+              parent="menu_dairy_farm_root"
+              action="action_purchase"
+              sequence="25"/>
+    <menuitem id="menu_accounting"
+              name="Accounting"
+              parent="menu_dairy_farm_root"
+              action="action_accounting"
+              sequence="26"/>
+
+
+    <menuitem id="menu_configuration"
+              name="Configuration"
+              parent="menu_dairy_farm_root"
+              sequence="30"/>
+
+    <menuitem id="submenu_animal_health"
+              name="Animal Health"
+              parent="menu_configuration"
+              action="action_animal_health"
+              sequence="31"/>
+
+    <menuitem id="submenu_farm_equipments"
+              name="Farm Equipments"
+              parent="menu_configuration"
+              action="action_farm_equipment"
+              sequence="32"/>
+
+    <menuitem id="submenu_manure_type"
+              name="Manure Type"
+              parent="menu_configuration"
+              action="action_manure_type"
+              sequence="32"/>
+
+    <menuitem id="submenu_animal_breed"
+              name="Animal Breed"
+              parent="menu_configuration"
+              action="action_animal_breed"
+              sequence="32"/>
+
+    <menuitem id="submenu_animal_type"
+              name="Animal Type"
+              parent="menu_configuration"
+              action="action_animal_type"
+              sequence="32"/>
+
+</odoo>

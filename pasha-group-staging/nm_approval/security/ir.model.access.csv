@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+nm_approval.access_approval_config_user,access_approval_config_user,nm_approval.model_approval_config,base.group_user,1,0,0,0
+nm_approval.access_approval_line_user,access_approval_line_user,nm_approval.model_approval_line,base.group_user,1,0,0,0
+
+nm_approval.access_approval_config_manager,access_approval_config,nm_approval.model_approval_config,base.group_erp_manager,1,1,1,1
+nm_approval.access_approval_line_manager,access_approval_line,nm_approval.model_approval_line,base.group_erp_manager,1,1,1,1

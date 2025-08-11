@@ -1,0 +1,55 @@
+<odoo>
+    <data>
+        <record id="stock_picking_delivery_inherit_form_view" model="ir.ui.view">
+            <field name="name">stock.picking.inherit.delivery.form.view</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook/page[@name='note']" position="after">
+                    <page string="Primary Inspection" name="primary_inspection"
+                          invisible="picking_type_code != 'outgoing'">
+                        <group>
+                            <group>
+                                <field name="date" readonly="state == 'done' and is_locked"/>
+                                <field name="name_of_inspector" placeholder="Mandatory input from inspector"
+                                       readonly="state == 'done' and is_locked"/>
+                                <field name="name_of_organization" readonly="state == 'done' and is_locked"/>
+                                <field name="description" readonly="state == 'done' and is_locked"/>
+                            </group>
+
+                            <group>
+                                <field name="attachment_name"/>
+                                <field name="attachment_ids" class="o_website_sale_image_list"
+                                       context="{'default_name': name}" mode="kanban" add-label="Upload More Docs"/>
+                                <field name="delivery_status" readonly="state == 'done' and is_locked"
+                                       widget="selection_badge"/>
+                            </group>
+                        </group>
+                    </page>
+
+                    <page string="Secondary Inspection" name="secondary_inspection"
+                          invisible="picking_type_code != 'outgoing'">
+                        <group>
+                            <group>
+                                <field name="secondary_inspection_date" readonly="state == 'done' and is_locked"/>
+                                <field name="secondary_inspector_name" placeholder="Mandatory input from inspector"
+                                       readonly="state == 'done' and is_locked"/>
+                                <field name="secondary_inspect_organization" readonly="state == 'done' and is_locked"/>
+                                <field name="secondary_inspection_description" readonly="state == 'done' and is_locked"/>
+                            </group>
+
+                            <group>
+                                <field name="secondary_attachment_name"/>
+                                <field name="secondary_attachment_ids" class="o_website_sale_image_list"
+                                       context="{'default_name': name}" mode="kanban" add-label="Upload More Docs"/>
+                                <field name="secondary_delivery_status" readonly="state == 'done' and is_locked"
+                                       widget="selection_badge"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

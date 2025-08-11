@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="account_view_move_form_inherit_asset_user_location" model="ir.ui.view">
+        <field name="name">account.move.form.asset.user.location</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook/page[1]/field[@name='invoice_line_ids']/list/field[@name='analytic_distribution']"
+                   position="after">
+                <field name="asset_user_id" options="{'no_create_edit': True, 'no_create':True}"
+                       readonly="parent.state != 'draft'"
+                       column_invisible="parent.move_type not in ('in_invoice', 'in_refund')"/>
+
+                <field name="asset_location_id" options="{'no_create_edit': True, 'no_create':True}"
+                       readonly="parent.state != 'draft'"
+                       column_invisible="parent.move_type not in ('in_invoice', 'in_refund')"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

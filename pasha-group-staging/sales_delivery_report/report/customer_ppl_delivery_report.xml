@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="customer_ppl_project_report_xlsx" model="ir.actions.report">
+        <field name="name">Customer PPl Delivery XLSX</field>
+        <field name="model">sales.delivery.customer.report.wizard</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">sales_delivery_report.customer_ppl_delivery_report</field>
+        <field name="report_file">sales_delivery_report.customer_ppl_delivery_report</field>
+    </record>
+</odoo>

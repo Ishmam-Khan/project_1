@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="budget_report_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <t t-foreach="docs" t-as="doc">
+                        <!-- Header -->
+                        <div class="mb-5">
+                            <h3 class="text-center">ORDER BUDGETARY COSTING SHEET </h3>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <div class="">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center p-2" t-esc="doc.sale_order_id.quotation_title"/>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-center p-2" t-esc="doc.sale_order_id.partner_id.name"/>
+                                        </tr>
+<!--                                        <tr>-->
+<!--                                            <th class="text-center p-2"> Location: <span  t-esc="doc.sale_order_id.partner_id.address_get(['default'])"/></th>-->
+<!--                                        </tr>-->
+
+                                        <tr>
+                                            <th class="text-center p-2" style="white-space: nowrap;">
+                                                Location:
+                                                <span t-field="doc.sale_order_id.partner_id"
+                                                      t-options="{'widget': 'contact', 'fields': ['address'], 'no_marker': True}"/>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                </table>
+                            </div>
+                            <div class="">
+                                 <table class="table table-bordered">
+                                    <thead>
+                                        <tr style="border-left:0;">
+                                            <th class="text-center border-0" style="border-left:0;">Offer No.</th>
+                                            <th colspan="2" class="text-center"></th>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-center border-0 p-2" style="border: none;">Project Offer Value</th>
+                                            <th class="text-center" t-esc="'%.2f' % get_totals(doc)['grand']['sales']"/>
+                                            <th class="text-center"></th>
+                                        </tr>
+                                         <tr>
+                                            <th class="text-center border-0" style="border: none;">Discount</th>
+                                             <th class="text-center">-</th>
+                                            <th class="text-center">0%</th>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-center border-0" style="border: none;">Total Project Value</th>
+                                            <th class="text-center" t-esc="'%.2f' % get_totals(doc)['grand']['sales']"/>
+                                            <th class="text-center"></th>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-center border-0" style="border: none;">NM</th>
+                                            <th class="text-center p-2" t-esc="'%.2f' % get_totals(doc)['grand']['net_margin']"/>
+                                            <th class="text-center p-2" t-esc="'%.2f' % get_totals(doc)['grand']['margin_percent']  + ' %'"/>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-center border-0">Advance Received</th>
+                                            <th class="text-center">-</th>
+                                            <th class="text-center">0%</th>
+                                        </tr>
+                                    </thead>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Payment Terms -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <strong>Payment Terms:</strong>
+                                <span t-esc="doc.sale_order_id.note"/>
+                            </div>
+                        </div>
+
+                        <!-- Manufacturing Section -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <table class="table table-bordered">
+                                   <thead style="background-color: #f2f2f2;">
+                                        <tr>
+                                            <th class="text-center fw-bold">SIN No.</th>
+                                            <th class="text-center fw-bold">Items</th>
+                                            <th class="text-center fw-bold">Sales Value (Tk.)</th>
+                                            <th class="text-center fw-bold">Cost (Approx) (Tk.)</th>
+                                            <th class="text-center fw-bold">Margin (Tk.)</th>
+                                            <th class="text-center fw-bold">% on Total Value</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        <!-- Manufacturing Products Section -->
+                                        <tr>
+                                            <td></td>
+                                            <td class="text-center fw-bold"><strong>Manufacturing:</strong></td>
+                                            <td colspan="4"></td>
+                                        </tr>
+                                        <t t-foreach="get_data(doc)['manufacturing']" t-as="product">
+                                            <tr>
+                                                <td></td>
+                                                <td t-esc="product['name']"/>
+                                                <td class="text-end" t-esc="'%.2f' % product['sales_value']"/>
+                                                <td class="text-end" t-esc="'%.2f' % product['cost']"/>
+                                                <td class="text-end" t-esc="'%.2f' % product['margin']"/>
+                                                <td class="text-end" t-esc="'%.2f' % product['margin_percent'] + ' %'"/>
+                                            </tr>
+                                        </t>
+                                        <tr>
+                                            <td></td>
+                                            <td colspan="1" class="fw-bold"><strong>Sub Total: MFG</strong></td>
+                                            <td class="text-end" t-esc="'%.2f' % get_totals(doc)['manufacturing']['sales']"/>
+                                            <td class="text-end" t-esc="'%.2f' % get_totals(doc)['manufacturing']['cost']"/>
+                                            <td class="text-end" t-esc="'%.2f' % get_totals(doc)['manufacturing']['margin']"/>
+                                            <td class="text-end" t-esc="'%.2f' % get_totals(doc)['manufacturing']['margin_percent'] + ' %'"/>
+                                        </tr>
+
+                                        <!-- Other Products Section -->
+                                        <tr>
+                                            <td></td>
+                                            <td class="text-center fw-bold"><strong>Others:</strong></td>
+                                            <td colspan="4"></td>
+
+                                        </tr>
+                                        <t t-foreach="get_data(doc)['other_products']" t-as="product">
+                                            <tr>
+                                                <td></td>
+                                                <td t-esc="product['name']"/>
+                                                <td class="text-end" t-esc="'%.2f' % product['sales_value']"/>
+                                                <td class="text-end" t-esc="'%.2f' % product['cost']"/>
+                                                <td class="text-end" t-esc="'%.2f' % product['margin']"/>
+                                                <td class="text-end" t-esc="'%.2f' % product['margin_percent'] + ' %'"/>
+                                            </tr>
+                                        </t>
+
+                                        <tr>
+                                            <td></td>
+                                            <td colspan="1" class="fw-bold"><strong>Sub Total: Others</strong></td>
+                                            <td class="text-end" t-esc="'%.2f' % get_totals(doc)['other_products']['sales']"/>
+                                            <td class="text-end" t-esc="'%.2f' % get_totals(doc)['other_products']['cost']"/>
+                                            <td class="text-end" t-esc="'%.2f' % get_totals(doc)['other_products']['margin']"/>
+                                            <td class="text-end" t-esc="'%.2f' % get_totals(doc)['other_products']['margin_percent'] + ' %'"/>
+                                        </tr>
+                                        <tr>
+                                            <td></td>
+                                            <td colspan="1" class="fw-bold"><strong>TOTAL VALUE</strong></td>
+                                            <td class="text-end" t-esc="'%.2f' % get_totals(doc)['total_cost']['sales']"/>
+                                            <td class="text-end" t-esc="'%.2f' % get_totals(doc)['total_cost']['cost']"/>
+                                            <td class="text-end" t-esc="'%.2f' % get_totals(doc)['total_cost']['margin']"/>
+                                            <td class="text-end" t-esc="'%.2f' % get_totals(doc)['total_cost']['margin_percent'] + ' %'"/>
+                                        </tr>
+
+                                        <!-- Other Costs Section -->
+                                        <tr>
+                                            <td></td>
+                                            <td class="text-start fw-bold">Less:</td>
+                                            <td colspan="4"></td>
+
+                                        </tr>
+                                        <t t-foreach="get_data(doc)['other_costs']" t-as="cost">
+                                            <tr>
+                                                <td></td>
+                                                <td colspan="3" t-esc="cost['name']"/>
+<!--                                                <td class="text-end" t-esc="'%.2f' % cost['sales_value']"/>-->
+                                                <td class="text-end" t-esc="'%.2f' % cost['cost']"/>
+<!--                                                <td class="text-end" t-esc="'%.2f' % cost['margin']"/>-->
+                                                <td class="text-end" t-esc="'%.2f' % cost['margin_percent'] + ' %'"/>
+<!--                                                <td></td>-->
+
+                                            </tr>
+                                        </t>
+                                        <tr>
+                                            <td colspan="4" class="text-end fw-bold"><strong>Total Others OH</strong></td>
+<!--                                            <td class="text-end" t-esc="'%.2f' % get_totals(doc)['other_costs']['sales']"/>-->
+                                            <td class="text-end" t-esc="'%.2f' % get_totals(doc)['other_costs']['cost']"/>
+<!--                                            <td class="text-end" t-esc="'%.2f' % get_totals(doc)['other_costs']['margin']"/>-->
+<!--                                            <td class="text-end" t-esc="'%.2f' % get_totals(doc)['other_costs']['margin_percent'] + ' %'"/>-->
+                                            <td></td>
+                                        </tr>
+
+                                        <!-- Grand Total -->
+                                        <tr>
+                                            <td colspan="4" class="text-end fw-bold"><strong>Total Cost in Taka</strong></td>
+                                            <td class="text-end" t-esc="'%.2f' % get_totals(doc)['grand']['cost']"/>
+<!--                                            <td class="text-end" t-esc="'%.2f' % get_totals(doc)['grand']['cost']"/>-->
+<!--                                            <td class="text-end" t-esc="'%.2f' % get_totals(doc)['grand']['margin']"/>-->
+                                            <td></td>
+                                        </tr>
+                                         <tr>
+                                            <td colspan="4" class="text-end fw-bold"><strong>Net Margin</strong></td>
+                                            <td class="text-end" t-esc="'%.2f' % get_totals(doc)['grand']['net_margin']"/>
+<!--                                            <td class="text-end" t-esc="'%.2f' % get_totals(doc)['grand']['cost']"/>-->
+<!--                                            <td class="text-end" t-esc="'%.2f' % get_totals(doc)['grand']['margin']"/>-->
+                                            <td class="text-end" t-esc="'%.2f' % get_totals(doc)['grand']['margin_percent'] + ' %'"/>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

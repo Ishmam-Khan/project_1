@@ -1,0 +1,134 @@
+<!-- views/view_config.xml -->
+<odoo>
+  <!-- Animal Type -->
+  <record id="view_animal_type_list" model="ir.ui.view">
+    <field name="name">dairy.animal.type.list</field>
+    <field name="model">dairy.animal.type</field>
+    <field name="type">list</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_animal_type_form" model="ir.ui.view">
+    <field name="name">dairy.animal.type.form</field>
+    <field name="model">dairy.animal.type</field>
+    <field name="type">form</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <group><field name="name"/></group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_animal_type" model="ir.actions.act_window">
+    <field name="name">Animal Types</field>
+    <field name="res_model">dairy.animal.type</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <!-- Animal Breed -->
+  <record id="view_animal_breed_list" model="ir.ui.view">
+    <field name="name">dairy.animal.breed.list</field>
+    <field name="model">dairy.animal.breed</field>
+    <field name="type">list</field>
+    <field name="arch" type="xml">
+      <list><field name="name"/></list>
+    </field>
+  </record>
+
+  <record id="view_animal_breed_form" model="ir.ui.view">
+    <field name="name">dairy.animal.breed.form</field>
+    <field name="model">dairy.animal.breed</field>
+    <field name="type">form</field>
+    <field name="arch" type="xml">
+      <form><sheet><group><field name="name"/></group></sheet></form>
+    </field>
+  </record>
+
+  <record id="action_animal_breed" model="ir.actions.act_window">
+    <field name="name">Animal Breeds</field>
+    <field name="res_model">dairy.animal.breed</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <!-- Animal Health -->
+  <record id="view_animal_health_list" model="ir.ui.view">
+    <field name="name">dairy.animal.health.list</field>
+    <field name="model">dairy.animal.health</field>
+    <field name="type">list</field>
+    <field name="arch" type="xml">
+      <list><field name="name"/></list>
+    </field>
+  </record>
+
+  <record id="view_animal_health_form" model="ir.ui.view">
+    <field name="name">dairy.animal.health.form</field>
+    <field name="model">dairy.animal.health</field>
+    <field name="type">form</field>
+    <field name="arch" type="xml">
+      <form><sheet><group><field name="name"/></group></sheet></form>
+    </field>
+  </record>
+
+  <record id="action_animal_health" model="ir.actions.act_window">
+    <field name="name">Animal Health</field>
+    <field name="res_model">dairy.animal.health</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <!-- Manure Type -->
+  <record id="view_manure_type_list" model="ir.ui.view">
+    <field name="name">dairy.manure.type.list</field>
+    <field name="model">dairy.manure.type</field>
+    <field name="type">list</field>
+    <field name="arch" type="xml">
+      <list><field name="name"/></list>
+    </field>
+  </record>
+
+  <record id="view_manure_type_form" model="ir.ui.view">
+    <field name="name">dairy.manure.type.form</field>
+    <field name="model">dairy.manure.type</field>
+    <field name="type">form</field>
+    <field name="arch" type="xml">
+      <form><sheet><group><field name="name"/></group></sheet></form>
+    </field>
+  </record>
+
+  <record id="action_manure_type" model="ir.actions.act_window">
+    <field name="name">Manure Types</field>
+    <field name="res_model">dairy.manure.type</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <!-- Farm Equipment -->
+  <record id="view_farm_equipment_list" model="ir.ui.view">
+    <field name="name">dairy.farm.equipment.list</field>
+    <field name="model">dairy.farm.equipment</field>
+    <field name="type">list</field>
+    <field name="arch" type="xml">
+      <list><field name="name"/></list>
+    </field>
+  </record>
+
+  <record id="view_farm_equipment_form" model="ir.ui.view">
+    <field name="name">dairy.farm.equipment.form</field>
+    <field name="model">dairy.farm.equipment</field>
+    <field name="type">form</field>
+    <field name="arch" type="xml">
+      <form><sheet><group><field name="name"/></group></sheet></form>
+    </field>
+  </record>
+
+  <record id="action_farm_equipment" model="ir.actions.act_window">
+    <field name="name">Farm Equipment</field>
+    <field name="res_model">dairy.farm.equipment</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+</odoo>

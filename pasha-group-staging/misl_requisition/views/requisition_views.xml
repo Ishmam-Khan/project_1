@@ -1,0 +1,934 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+
+        <record model="ir.actions.act_window" id="action_requisition_agreement">
+            <field name="name">Purchase Agreement</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">purchase.requisition</field>
+            <field name="view_mode">form,list</field>
+            <field name="domain">[('custom_requisition_id','=',active_id)]</field>
+            <field name="context">{
+                "default_custom_requisition_id":active_id,
+                "default_user_id": uid,
+                }
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_purchase_agreements_list">
+            <field name="name">Purchase Agreements</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">purchase.requisition</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[('custom_requisition_id','=',active_id)]</field>
+            <field name="context">{
+                "default_custom_requisition_id":active_id,
+                "default_user_id": uid,
+                }
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_po_list">
+            <field name="name">Purchase Orders</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">purchase.order</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[('custom_requisition_id','=',active_id)]</field>
+            <field name="context">{
+                "default_custom_requisition_id":active_id,
+                "default_user_id": uid,
+                }
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_po">
+            <field name="name">Purchase Orders</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">purchase.order</field>
+            <field name="view_mode">form,list</field>
+            <field name="domain">[('custom_requisition_id','=',active_id)]</field>
+            <field name="context">{
+                "default_custom_requisition_id":active_id,
+                "default_user_id": uid,
+                }
+            </field>
+        </record>
+
+        <!--        <record model="ir.actions.act_window" id="action_internal_transfer">-->
+        <!--            <field name="name">Stock Picking</field>-->
+        <!--            <field name="type">ir.actions.act_window</field>-->
+        <!--            <field name="res_model">stock.picking</field>-->
+        <!--            <field name="view_mode">form,list</field>-->
+        <!--            <field name="domain">[('custom_requisition_id','=',active_id)]</field>-->
+        <!--            <field name="context">{-->
+        <!--                "default_custom_requisition_id":active_id,-->
+        <!--                "default_user_id": uid,-->
+        <!--                "default_is_internal": True-->
+        <!--                }-->
+        <!--            </field>-->
+        <!--        </record>-->
+
+        <record model="ir.actions.act_window" id="action_internal_transfer_list">
+            <field name="name">Stock Picking</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.picking</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[('custom_requisition_id','=',active_id)]</field>
+            <field name="context">{
+                "default_custom_requisition_id":active_id,
+                "default_user_id": uid,
+                }
+            </field>
+        </record>
+
+        <record id="requisition_master_form" model="ir.ui.view">
+            <field name="name">requisition.master.form</field>
+            <field name="model">requisition.master</field>
+            <field name="arch" type="xml">
+                <form string="Requisition Form">
+
+                    <header>
+                        <field name="recruitment_status" invisible="1"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,approved"/>
+                        <field name="approval_stage_id"
+                               widget="statusbar"
+                               domain="[('approval_type', '=', requisition_type),('company_id', '=', company_id)]"/>
+                        <button string="Confirm"
+                                invisible="state != 'draft'"
+                                name="confirm"
+                                type="object"
+                                class="oe_highlight"/>
+                        <button string="Approve"
+                                invisible=" state != 'confirmed'"
+                                name="approve"
+                                type="object"
+                                class="oe_highlight"/>
+
+                        <button name="action_send_back" type="object" string="Send Back" class="btn-info"
+                                invisible="is_approved == True or state in ('draft','cancel')"/>
+                        <button string="Cancel"
+                                invisible="state in  ('draft', 'cancel')"
+                                name="action_cancel"
+                                type="object"
+                                confirm="Are you sure you want to cancel this requisition?"
+                        />
+                        <button string="Set To Draft"
+                                invisible="state != 'cancel'"
+                                name="action_draft"
+                                type="object"/>
+                        <button name="action_create_internal_transfer"
+                                type="object"
+                                string="Create Transfer"
+                                invisible="requisition_type not in ('use','inventory') or is_fully_received or
+                                state in ('draft', 'confirmed', 'cancel')"
+                                groups="misl_requisition.misl_requisition_inventory"
+                                class="oe_highlight"/>
+                        <button name="set_recruit"
+                                type="object"
+                                string="Start Recruitment"
+                                class="oe_highlight"
+                                invisible="requisition_type  != 'recruit' or recruitment_status"/>
+                        <button name="stop_recruit"
+                                type="object"
+                                string="Stop Recruitment"
+                                class="oe_highlight"
+                                invisible="requisition_type != 'recruit' or not recruitment_status"/>
+
+                        <button name="create_purchase_requisition"
+                                type="object"
+                                string="Create Purchase Requisition"
+                                class="oe_highlight"
+                                invisible="state  in ('draft', 'confirmed', 'cancel') or requisition_type != 'use'
+                                 or receiving_status == 'full'"
+                                groups="misl_requisition.misl_requisition_purchase"/>
+                    </header>
+
+                    <sheet>
+
+                        <div class="oe_button_box" name="button_box">
+                            <button name="%(action_purchase_agreements_list)d"
+                                    type="action"
+                                    class="oe_stat_button"
+                                    icon="fa-list-alt"
+                                    invisible="agreement_count == 0 or requisition_type != 'purchase'">
+                                <field name="agreement_count"
+                                       widget="statinfo"
+                                       string="Agreements"/>
+                            </button>
+
+                            <button name="action_store_requisition_transfer_list_counter"
+                                    type="object"
+                                    class="oe_stat_button"
+                                    style="height: 60px;"
+                                    icon="fa-list-alt"
+                                    invisible="requisition_type != 'use' or sr_stock_transfer_count == 0"
+                                    groups="misl_requisition.misl_requisition_inventory">
+                                <div class="o_field_widget o_stat_info px-2">
+                                    <field name="sr_stock_transfer_count" widget="statinfo" nolabel="1"/>
+                                    <span class="o_stat_text">Transfer of Store Requisitions</span>
+                                </div>
+                            </button>
+
+                            <!--                            <button name="%(action_po_list)d"-->
+                            <!--                                    type="action"-->
+                            <!--                                    class="oe_stat_button"-->
+                            <!--                                    icon="fa-list-alt"-->
+                            <!--                                    invisible="po_count == 0 or requisition_type != 'purchase'">-->
+                            <!--                                <field name="po_count"-->
+                            <!--                                       widget="statinfo"-->
+                            <!--                                       string="RFQs/Orders"/>-->
+                            <!--                            </button>-->
+
+                            <button name="%(action_internal_transfer_list)d"
+                                    type="action"
+                                    class="oe_stat_button"
+                                    icon="fa-list-alt"
+                                    invisible="transfer_count == 0 or requisition_type not in ('inventory', 'consume')">
+                                <field name="transfer_count" widget="statinfo" string="Transfers"/>
+                            </button>
+
+                        </div>
+
+                        <div class="pull-left">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" readonly="1" force_save="1"/>
+                            </h1>
+                        </div>
+
+
+                        <group>
+
+                            <group>
+                                <h3 class="text_value_color">
+                                    Requester Information
+                                </h3>
+                                <field name="initiator_id" readonly="1"/>
+                                <field name="employee_id" readonly="state !=  'draft'"
+                                       domain="[('company_id', '=', company_id)]"
+                                       options="{'no_create_edit': True, 'no_create':True}"/>
+                                <field name="company_id"/>
+                                <field name="is_from_sr_wizard" invisible="True"/>
+                                <!--                                <field name="can_create_purchase_requisition" column_invisible="1"/>-->
+
+                                <!--   -->
+                                <!--                                <field name="operating_unit_id" options="{'no_create_edit': True, 'no_open': True, 'no_create':True}"/>-->
+                                <field name="department_id"/>
+                                <field name="project_id" readonly="state !=  'draft'"
+                                       domain="[('company_id', '=', company_id)]"
+                                       options="{'no_create_edit': True, 'no_create':True}"
+                                       required="1"/>
+<!--                                       required="requisition_type == 'use'"/>-->
+                                <field name="budget_id"
+                                       options="{'no_create_edit': True, 'no_create':True}"
+                                       invisible="requisition_type not in ['use']" force_save="1"/>
+                                <field name="warehouse_id"
+                                       options="{'no_create_edit': True, 'no_open': True, 'no_create':True}"
+                                       readonly="state !=  'draft'" invisible="requisition_type not in ['inventory']"
+                                       domain="[('company_id', '=', company_id)]"/>
+
+                                <field name="source_location_id"
+                                       options="{'no_create': 1, 'no_edit': 1, 'no_create_edit': 1, 'no_open': 1}"
+                                       invisible="requisition_type not in ['inventory']"
+                                       readonly="state !=  'draft'" required="True"/>
+
+                                <field name="is_fully_received" invisible="1"/>
+                            </group>
+
+                            <group string="Requesting For">
+                                <field name="requisition_type"
+                                       readonly="state !=  'draft' or requisition_type == 'budget'"
+                                       force_save="1" invisible="1"/>
+                                <field name="master_requisition_domain_ids" invisible="1"/>
+                                <field name="master_requisition_linked_domain_ids" invisible="1"/>
+                                <field name="master_requisition_linked_ids"
+                                       domain="[('id', 'in', master_requisition_linked_domain_ids)]"
+                                       widget="many2many_tags"
+                                       force_save="1"
+                                       invisible="requisition_type in ('use')"
+                                       readonly="state == 'approved' or is_from_sr_wizard"/>
+
+
+                                <!--                                <field name="master_requisition" options="{'no_create_edit': True, 'no_create':True}"-->
+                                <!--                                       invisible="requisition_type in ('use', 'budget') or  master_requisition_linked_ids"-->
+                                <!--                                       readonly="state !=  'draft'"-->
+                                <!--                                       context="{'search_view_ref': 'misl_requisition.requisition_master_search'}"-->
+                                <!--                                       domain="[('id', 'in', master_requisition_domain_ids)]"/>-->
+                                <field name="master_requisition" options="{'no_create_edit': True, 'no_create':True}"
+                                       readonly="state !=  'draft'"
+                                       context="{'search_view_ref': 'misl_requisition.requisition_master_search'}"
+                                       domain="[('id', 'in', master_requisition_domain_ids)]" invisible="1"/>
+                                <field name="requesting_warehouse" readonly="1" invisible="1"
+                                       options="{'no_create': 1, 'no_edit': 1, 'no_create_edit': 1, 'no_open': 1}"/>
+                                <field name="requester_department_id"
+                                       options="{'no_create_edit': True, 'no_open': True, 'no_create':True}"
+                                       readonly="state !=  'draft'"/>
+                                <field name="requisition_date" required="1" readonly="1"/>
+                                <field name="date_required" required="1"
+                                       readonly="state in ('approved', 'closed', 'cancel')"/>
+                                <field name="requesting_warehouse" required="1"
+                                       readonly="state in ('approved', 'closed', 'cancel')"
+                                       options="{'no_create': 1, 'no_edit': 1, 'no_create_edit': 1, 'no_open': 1}"/>
+
+                                <field name="location_id" required="1"
+                                       readonly="state in ('approved', 'closed', 'cancel')"
+                                       options="{'no_create': 1, 'no_edit': 1, 'no_create_edit': 1, 'no_open': 1}"/>
+                            </group>
+
+                        </group>
+
+                        <group>
+                            <group name="other">
+                                <h3 class="text_value_color">
+                                    Other Information
+                                </h3>
+                                <field name="money_purchase_domain_ids" invisible="1"/>
+                                <!--                                <field name="method" required="1" attrs="{'readonly': [('state', 'in', ('approved', 'closed', 'cancel'))]}"/>-->
+                                <field name="method" required="1"
+                                       readonly="state in ('approved','closed', 'cancel')"
+                                       invisible="1"/>
+                                <!--                                <field name="source_type"-->
+                                <!--                                       invisible="item_type  not in ('consu', 'service') or requisition_type != 'use'"-->
+                                <!--                                       readonly="state != 'draft'"/>-->
+                                <!--                                <field name="budget_requisition_id"-->
+                                <!--                                       invisible="item_type not in ('consu', 'service') or requisition_type != 'use' or source_type != 'budget'"-->
+                                <!--                                       readonly="state != 'draft'"/>-->
+                                <field name="money_purchase_id"
+                                       invisible="requisition_type != 'money'" readonly="state != 'draft'"
+                                       domain="[('id', 'in', money_purchase_domain_ids)]"/>
+                                <field name="receiving_status"
+                                       invisible="state not in ('approved', 'closed', 'cancel')"/>
+                                <!--                                <field name="agreement_id" attrs="{'invisible': [('requisition_type', '!=', 'purchase')]}"/>-->
+                                <field name="description" string="Reason"
+                                       required="1"
+                                       readonly="state in ('approved', 'closed', 'cancel')"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page id="requi_tab_product" string="Product Details">
+                                <!--                                <field name="product_service_req_id" attrs="{'readonly': [('state', 'in', ('approved', 'closed', 'cancel'))]}">-->
+                                <field name="product_service_req_id"
+                                       readonly="state in ('approved', 'closed', 'cancel')">
+                                    <list string="Requisition Lines" editable="bottom">
+                                        <field name="requisition_type" column_invisible="1"/>
+                                        <!--    -->
+                                        <!--  <field name="master_requisition_operating_unit_id" column_invisible="1"/>-->
+
+                                        <!--                                        <field name="product_domain_ids" invisible="1"/>-->
+                                        <field name="product_id" width="30"
+                                               readonly="parent.state == 'approved'
+                                                or parent.master_requisition_linked_ids"
+                                               context="{'show_attribute': True}" force_save="1"
+                                               options="{'no_create_edit': True, 'no_create':True}"/>
+                                        <field name="master_requisition_line_id" width="30"
+                                               options="{'no_create': 1, 'no_edit': 1, 'no_create_edit': 1, 'no_open': 1}"
+                                               string="Store Requisition" force_save="1" column_invisible="1"/>
+                                        <field name="master_requisition_id"
+                                               column_invisible="parent.requisition_type == 'use'" width="30"
+                                               force_save="1"/>
+
+                                        <field name="default_code" optional="hide" width="30"/>
+                                        <field name="budget_product_qty" width="15"
+                                               column_invisible="not parent.budget_id"
+                                               readonly="1"/>
+
+                                        <field name="product_qty" width="35" string="Requesting Qty"
+                                               readonly="parent.state == 'approved'"
+                                               column_invisible="parent.requisition_type == 'budget'"/>
+                                        <field name="product_uom_id"
+                                               options="{'no_create_edit': True, 'no_open': True, 'no_create':True}"
+                                               width="20" readonly="1"
+                                               force_save="1"/>
+                                        <field name="store_consumed_qty" optional="show"
+                                               column_invisible="not parent.budget_id" readonly="1" width="10%"/>
+
+                                        <!--                                        <field name="purchase_order_qty"-->
+                                        <!--                                               width="30"-->
+                                        <!--                                               string="PO Qty"-->
+                                        <!--                                               attrs="{'invisible': ['|',('requisition_type', '!=', 'purchase'),('requisition_type', '=', 'use')]}"-->
+                                        <!--                                               readonly="1"/>-->
+                                        <field name="purchase_order_qty" width="40" optional="hide"
+                                               column_invisible="parent.requisition_type not in ('purchase')"
+                                               string="PO Qty"/>
+
+                                        <field name="received_qty" width="30"
+                                               string="Received Qty" readonly="1"
+                                               column_invisible="parent.requisition_type == 'inventory'"
+                                               optional="show"/>
+                                        <field name="received_qty" width="30"
+                                               string="Transferred Qty" readonly="1"
+                                               column_invisible="parent.requisition_type != 'inventory'"
+                                               optional="hide"/>
+
+
+                                        <field name="remaining_qty" string="Remaining Qty" width="35"
+                                               force_save="1" readonly="1"
+                                               column_invisible="parent.requisition_type == 'budget'" optional="hide"/>
+
+                                        <field name="on_hand_qty"
+                                               column_invisible="parent.requisition_type not in ['use']"/>
+                                        <field name="reason" string="Remarks" width="40" optional="show"/>
+                                        <button name="action_open_quants"
+                                                type="object"
+                                                string="Check Availability"
+                                                column_invisible="parent.requisition_type not in ('use', 'inventory')"
+                                                class="oe_highlight mx-auto" groups="stock.group_stock_manager"
+                                                width="75"/>
+                                    </list>
+
+                                </field>
+                            </page>
+
+                            <page id="approval_tab" string="Approval History">
+                                <field name="approval_history_ids">
+                                    <list string="Approval History" no_open="1">
+                                        <field name="date" width="40"/>
+                                        <field name="user_id" width="30"/>
+                                        <field name="from_stage" width="30"/>
+                                        <field name="to_stage" width="40"/>
+                                        <field name="action_type" width="40"/>
+                                        <field name="is_send_back" width="40" widget="boolean_toggle" readonly="True"
+                                               column_invisible="1"/>
+                                        <field name="send_back_note" width="40"/>
+                                    </list>
+
+                                </field>
+                            </page>
+
+
+                        </notebook>
+
+                    </sheet>
+
+                    <chatter/>
+
+                </form>
+            </field>
+        </record>
+
+        <record id="requisition_master_list" model="ir.ui.view">
+            <field name="name">requisition.master.list</field>
+            <field name="model">requisition.master</field>
+            <field name="arch" type="xml">
+                <list string="Requisition List" multi_edit="1">
+                    <header>
+
+                    </header>
+                    <field name="name" readonly="1"/>
+                    <field name="requisition_type" readonly="1"/>
+                    <field name="method" column_invisible="1"/>
+                    <field name="employee_id" readonly="1"/>
+                    <field name="requisition_date"/>
+                    <field name="company_id"/>
+                    <field name="approval_stage_id"/>
+                    <field name="state"/>
+                    <field name="receiving_status" optional="hide"/>
+                </list>
+            </field>
+        </record>
+        <record id="requisition_master_list_only_master" model="ir.ui.view">
+            <field name="name">requisition.master.list.only.master</field>
+            <field name="model">requisition.master</field>
+            <field name="arch" type="xml">
+                <list string="Requisition List" multi_edit="1">
+                    <header>
+                        <button name="action_open_requisition_wizard"
+                                string="Create Purchase Requisition"
+                                type="object"
+                                class="oe_highlight"
+                                groups="misl_requisition.misl_requisition_purchase"/>
+
+                        <!-- inventory wizard from multi selected requisitions of master-->
+                        <button name="action_open_requisition_inventory_wizard"
+                                string="Create Inventory Requisition"
+                                type="object"
+                                class="oe_highlight" groups="misl_requisition.misl_requisition_inventory"/>
+
+                    </header>
+                    <field name="name" readonly="1"/>
+                    <field name="requisition_type" readonly="1"/>
+                    <field name="employee_id" readonly="1"/>
+                    <!--                    <field name="can_create_purchase_requisition" column_invisible="1"/>-->
+                    <!--      -->
+                    <!--                    <field name="requester_operating_unit"/>-->
+                    <field name="requisition_date"/>
+                    <field name="company_id"/>
+                    <field name="approval_stage_id"/>
+                    <field name="state"/>
+                    <field name="receiving_status" optional="hide"/>
+                </list>
+            </field>
+        </record>
+        <record id="requisition_kanban_view" model="ir.ui.view">
+            <field name="name">requisition.kanban.view</field>
+            <field name="model">requisition.master</field>
+            <field name="arch" type="xml">
+                <kanban class="oe_background_grey o_kanban_dashboard o_shift_kanban" string="Shift exchanges">
+                    <field name="color"/>
+                    <field name="state"/>
+                    <field name="employee_id"/>
+                    <field name="requisition_type"/>
+                    <!--                    <field name="can_create_purchase_requisition" column_invisible="1"/>-->
+
+
+                    <!--                    -->
+                    <!--                    <field name="requester_operating_unit"/>-->
+                    <field name="requester_department_id"/>
+                    <field name="requisition_date"/>
+                    <field name="date_required"/>
+                    <templates>
+                        <!--                        <t t-name="kanban-box">-->
+                        <t t-name="card">
+                            <div t-attf-class="oe_kanban_color_#{kanban_getcolor(record.color.raw_value)} oe_kanban_card oe_kanban_global_click mb-3">
+
+                                <div t-if="record.state.value == 'Draft'" class="smile_ribbon up me-3"
+                                     style="--color: #FFAF33">
+                                    <div class="content">
+                                        <i class="fa fa-pencil-square-o ms-2 me-2 text-white text-bold" title="Draft"/>
+                                    </div>
+                                </div>
+                                <div t-if="record.state.value == 'Approval Pending'" class="smile_ribbon up me-3">
+                                    <div class="content">
+                                        <i class="fa fa-clock-o ms-2 me-2 text-white text-bolder"
+                                           title="Approval Pending"/>
+                                    </div>
+                                </div>
+
+                                <div t-if="record.state.value == 'Approved'" class="smile_ribbon up me-3"
+                                     style="--color: #57c443;">
+                                    <div class="content">
+                                        <i class="fa fa-check ms-2 me-2 text-white text-bolder" title="Approved"/>
+                                    </div>
+                                </div>
+
+                                <div t-if="record.state.value == 'Cancelled'" class="smile_ribbon up me-3"
+                                     style="--color: #FF0000;">
+                                    <div class="content">
+                                        <i class="fa fa-times ms-2 me-2 text-white text-bolder" title="Cancelled"/>
+                                    </div>
+                                </div>
+
+                                <div class="o_dropdown_kanban dropdown">
+                                    <a class="btn" data-toggle="dropdown" href="#" role="button">
+                                        <span class="fa fa-ellipsis-v" title="Menu"/>
+                                    </a>
+                                    <ul
+                                            class="dropdown-menu"
+                                            role="menu"
+                                            aria-labelledby="dLabel"
+                                    >
+                                        <t t-if="widget.editable">
+                                            <li>
+                                                <a type="edit">
+                                                    <i class="fa fa-pencil ms-2 me-2" title="Edit"/>
+                                                    Edit
+                                                </a>
+                                            </li>
+                                        </t>
+                                        <t t-if="widget.deletable">
+                                            <li>
+                                                <a type="delete">
+                                                    <i class="fa fa-trash ms-2 me-2" title="Delete"/>
+                                                    Delete
+                                                </a>
+                                            </li>
+                                        </t>
+                                        <li>
+                                            <ul class="oe_kanban_colorpicker" data-field="color"/>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div t-attf-class="oe_kanban_card oe_kanban_global_click">
+                                    <div class="o_kanban_record_top mb8">
+                                        <div
+                                                class="o_kanban_record_headings ml-1 mt-3 mb-2 text-left"
+                                        >
+                                            <strong>
+                                                <field name="name"/>
+                                            </strong>
+                                        </div>
+                                    </div>
+
+                                    <div class="o_kanban_record_bottom">
+                                        <div class="oe_kanban_bottom_left" title="Requisitioner">
+                                            <span t-if="record.employee_id">
+                                                <i class="fa fa-user me-2" title="Employee"/>
+                                                <field name="employee_id"/>
+                                            </span>
+                                        </div>
+                                        <div class="oe_kanban_bottom_right" title="Requisition Type">
+                                            <t t-if="record.requisition_type">
+                                                <i class="fa fa-bars me-2 text-success" title="Requisition Type"/>
+                                                <span>
+                                                    <field name="requisition_type"/>
+                                                </span>
+                                                <!--                                                (-->
+                                                <!--                                                <span>-->
+                                                <!--                                                    <field name="method" invisible="1"/>-->
+                                                <!--                                                </span>-->
+                                                <!--                                                )-->
+                                            </t>
+                                        </div>
+                                    </div>
+                                    <div class="w-100"/>
+
+                                    <div class="o_kanban_record_bottom">
+                                        <div class="oe_kanban_bottom_left">
+                                            <t t-if="record.requester_department_id.value">
+                                                <i class="fa fa-building-o me-2" title="Department"/>
+                                                <span class="mt-2" title="Department">
+                                                    <field name="requester_department_id"/>
+                                                </span>
+                                            </t>
+                                        </div>
+                                        <div class="oe_kanban_bottom_right" title="Requisition Date">
+                                            <t t-if="record.date_required">
+                                                <i
+                                                        class="fa fa-calendar-times-o me-2 text-danger"
+                                                        title="Date Required"
+                                                />
+                                                <span class="mt-2">
+                                                    <field name="date_required"/>
+                                                </span>
+                                            </t>
+                                        </div>
+                                    </div>
+                                    <div class="o_kanban_record_bottom">
+                                        <div class="oe_kanban_bottom_left">
+                                            <t t-if="record.company_id.value">
+                                                <i class="fa fas fa-building me-2" title="Company"/>
+                                                <span class="mt-2" title="Company">
+                                                    <field name="company_id"/>
+                                                </span>
+                                            </t>
+                                        </div>
+                                        <div class="oe_kanban_bottom_right" title="Requisition Date">
+                                            <t t-if="record.requisition_date">
+                                                <i
+                                                        class="fa fa-calendar-check-o me-2"
+                                                        title="Requisition Date"
+                                                />
+                                                <span class="mt-2">
+                                                    <field name="requisition_date"/>
+                                                </span>
+                                            </t>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="requisition_master_search" model="ir.ui.view">
+            <field name="name">requisition.master.search</field>
+            <field name="model">requisition.master</field>
+            <field name="arch" type="xml">
+                <search string="Search Requisition">
+
+                    <field name="name" string="Requisition" filter_domain="[('name','ilike', self)]"/>
+                    <field string="Product" name="product_service_req_id"
+                           filter_domain="['|', ('money_requisition_id.product_id.name', 'ilike', self), ('product_service_req_id.product_id.name','ilike',self)]"/>
+                    <field name="employee_id"/>
+                    <field name="company_id"/>
+                    <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                    <filter string="Waiting For Approval" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+                    <filter string="Approved" name="approved" domain="[('state', '=', 'approved')]"/>
+                    <filter string="Closed" name="closed" domain="[('state', '=', 'closed')]"/>
+                    <filter string="Cancelled" name="cancel" domain="[('state', '=', 'cancel')]"/>
+
+
+                    <group expand="0" string="Group By">
+                        <filter name="employee_id" string="Requisitioner" domain="[]"
+                                context="{'group_by':'employee_id'}"/>
+                        <filter name="company_id" string="Company" domain="[]" context="{'group_by':'company_id'}"/>
+                        <filter name="requisition_date" string="Requisition Date" domain="[]"
+                                context="{'group_by':'requisition_date'}"/>
+                        <filter name="state" string="State" domain="[]"
+                                context="{'group_by':'state'}"/>
+                    </group>
+
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_requisition_master">
+            <field name="name">Requisition</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">requisition.master</field>
+            <field name="view_mode">list,kanban,form</field>
+            <field name="search_view_id" ref="requisition_master_search"/>
+            <field name="domain">[('requisition_type', '!=', 'budget')]</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Start a new Requisition Procedure
+                </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_requisition_master_type">
+            <field name="name">Store Requisition</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">requisition.master</field>
+            <field name="view_mode">list,form,kanban</field>
+            <field name="search_view_id" ref="requisition_master_search"/>
+            <field name="view_ids"
+                   eval="[(5, 0, 0),
+                          (0, 0, {'view_mode': 'list', 'view_id': ref('requisition_master_list_only_master')}),
+                          (0, 0, {'view_mode': 'kanban', 'view_id': ref('requisition_kanban_view')}),
+                          ]"/>
+            <field name="domain">[('requisition_type', '=', 'use')]</field>
+            <field name="context">
+                {'default_requisition_type': 'use',
+                'search_default_draft': 1,
+                'search_default_confirmed': 1,
+                'search_default_approved': 1,'requisition_type':'use'}
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_requisition_purchase_list_menu_action">
+            <field name="name">Purchase Requisition</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">requisition.master</field>
+            <field name="view_mode">list,kanban,form</field>
+            <field name="search_view_id" ref="requisition_master_search"/>
+            <field name="domain">[('requisition_type', '=', 'purchase')]</field>
+            <field name="context">
+                {'default_requisition_type': 'purchase',
+                'search_default_draft': 1,
+                'search_default_confirmed': 1,
+                'search_default_approved': 1}
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_requisition_inventory_list_menu_action">
+            <field name="name">Inventory Requisition</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">requisition.master</field>
+            <field name="view_mode">list,kanban,form</field>
+            <field name="search_view_id" ref="requisition_master_search"/>
+            <field name="domain">[('requisition_type', '=', 'inventory')]</field>
+            <field name="context">
+                {'default_requisition_type': 'inventory',
+                'search_default_draft': 1,
+                'search_default_confirmed': 1,
+                'search_default_approved': 1}
+            </field>
+        </record>
+
+        <!--        <record model="ir.actions.act_window" id="action_requisition_money_list_menu_action">-->
+        <!--            <field name="name">Money Requisition</field>-->
+        <!--            <field name="type">ir.actions.act_window</field>-->
+        <!--            <field name="res_model">requisition.master</field>-->
+        <!--            <field name="view_mode">list,kanban,form</field>-->
+        <!--            <field name="search_view_id" ref="requisition_master_search"/>-->
+        <!--            <field name="domain">[('requisition_type', '=', 'money')]</field>-->
+        <!--            <field name="context">{-->
+        <!--                "default_requisition_type":'money',-->
+        <!--                "default_item_type": 'money',-->
+        <!--                'search_default_draft': 1,-->
+        <!--                'search_default_confirmed': 1,-->
+        <!--                'search_default_approved': 1-->
+        <!--                }-->
+        <!--            </field>-->
+        <!--        </record>-->
+
+        <record model="ir.actions.act_window" id="action_requisition_purchase_list">
+            <field name="name">Purchase Requisition</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">requisition.master</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="requisition_master_search"/>
+            <!--            <field name="domain">[('master_requisition', '=', active_id), ('requisition_type', '=', 'purchase')]</field>-->
+            <!--            <field name="context">{-->
+            <!--                "default_master_requisition":active_id,-->
+            <!--                "default_user_id": uid,-->
+            <!--                }-->
+            <!--            </field>-->
+
+            <field name="domain">[('requisition_type', '=', 'purchase'),'|',('master_requisition', '=',
+                active_id),('master_requisition_linked_ids', '=', active_id)]
+            </field>
+            <field name="context">{
+                "default_master_requisition":active_id,
+                "default_master_requisition_linked_ids":active_id,
+                "default_user_id": uid,
+                'create': False, 'edit': True, 'delete': True
+                }
+            </field>
+
+        </record>
+
+        <record model="ir.actions.act_window" id="action_requisition_inventory_list">
+            <field name="name">Inventory Requisition</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">requisition.master</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="requisition_master_search"/>
+            <field name="domain">[('master_requisition', '=', active_id), ('requisition_type', '=', 'inventory')]
+            </field>
+            <field name="context">{
+                "default_master_requisition":active_id,
+                "default_user_id": uid,
+                }
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_requisition_manpower_list">
+            <field name="name">Manpower Requisition</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">requisition.master</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="requisition_master_search"/>
+            <field name="domain">[('master_requisition', '=', active_id), ('requisition_type', '=', 'recruit')]</field>
+            <field name="context">{
+                "default_master_requisition":active_id,
+                "default_user_id": uid,
+                }
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_requisition_money_list">
+            <field name="name">Money Requisition</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">requisition.master</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="requisition_master_search"/>
+            <field name="domain">[('master_requisition', '=', active_id), ('requisition_type', '=', 'money')]</field>
+            <field name="context">{
+                "default_master_requisition":active_id,
+                "default_user_id": uid,
+                }
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_requisition_master_list">
+            <field name="name">Store Requisition</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">requisition.master</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="requisition_master_search"/>
+            <field name="domain">[('budget_requisition_id', '=', active_id), ('requisition_type', '=', 'use')]</field>
+            <field name="context">{
+                "default_budget_requisition_id":active_id,
+                "default_user_id": uid,
+                }
+            </field>
+
+            <!--            <field name="domain">[('requisition_type', '=', 'use'), ('id', 'in', master_requisition_linked_ids)]</field>-->
+            <!--            <field name="context">{-->
+            <!--                "default_master_requisition_id":active_id,-->
+            <!--                "default_master_requisition_linked_ids":active_ids,-->
+            <!--                "default_user_id": uid,-->
+            <!--                }-->
+            <!--            </field>-->
+        </record>
+
+        <record id="inherit_requisition_views" model="ir.ui.view">
+            <field name="name">inherit.requisition.views</field>
+            <field name="model">requisition.master</field>
+            <field name="inherit_id" ref="misl_requisition.requisition_master_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook/page[@id='requi_tab_product']/field[@name='product_service_req_id']/list/field[@name='product_id']"
+                       position="attributes">
+                    <!--                    <attribute name="domain">[('product_type', '!=', 'boq')]</attribute>-->
+                    <attribute name="domain">[('type', '!=', 'service'), '|', ('company_id', '=', False), ('company_id',
+                        '=', company_id)]
+                    </attribute>
+                </xpath>
+                <!--                <xpath expr="//field[@name='product_service_req_id']" position="attributes">-->
+                <!--                    <attribute name="create">0</attribute>-->
+                <!--                    <attribute name="edit">0</attribute>-->
+                <!--                </xpath>-->
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="%(action_requisition_purchase_list)d"
+                            type="action"
+                            class="oe_stat_button"
+                            style="height: 60px;"
+                            icon="fa-list-alt"
+                            invisible="purchase_requisition_count == 0 or requisition_type != 'use'"
+                            groups="misl_requisition.misl_requisition_purchase">
+                        <div class="o_field_widget o_stat_info px-2">
+                            <field name="purchase_requisition_count" widget="statinfo" nolabel="1"/>
+                            <span class="o_stat_text">Purchase Requisitions</span>
+                            <!--                            <span class="o_stat_text">Requisitions</span>-->
+                        </div>
+                        <!--                        <field name="purchase_requisition_count" widget="statinfo" string="Purchase Requisitions"/>-->
+                    </button>
+
+                    <button name="%(action_requisition_inventory_list)d"
+                            type="action"
+                            class="oe_stat_button"
+                            style="height: 60px;"
+                            icon="fa-list-alt"
+                            invisible="inventory_requisition_count == 0 or requisition_type != 'use'">
+                        <!--                            attrs="{'invisible': ['|', ('inventory_requisition_count', '=', 0), ('requisition_type', '!=', 'use')]}">-->
+                        <div class="o_field_widget o_stat_info">
+                            <field name="inventory_requisition_count" widget="statinfo" nolabel="1"/>
+                            <span class="o_stat_text">Inventory</span>
+                            <span class="o_stat_text">Requisitions</span>
+                        </div>
+                        <!--                        <field name="inventory_requisition_count" widget="statinfo" string="Inventory Requisitions"/>-->
+                    </button>
+
+                    <button name="%(action_requisition_manpower_list)d"
+                            type="action"
+                            class="oe_stat_button"
+                            style="height: 60px;"
+                            icon="fa-list-alt"
+                            invisible="manpower_requisition_count == 0 or requisition_type != 'use'">
+                        <div class="o_field_widget o_stat_info">
+                            <field name="manpower_requisition_count" widget="statinfo" nolabel="1"/>
+                            <span class="o_stat_text">Manpower</span>
+                            <span class="o_stat_text">Requisitions</span>
+                        </div>
+                        <!--                        <field name="manpower_requisition_count" widget="statinfo" string="Manpower Requisitions"/>-->
+                    </button>
+
+                    <button name="%(action_requisition_money_list)d"
+                            type="action"
+                            class="oe_stat_button"
+                            style="height: 60px;"
+                            icon="fa-money"
+                            invisible="money_requisition_count == 0 or requisition_type != 'use'">
+                        <div class="o_field_widget o_stat_info">
+                            <field name="money_requisition_count" widget="statinfo" nolabel="1"/>
+                            <span class="o_stat_text">Money</span>
+                            <span class="o_stat_text">Requisitions</span>
+                        </div>
+                        <!--                        <field name="manpower_requisition_count" widget="statinfo" string="Manpower Requisitions"/>-->
+                    </button>
+                    <button string="Store Requisitions" type="object" class="oe_stat_button" icon="fa-list-alt"
+                            name="action_requisition_master_list_counted"
+                            invisible="master_requisition_count == 0 and requisition_type != 'budget'"
+                            groups="misl_requisition.misl_requisition_master">
+                        <field name="master_requisition_count" string="Store Requisitions" widget="statinfo"/>
+                    </button>
+                </xpath>
+            </field>
+        </record>
+
+        <!--        <record model="ir.actions.act_window" id="action_requisition_budget_list">-->
+        <!--            <field name="name">Requisition Plan</field>-->
+        <!--            <field name="type">ir.actions.act_window</field>-->
+        <!--            <field name="res_model">requisition.master</field>-->
+        <!--            <field name="view_mode">list,form</field>-->
+        <!--            <field name="search_view_id" ref="requisition_master_search"/>-->
+        <!--            <field name="domain">[('requisition_type', '=', 'budget')]</field>-->
+        <!--            <field name="context">{-->
+        <!--                "default_requisition_type":'budget',-->
+        <!--                "default_user_id": uid,-->
+        <!--                "budget": 1-->
+        <!--                }-->
+        <!--            </field>-->
+        <!--        </record>-->
+
+
+    </data>
+</odoo>

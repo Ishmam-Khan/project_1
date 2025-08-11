@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+pasha_accounting.access_account_move_approval_history,access_account_move_approval_history,pasha_accounting.model_account_move_approval_history,base.group_user,1,1,1,1
+pasha_accounting.access_approval_sent_back_wizard_account_move,access_approval_sent_back_wizard_account_move,pasha_accounting.model_approval_sent_back_wizard_account_move,base.group_user,1,1,1,1

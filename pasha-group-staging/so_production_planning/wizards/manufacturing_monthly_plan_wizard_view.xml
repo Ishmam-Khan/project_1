@@ -1,0 +1,29 @@
+<odoo>
+    <record id="manufacturing_monthly_plan_wizard_form" model="ir.ui.view">
+        <field name="name">Manufacturing Monthly Plan form</field>
+        <field name="model">manufacturing.monthly.plan.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="from_date"/>
+                    <field name="to_date"/>
+                </group>
+                <footer>
+                    <button name="generate_xlsx" string="Print XLSX" type="object" class="oe_highlight"/>
+                    <button string="Cancel" class="oe_link" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="manufacturing_monthly_plan_wizard_action" model="ir.actions.act_window">
+        <field name="name">Manufacturing Monthly Plan Report</field>
+        <field name="res_model">manufacturing.monthly.plan.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="manufacturing_monthly_plan_report_menu" name="Manufacturing Monthly Plan Report"
+              action="manufacturing_monthly_plan_wizard_action" sequence="2" parent="mrp.menu_mrp_reporting"/>
+
+</odoo>

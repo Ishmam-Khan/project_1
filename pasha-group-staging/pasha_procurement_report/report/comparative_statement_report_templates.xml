@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="0">
+        <template id="comparative_statement_report_template">
+            <t t-call="web.html_container">
+                <t t-call="pasha_procurement_report.pasha_external_layout">
+                    <t t-foreach="docs" t-as="o">
+                        <div class="page">
+                            <div class="row" style="margin-bottom: 30px;">
+                                <div class="col-12 mb-2 text-center">
+                                    <h2>Comparative Statement</h2>
+                                </div>
+                            </div>
+                            <div class="row d-flex justify-content-between">
+                                <div class="col-8">
+                                    <p>Section/Department: <t t-esc="o.get_user_department()"/></p>
+                                    <p>Enquiry Letter No: <t t-esc="len(o.cs_line_ids)"/></p>
+                                    <p>Date of opening of Quotations: <t t-esc="o.create_date.strftime('%d-%m-%Y')"/></p>
+                                    <p>Comparative Statement Prepared by: <t t-esc="o.user_id.name"/></p>
+                                </div>
+                                <div class="col-4 text-end">
+                                    <span>Date:</span>
+                                        <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d-%m-%Y')"/>
+                                </div>
+                            </div>
+                            <t t-set="report_data" t-value="o.action_prepare_comparative_report_data()"/>
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr style="text-align: center; background-color: #dee2e6">
+                                        <th rowspan="2" class="text-center" style="font-weight: bold;">SL</th>
+                                        <th rowspan="2" class="text-center" style="font-weight: bold;">Product</th>
+                                        <t t-set="visible" t-value="[]"/>
+                                        <t t-foreach="report_data['report_data']" t-as="product">
+                                            <t t-foreach="product['vendors']" t-as="item">
+                                                <t t-if="item['vendor'] not in visible">
+                                                    <th colspan="3" class="text-center" style="font-weight: bold;">
+                                                        <t t-esc="item['vendor']"/>
+                                                        <t t-set="visible" t-value="visible + [item['vendor']]"/>
+                                                    </th>
+                                                </t>
+                                            </t>
+                                        </t>
+                                        <th rowspan="2" class="text-center">Approved</th>
+                                        <th rowspan="2" class="text-center">Remarks</th>
+                                    </tr>
+                                    <tr style="text-align: center; background-color: #dee2e6">
+                                        <t t-foreach="product['vendors']" t-as="item">
+                                            <th class="text-center">Quantity</th>
+                                            <th class="text-center">Unit Price</th>
+                                            <th class="text-center">Subtotal</th>
+                                        </t>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="sl_no" t-value="1"/>
+                                    <t t-foreach="report_data['report_data']" t-as="product">
+                                        <tr style="background-color: #d2f0f3;">
+                                            <td class="text-center">
+                                                <t t-esc="sl_no"/>
+                                                <t t-set="sl_no" t-value="sl_no + 1"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <t t-esc="product['product']"/>
+                                            </td>
+                                            <t t-foreach="visible" t-as="vendor">
+                                                <t t-if="'vendors' in product and any(vendor_data['vendor'] == vendor for vendor_data in product['vendors'])">
+                                                    <t t-set="vendor_data"
+                                                       t-value="[v for v in product['vendors'] if v['vendor'] == vendor][0]"/>
+                                                    <td class="text-end">
+                                                        <t t-esc="vendor_data['quantity']"/>
+                                                    </td>
+                                                    <td class="text-end">
+                                                        <t t-esc="vendor_data['unit_price']"/>
+                                                    </td>
+                                                    <td class="text-end">
+                                                        <t t-esc="vendor_data['price_subtotal']"/>
+                                                    </td>
+                                                </t>
+                                                <t t-else="">
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                </t>
+                                            </t>
+                                            <td class="text-center">
+                                                <t t-esc="product['approve']"/>
+                                            </td>
+                                            <td class="text-center">
+                                                <t t-esc="product['remarks']"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    <tr style="background-color: #c0e2cc; font-weight: bold;">
+                                        <td class="text-center" colspan="2">Total Amount</td>
+                                        <t t-foreach="visible" t-as="vendor">
+                                            <td class="text-end" colspan="3">
+                                                <t t-esc="report_data['vendor_totals'].get(vendor, 0)"/>
+                                            </td>
+                                        </t>
+                                        <td class="text-center"></td>
+                                        <td class="text-center"></td>
+                                    </tr>
+<!--                                    <tr style="background-color: #c0e2cc; font-weight: bold;">-->
+<!--                                        <td class="text-center" colspan="2">Approved</td>-->
+<!--                                        <t t-foreach="visible" t-as="vendor">-->
+<!--                                            <td class="text-end" colspan="3">-->
+<!--                                                <t t-esc="report_data['vendor_terms'].get(vendor, 0).get('approve', '')"/>-->
+<!--                                            </td>-->
+<!--                                        </t>-->
+<!--                                        <td class="text-center"></td>-->
+<!--                                    </tr>-->
+                                    <tr style="background-color: #c0e2cc; font-weight: bold;">
+                                        <td class="text-center" colspan="12">Term &amp; Conditions</td>
+                                    </tr>
+                                    <tr style="background-color: #c0e2cc; font-weight: bold;">
+                                        <td class="text-center" colspan="2"/>
+                                        <t t-foreach="visible" t-as="vendor">
+                                            <td class="text-end" colspan="3">
+                                                <t t-esc="report_data['vendor_terms'].get(vendor, 0).get('tc', '')"/>
+                                            </td>
+                                        </t>
+                                        <td class="text-center"></td>
+                                        <td class="text-center"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="row pt-5 d-flex justify-content-between">
+                                <div class="col-4">
+                                    <div>
+                                        <t t-esc="o.user_id.name"/>
+                                        <div style="border-bottom: 2px solid black; width:200px;"></div>
+                                        Submitted by
+                                    </div>
+                                </div>
+
+                                <div class="col-4">
+                                    <t t-set="final_approved" t-value="o.final_approved()"/>
+                                    <div>
+                                        <t t-esc="final_approved"/>
+                                        <div style="border-bottom: 2px solid black; width:200px;"></div>
+                                        Checked By
+                                    </div>
+                                </div>
+
+                                <div class="col-4">
+                                    <t t-set="final_approved" t-value="o.final_approved()"/>
+                                    <div>
+                                        <t t-esc="final_approved"/>
+                                        <div style="border-bottom: 2px solid black; width:200px;"></div>
+                                        Approved by
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

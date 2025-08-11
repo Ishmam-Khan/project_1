@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+
+        <!--       Menu item inherited money requisition from money requisition to misl requisition-->
+        <!--        The previous Menu item View format-->
+
+        <!--        <menuitem name="Money Requisition" id="inherited_misl_requisition_for_money"-->
+        <!--                  sequence='5'-->
+        <!--                  parent="misl_requisition.requisition_sidebar_menu"-->
+        <!--                  action="action_requisition_money_form_menu_action"/>-->
+
+         <!--        The Latest  View format Menu item under Main-->
+        <menuitem name="Money Requisition" id="inherited_misl_requisition_for_money"
+                  sequence='5' groups="misl_money_requisition.misl_money_requisitions"
+                  parent="misl_requisition.requisition_main_menu"
+                  action="action_requisition_money_form_menu_action"/>
+        <!--        Menu item inherited money requisition from money requisition to misl requisition(ends)-->
+
+    </data>
+</odoo>

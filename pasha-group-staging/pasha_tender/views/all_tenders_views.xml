@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="all_tenders_form_view" model="ir.ui.view">
+            <field name="name">All Tenders</field>
+            <field name="model">all.tenders</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_confirm" string="Confirm" type="object" class="btn-success" icon="fa-check"
+                                invisible="state in ('confirmed','cancel', 'close')"/>
+                        <button name="action_close" string="Close" type="object" class="btn-danger" icon="fa-close"
+                                invisible="state in ('cancel', 'close')"/>
+                        <button name="create_tender_floating" string="Create Tender Floating" type="object"
+                                class="btn-info"
+                                invisible="state in ('draft','cancel', 'close') or tender_floating_ids"/>
+                        <button name="action_cancel" string="Cancel" type="object" class="btn-warning"
+                                icon="fa-minus-square" invisible="state in ('confirmed','cancel', 'close')"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,confirmed"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button class="oe_stat_button" name="action_view_tender_floating" type="object"
+                                    icon="fa-list" invisible="not tender_floating_ids">
+                                Tender Floating
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1" force_save="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="pe_name" readonly="state in ['confirmed', 'cancel', 'close']"
+                                       force_save="1"/>
+                                <field name="bid_package_no" readonly="state in ['confirmed', 'cancel', 'close']"
+                                       force_save="1"/>
+                                <field name="sub_package_no" readonly="state in ['confirmed', 'cancel', 'close']"
+                                       force_save="1"/>
+                                <field name="procurement_method" readonly="state in ['confirmed', 'cancel', 'close']"
+                                       force_save="1"/>
+                                <field name="source_of_fund" readonly="state in ['confirmed', 'cancel', 'close']"
+                                       force_save="1"/>
+                                <field name="tender_floating_ids" widget="many2many_tags" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="tender_opening_date" readonly="state in ['confirmed', 'cancel', 'close']"
+                                       force_save="1"/>
+                                <field name="approximate_tender_opening_date"
+                                       readonly="state in ['confirmed', 'cancel', 'close']" force_save="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Tender Details">
+                                <field name="line_ids" readonly="state in ['confirmed', 'cancel', 'close']"
+                                       force_save="1">
+                                    <list editable="bottom">
+                                        <field name="all_tender_id" column_invisible="1"/>
+                                        <field name="product_id"/>
+                                        <field name="description"/>
+                                        <field name="uom_id"/>
+                                        <field name="quantity" width="100"/>
+                                        <field name="estimated_unit_cost" width="150"/>
+                                        <field name="remarks"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Bidder History">
+                                <field name="tender_opening_line_ids" readonly="state in ['cancel', 'close']"
+                                       force_save="1">
+                                    <list editable="bottom">
+                                        <field name="bidder_id"/>
+                                        <field name="quoted_price"/>
+                                        <field name="unit_price"/>
+                                        <field name="status_decision"/>
+                                        <field name="remarks"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="all_tenders_list_view" model="ir.ui.view">
+            <field name="name">All Tenders List</field>
+            <field name="model">all.tenders</field>
+            <field name="arch" type="xml">
+                <list string="ModelTitle">
+                    <field name="pe_name"/>
+                    <field name="bid_package_no"/>
+                    <field name="sub_package_no"/>
+                    <field name="sub_package_no"/>
+                    <field name="procurement_method"/>
+                    <field name="source_of_fund"/>
+                    <field name="tender_opening_date"/>
+                    <field name="approximate_tender_opening_date"/>
+                    <field name="tender_floating_ids" widget="many2many_tags"/>
+                    <field name="floating_status"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="all_tenders_action" model="ir.actions.act_window">
+            <field name="name">All Tenders Action</field>
+            <field name="res_model">all.tenders</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        <!-- Hide according to pasha md feedback -->
+        <!--        <menuitem name="All APP" id="all_tenders_menu" parent="pasha_tender.tender_main_menu"-->
+        <!--                  action="all_tenders_action" sequence="1" groups="pasha_tender.tender_admin" />-->
+    </data>
+</odoo>

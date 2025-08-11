@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sales_stage,access.sales.stage,model_sales_stage,base.group_user,1,1,1,1
+access_quotation_selection_description,quotation.selection.description,model_quotation_selection_description,base.group_user,1,1,1,1
+access_product_raw_material,product.raw.material,model_product_raw_material,base.group_user,1,1,1,1

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="sale_order_tender_view" model="ir.ui.view">
+        <field name="name">sale.order.tender.view</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="is_tender_sale" readonly="True" force_save="1"/>
+                <field name="tender_id" readonly="True" invisible="tender_id == False"/>
+            </xpath>
+
+            <xpath expr="//sheet/notebook/page[@name='other_information']" position="after">
+                <page string="Delivery Schedule" name="delivery_schedule" >
+                    <field name="sale_delivery_schedule_line_ids" readonly="is_tender_sale == True" force_save="1">
+                        <list string="Delivery Schedule" editable="bottom">
+                            <field name="percentage" width="30px"/>
+                            <field name="weeks" width="30px"/>
+                            <field name="delivery_date" width="30px"/>
+                            <field name="extension_weeks" width="30px"/>
+                            <field name="extended_date" width="30px"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

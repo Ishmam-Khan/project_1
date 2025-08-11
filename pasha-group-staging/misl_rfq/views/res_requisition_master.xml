@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="res_requisition_master_list" model="ir.ui.view">
+            <field name="name">res.requisition.master.list</field>
+            <field name="model">requisition.master</field>
+            <field name="inherit_id" ref="misl_requisition.requisition_master_list"/>
+            <field name="arch" type="xml">
+                <xpath expr="//list/header" position="inside">
+                    <button string="Generate PO" name="action_for_generate_po" type="object"
+                            class="oe_highlight"/>
+                    <button name="generate_rfq_with_multiple_requisition" string="Generate RFQ" type="object"
+                            class="oe_highlight"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="inherit_requisition_master_form_view" model="ir.ui.view">
+            <field name="name">requisition.master</field>
+            <field name="model">requisition.master</field>
+            <field name="inherit_id" ref="misl_requisition.requisition_master_form"/>
+            <field name="priority" eval="8"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header" position="inside">
+                    <button string="Generate PO" name="action_for_generate_po" type="object"
+                            class="oe_highlight"
+                            invisible="state in ('draft', 'confirmed', 'cancel', 'closed') or requisition_type!='purchase'"
+                    />
+                    <button name="generate_rfq_with_multiple_requisition" string="Generate RFQ" type="object"
+                            invisible="state in ('draft', 'confirmed', 'cancel', 'closed') or requisition_type!='purchase'"
+                            class="oe_highlight"/>
+                </xpath>
+
+                <xpath expr="//sheet/div[hasclass('oe_button_box')]" position="inside">
+                    <button string="RFQ" class="oe_stat_button" type="object" icon="fa-file-text"
+                            name="action_get_rfq" invisible="requisition_type!='purchase' or rfq_count == 0">
+                        <field string="RFQ" name="rfq_count" widget="statinfo"
+                               invisible="requisition_type!='purchase'"/>
+                    </button>
+                    <button string="PO" class="oe_stat_button" type="object" icon="fa-file-text"
+                            name="get_action_po" invisible="requisition_type!='purchase' or po_count == 0">
+                        <field string="PO" name="po_count" widget="statinfo"/>
+                    </button>
+                </xpath>
+
+                <xpath expr="//notebook/page[1]/field[@name='product_service_req_id']/list/field[@name='product_uom_id']"
+                       position="before">
+                    <field name="product_qty" width="35" string="Requesting Qty" readonly="parent.state == 'approved'"
+                           column_invisible="parent.requisition_type == 'budget'"/>
+                </xpath>
+                <xpath expr="//notebook/page[1]/field[@name='product_service_req_id']/list/field[@name='reason']"
+                       position="before">
+                    <field name="last_vendor_id" width="120px"
+                           column_invisible="parent.requisition_type not in ('purchase')" optional="hide"/>
+                    <field name="po_unit_price" width="50px"
+                           column_invisible="parent.requisition_type not in ('purchase')" optional="hide"/>
+                    <field name="qo_partner_id" width="50px" optional="show" readonly="payment_type=='local_purchase'"
+                           force_save="1" column_invisible="parent.requisition_type not in ('purchase')"/>
+                    <field name="last_po_id" column_invisible="parent.requisition_type not in ('purchase')"
+                           optional="hide" readonly="1" force_save="1" width="50px"/>
+                    <field name="po_currency_id" column_invisible="parent.requisition_type not in ('purchase')"
+                           readonly="1" force_save="1" width="50px"/>
+                    <field name="cs_ref_id" width="100px"
+                           column_invisible="parent.requisition_type not in ('purchase')" optional="hide"/>
+                    <field name="qo_unit_price" width="50px" optional="hide" readonly="1" force_save="1"
+                           column_invisible="parent.requisition_type not in ('purchase')"/>
+                    <field name="unit_price" column_invisible="1" force_save="1"/>
+                    <field name="payment_type" force_save="1"
+                           column_invisible="parent.requisition_type not in ('purchase')" width="50px"/>
+                    <field name="purchase_currency_type" width="50px"/>
+                    <field name="price_subtotal" column_invisible="1" force_save="1"/>
+                    <field name="qo_quantity" width="50px" optional="hide"
+                           column_invisible="parent.requisition_type not in ('purchase')"/>
+                    <field name="qo_price_subtotal" width="50px" optional="hide"
+                           column_invisible="parent.requisition_type not in ('purchase')"/>
+
+                </xpath>
+                <xpath expr="//notebook/page[1]/field[@name='product_service_req_id']/list/field[@name='product_qty']"
+                       position="replace">
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

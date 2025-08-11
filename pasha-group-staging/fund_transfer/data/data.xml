@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="receive_fund_seq" model="ir.sequence">
+            <field name="name">Receive Fund Sequence</field>
+            <field name="code">receive.fund</field>
+            <field name="prefix">RF/%(year)s/%(month)s/</field>
+            <field name="padding">5</field>
+        </record>
+        <record id="send_fund_seq" model="ir.sequence">
+            <field name="name">Send Fund Sequence</field>
+            <field name="code">send.fund</field>
+            <field name="prefix">SF/%(year)s/%(month)s/</field>
+            <field name="padding">5</field>
+        </record>
+    </data>
+</odoo>

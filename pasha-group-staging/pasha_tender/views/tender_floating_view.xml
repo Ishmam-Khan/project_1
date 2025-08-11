@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Form View -->
+        <record id="tender_floating_form_view" model="ir.ui.view">
+            <field name="name">tender.floating.form</field>
+            <field name="model">tender.floating</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_confirmed" string="Confirm" type="object" class="btn-primary"
+                                invisible="state in ('confirmed','purchased','cancel','is_won', 'submitted')"/>
+
+                        <button name="generate_po" string="Purchase Tender" type="object" class="btn-primary"
+                                invisible="state in ('draft','purchased','cancel','is_won', 'submitted') or money_requisition_id == False"
+                                confirm="Are you sure you want to Purchase this Tender?"/>
+
+                        <button name="generate_money_requisition" string="Create Money Requisition" type="object"
+                                class="btn-info"
+                                invisible="state in ('draft','purchased','cancel','is_won', 'submitted') or money_requisition_id"/>
+
+                        <button name="action_tender_submit" string="Submit Tender" type="object" class="btn-primary"
+                                invisible="state in ('draft', 'confirmed', 'cancel', 'is_won', 'completed', 'submitted') or selection_state != 'selected'"/>
+
+                        <button name="create_tender_opening" string="Open Tender" type="object" class="btn-outline-info"
+                                invisible="state != 'submitted' or tender_opening_count &gt; 0"/>
+
+                        <button name="action_selected" string="Participate" type="object" class="btn-success"
+                                invisible="state not in ('purchased', 'submitted') or selection_state in ('selected','not_selected')"
+                                icon="fa-check" confirm="Are you sure you want to participate in this tender?"/>
+
+                        <button name="action_not_selected" string="Do not Participate" type="object" class="btn-warning"
+                                icon="fa-close"
+                                invisible="state not in ('purchased', 'submitted') or selection_state in ('selected','not_selected')"/>
+
+                        <button name="button_receive_noa" string="Receive NOA" type="object" class="btn-success"
+                                icon="fa-check"
+                                invisible="selection_state != 'selected' or state != 'submitted'"
+                                confirm="Are you sure you want to receive NOA for this tender?"/>
+
+                        <button name="create_sale_order" string="Create Sale Order" type="object" class="btn-success"
+                                icon="fa-rocket"
+                                invisible="state != 'is_won' or sold_status == 'fully_sold'"
+                                confirm="Are you sure you want to create Sale Order for this tender?"/>
+
+                        <button name="action_cancel" string="Cancel" type="object" class="btn-danger"
+                                invisible="state in ('cancel','is_won')"
+                                confirm="Are you sure you want to cancel this tender?"/>
+
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="draft,confirmed,purchased,submitted,is_won"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button class="oe_stat_button" name="action_view_money_requisition" type="object"
+                                    icon="fa-money" invisible="money_requisition_id == False">
+                                Money Requisition
+                            </button>
+
+                            <button class="oe_stat_button" name="action_view_purchase_order" type="object"
+                                    icon="fa-shopping-basket" invisible="purchase_order_id == False">
+                                Purchase Order
+                            </button>
+
+                            <button class="oe_stat_button" type="object" name="action_view_calendar_event"
+                                    icon="fa-calendar" invisible="event_count == 0">
+                                <field string="Events" name="event_count" widget="statinfo"/>
+                            </button>
+
+                            <button class="oe_stat_button" type="object" name="action_view_joint_venture"
+                                    icon="fa-handshake-o" invisible="joint_venture_count == 0">
+                                <field string="Joint Ventures" name="joint_venture_count" widget="statinfo"/>
+                            </button>
+
+                            <button class="oe_stat_button" name="action_view_bank_guarantee"
+                                    type="object" icon="fa-bank" invisible="bank_guarantee_count == 0">
+                                <field string="Bank Guarantees" name="bank_guarantee_count" widget="statinfo"/>
+                            </button>
+
+                            <button class="oe_stat_button" name="action_view_performance_guarantee"
+                                    type="object" icon="fa-gift" invisible="performance_guarantee_count == 0">
+                                <field string="Performance Guarantees" name="performance_guarantee_count"
+                                       widget="statinfo"/>
+                            </button>
+
+                            <button class="oe_stat_button" name="action_view_adv_performance_guarantee"
+                                    type="object" icon="fa-usd" invisible="adv_performance_guarantee_count == 0">
+                                <field string="Advance Performance Guarantees" name="adv_performance_guarantee_count"
+                                       widget="statinfo"/>
+                            </button>
+
+                            <button class="oe_stat_button" name="action_view_tender_preparation" type="object"
+                                    icon="fa-th-list" invisible="tender_preparation_count == 0">
+                                <field string="Tender Preparations" name="tender_preparation_count"
+                                       widget="statinfo"/>
+                            </button>
+
+                            <button class="oe_stat_button" name="action_view_tender_opening" type="object"
+                                    icon="fa-check" invisible="tender_opening_count == 0">
+                                <field string="Tender Openings" name="tender_opening_count" widget="statinfo"/>
+                            </button>
+
+                            <button class="oe_stat_button" type="object" name="action_view_sale_order"
+                                    icon="fa-smile-o" invisible="sale_order_count == 0">
+                                <field string="Orders" name="sale_order_count" widget="statinfo"/>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1" force_save="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="tender_opening_ids" invisible="1"/>
+                                <field name="tender_name" readonly="state not in ('draft','confirmed')" force_save="1"/>
+                                <field name="pe_name" readonly="state in ('purchased','cancel')" force_save="1"/>
+                                <field name="bg_amount"/>
+                                <field name="company_id" readonly="1" force_save="1"/>
+                                <field name="requested_by" readonly="1" force_save="1"/>
+                                <field name="procurement_type" readonly="state in ('purchased','cancel')"
+                                       force_save="1"/>
+                                <field name="tender_type" readonly="state in ('purchased','cancel')" force_save="1"/>
+                                <field name="tender_submission_type" readonly="state in ('purchased','cancel')"
+                                       force_save="1"/>
+                                <field name="bid_package_no" readonly="state in ('purchased','cancel')" force_save="1"/>
+                                <field name="lot_no" readonly="state in ('purchased','cancel')" force_save="1"/>
+                                <field name="sub_package_no" readonly="state in ('purchased','cancel')" force_save="1"/>
+                                <field name="e_gp_id" readonly="state in ('purchased','cancel')" force_save="1"/>
+                                <field name="tender_publication_date" readonly="state in ('purchased','cancel')"
+                                       force_save="1"/>
+                            </group>
+                            <group>
+                                <field name="client_id" readonly="state in ('purchased','cancel')" force_save="1"
+                                       options="{'no_create_edit': True, 'no_create': True}"/>
+                                <field name="source_of_fund" readonly="state in ('purchased','cancel')"
+                                       force_save="1"/>
+                                <field name="submission_datetime" readonly="state in ('purchased','cancel')"
+                                       force_save="1"/>
+                                <field name="tender_price" readonly="state in ('purchased','cancel')"
+                                       force_save="1"/>
+                                <field name="selection_state" readonly="1" force_save="1"/>
+                                <field name="opening_status"/>
+                                <field name="preparation_status"/>
+                                <field name="all_tenders_id" readonly="1" force_save="1"/>
+                                <field name="purchase_order_id" invisible="1"
+                                       options="{'no_create_edit': True, 'no_open': True}"/>
+                                <field name="money_requisition_id" invisible="1"
+                                       options="{'no_create_edit': True, 'no_open': True}"/>
+                                <field name="estimated_total_cost_price" force_save="1"/>
+                                <field name="actual_est_total_price" force_save="1"/>
+                                <field name="total_quantity" force_save="1"/>
+                                <field name="upcoming_tender_id" readonly="1" force_save="1"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="NOA Details" invisible="state not in ('is_won','completed')">
+                                <field name="final_qty" readonly="1" force_save="1"/>
+                                <field name="final_price" readonly="1" force_save="1"/>
+                                <field name="pg_amount"/>
+                                <field name="apg_amount"/>
+                            </group>
+
+                            <group string="Tender Selling Status" invisible="state not in ('is_won','completed')">
+                                <field name="total_sold_qty"/>
+                                <field name="total_delivered_qty"/>
+                                <field name="sold_status"/>
+                                <field name="delivery_status"/>
+                                <field name="total_delivery_schedule_percentage"/>
+                                <field name="last_delivery_date"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Product Details">
+                                <field name="tender_line_ids">
+                                    <list editable="bottom">
+                                        <field name="tender_id" column_invisible="1"/>
+                                        <field name="product_id" readonly="parent.state in ('purchased','cancel')"
+                                               force_save="1" options="{'no_create_edit': True, 'no_create': True}"/>
+                                        <field name="description" readonly="parent.state in ('purchased','cancel')"
+                                               force_save="1"/>
+                                        <field name="quantity" readonly="parent.state in ('purchased','cancel')"
+                                               force_save="1"/>
+                                        <field name="uom_id" readonly="parent.state in ('purchased','cancel')"
+                                               force_save="1" optional="show"/>
+                                        <field name="currency_id" readonly="parent.state in ('purchased','cancel')"
+                                               force_save="1" optional="hide"/>
+                                        <field name="estimated_unit_cost"
+                                               readonly="parent.state in ('purchased','cancel')" force_save="1"
+                                               optional="show"/>
+                                        <field name="estimated_total_cost"
+                                               readonly="parent.state in ('purchased','cancel')" force_save="1"
+                                               optional="show"/>
+                                        <field name="actual_est_unit_price"
+                                               readonly="parent.state in ('purchased','cancel')" force_save="1"
+                                               optional="show"/>
+                                        <field name="actual_est_total_price"
+                                               readonly="parent.state in ('purchased','cancel')" force_save="1"
+                                               optional="show"/>
+                                    </list>
+                                </field>
+                            </page>
+
+                            <page string="Awarded Lines" invisible="state != 'is_won'">
+                                <field name="noa_line_ids">
+                                    <list editable="bottom" create="false" edit="false">
+                                        <field name="tender_id" column_invisible="1"/>
+                                        <field name="product_id"/>
+                                        <field name="noa_qty"/>
+                                        <field name="noa_price"/>
+                                        <field name="sold_qty" optional="hide"/>
+                                        <field name="delivered_qty" optional="hide"/>
+                                        <field name="total_amount" optional="hide"/>
+                                    </list>
+                                </field>
+                            </page>
+
+                            <page string="Contract Details" invisible="state != 'is_won'">
+                                <group string="Contract Information">
+                                    <field name="noa_receive_date" readonly="1" force_save="1"/>
+                                    <field name="contract_number"/>
+                                    <field name="contract_price"/>
+                                    <field name="contract_date"/>
+                                    <field name="is_contract_sign_mail_sent" invisible="1"/>
+                                    <field name="is_pg_mail_sent" invisible="1"/>
+                                    <separator/>
+                                    <field name="noa_file"/>
+                                    <separator/>
+                                    <field name="agreement"/>
+                                    <separator/>
+                                    <field name="insurance"/>
+                                </group>
+                                <group string="Contract Description">
+                                    <field name="contract_description"/>
+                                </group>
+                            </page>
+
+                            <page string="Delivery Schedule" invisible="state != 'is_won'">
+                                <field name="tender_delivery_schedule_ids">
+                                    <list editable="bottom">
+                                        <field name="percentage"/>
+                                        <field name="weeks"/>
+                                        <field name="delivery_date"/>
+                                        <field name="extension_weeks" optional="hide"/>
+                                        <field name="extended_date" optional="hide"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Completion Certificate" invisible="state != 'is_won'">
+                                <group>
+                                    <group string="Completion Certificate">
+                                        <field name="completion_date"/>
+                                        <field name="completion_certificate"/>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page string="Warranty Record" invisible="state != 'is_won'">
+                                <group>
+                                    <group string="Warranty">
+                                        <field name="warranty_period"/>
+                                        <field name="warranty_expire_date"/>
+                                        <field name="warranty"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Performance Certificate" invisible="state != 'is_won'">
+                                <group>
+                                    <group string="Performance Certificate">
+                                        <field name="performance_certificate_date"/>
+                                        <field name="performance_certificate"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <!-- List View -->
+        <record id="tender_floating_list" model="ir.ui.view">
+            <field name="name">tender.floating.list</field>
+            <field name="model">tender.floating</field>
+            <field name="arch" type="xml">
+                <list decoration-success="selection_state == 'selected' and state == 'purchased'"
+                      decoration-info="state == 'purchased' and selection_state != 'selected'"
+                      decoration-danger="selection_state == 'not_selected' or state == 'cancel'"
+                      decoration-warning="state == 'confirmed'">
+                    <header>
+                        <button string="Generate Money Req." name="generate_money_requisition" type="object"
+                                class="oe_highlight"/>
+                        <button string="Generate PO" name="generate_po" type="object"
+                                class="oe_highlight btn btn-info"/>
+                    </header>
+                    <field name="name"/>
+                    <field name="company_id"/>
+                    <field name="pe_name"/>
+                    <field name="tender_price"/>
+                    <field name="client_id"/>
+                    <field name="submission_datetime"/>
+                    <field name="tender_price"/>
+                    <field name="opening_status" widget="badge" decoration-success="opening_status == 'opened'"
+                           decoration-info="opening_status == 'not_opened'" optional="hide"/>
+                    <field name="selection_state" widget="badge" decoration-success="selection_state == 'selected'"
+                           decoration-danger="selection_state == 'not_selected'"/>
+                    <field name="preparation_status" widget="badge" decoration-success="preparation_status == 'prepared'"
+                           decoration-info="preparation_status == 'not_prepared'" optional="show"/>
+                    <field name="state" widget="badge" decoration-info="state == 'purchased'"
+                           decoration-success="selection_state == 'selected'"
+                           decoration-danger="selection_state == 'not_selected' or state == 'cancel'"
+                           decoration-warning="state == 'confirmed'"/>
+                    <field name="sold_status" widget="badge" decoration-info="sold_status == 'not_sold'"
+                           decoration-success="sold_status == 'fully_sold'"
+                           decoration-warning="sold_status == 'partially_sold'" optional="hide"/>
+                    <field name="delivery_status" widget="badge" decoration-info="delivery_status == 'not_delivered'"
+                           decoration-success="delivery_status == 'fully_delivered'"
+                           decoration-warning="delivery_status == 'partially_delivered'" optional="hide"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="tender_floating_search" model="ir.ui.view">
+            <field name="name">tender.floating.search</field>
+            <field name="model">tender.floating</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name" filter_domain="[('name', 'ilike', self)]"/>
+                    <field name="pe_name"/>
+                    <field name="client_id"/>
+                    <field name="tender_price"/>
+                    <field name="selection_state"/>
+                    <field name="preparation_status"/>
+                    <field name="opening_status"/>
+                    <field name="state"/>
+                    <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                    <filter name="confirmed" string="Confirmed" domain="[('state', '=', 'confirmed')]"/>
+                    <filter name="purchased" string="Purchased" domain="[('state', '=', 'purchased')]"/>
+                    <filter name="cancel" string="Cancelled" domain="[('state', '=', 'cancel')]"/>
+                    <separator/>
+                    <filter name="selected" string="Selected" domain="[('selection_state', '=', 'selected')]"/>
+                    <filter name="not_selected" string="Not Selected"
+                            domain="[('selection_state', '=', 'not_selected')]"/>
+                    <separator/>
+                    <filter name="prepared" string="Prepared" domain="[('preparation_status', '=', 'prepared')]"/>
+                    <filter name="not_prepared" string="Not Prepared"
+                            domain="[('preparation_status', '=', 'not_prepared')]"/>
+                    <separator/>
+                    <filter name="opened" string="Opened" domain="[('opening_status', '=', 'opened')]"/>
+                    <filter name="not_opened" string="Not Opened"
+                            domain="[('opening_status', '=', 'not_opened')]"/>
+
+                    <separator/>
+                    <filter name="fully_sold" string="Fully Sold" domain="[('sold_status', '=', 'fully_sold')]"/>
+                    <filter name="partially_sold" string="Partially Sold"
+                            domain="[('sold_status', '=', 'partially_sold')]"/>
+
+                    <separator/>
+                    <filter name="fully_delivered" string="Fully Delivered" domain="[('delivery_status', '=', 'fully_delivered')]"/>
+                    <filter name="partially_delivered" string="Partially Delivered"
+                            domain="[('delivery_status', '=', 'partially_delivered')]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="tender_floating_act_window" model="ir.actions.act_window">
+            <field name="name">Tender Floating</field>
+            <field name="res_model">tender.floating</field>
+            <field name="view_mode">list,form,search</field>
+            <field name="domain">['|', ('state','in',('draft','confirmed','cancel')),
+                ('selection_state','=','not_selected')]
+            </field>
+        </record>
+
+        <record id="tender_purchased_act_window" model="ir.actions.act_window">
+            <field name="name">Purchased Tenders</field>
+            <field name="res_model">tender.floating</field>
+            <field name="view_mode">list,form,search</field>
+            <field name="domain">[('state','=','purchased')]</field>
+        </record>
+
+        <record id="tender_selection_state_act_window" model="ir.actions.act_window">
+            <field name="name">Selected Tenders</field>
+            <field name="res_model">tender.floating</field>
+            <field name="view_mode">list,form,search</field>
+            <field name="domain">[('selection_state','=', 'selected')]</field>
+        </record>
+
+        <record id="tender_awarded_act_window" model="ir.actions.act_window">
+            <field name="name">Awarded Tenders</field>
+            <field name="res_model">tender.floating</field>
+            <field name="view_mode">list,form,search</field>
+            <field name="domain">[('state','=','is_won')]</field>
+        </record>
+
+        <menuitem name="Tender Preparation" id="tender_main_menu" web_icon="pasha_tender,static/description/icon.png"
+                  groups="pasha_tender.tender_admin"/>
+
+        <menuitem name="Tender" id="tender_manu" parent="pasha_tender.tender_main_menu" sequence="2"
+                  groups="pasha_tender.tender_admin"/>
+
+        <menuitem name="Tender Floating" id="tender_floating_menu" parent="pasha_tender.tender_manu"
+                  action="tender_floating_act_window" sequence="2" groups="pasha_tender.tender_admin"/>
+
+        <menuitem name="Purchased Tenders" id="tender_purchased_menu" parent="pasha_tender.tender_manu"
+                  action="tender_purchased_act_window" sequence="3" groups="pasha_tender.tender_admin"/>
+
+        <menuitem name="Selected Tenders" id="tender_selection_state_menu" parent="pasha_tender.tender_manu"
+                  action="tender_selection_state_act_window" sequence="4" groups="pasha_tender.tender_admin"/>
+
+        <menuitem name="Awarded Tenders" id="tender_awarded_menu" parent="pasha_tender.tender_manu"
+                  action="tender_awarded_act_window" sequence="1" groups="pasha_tender.tender_admin"/>
+
+    </data>
+</odoo>

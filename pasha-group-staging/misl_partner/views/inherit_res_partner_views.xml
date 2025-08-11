@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="inherit_res_partner_views" model="ir.ui.view">
+        <field name="name">inherit.res.partner.views</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='function']" position="before">
+                <field name="is_customer"/>
+                <field name="is_vendor"/>
+                <field name="nid"/>
+                <field name="tin"/>
+            </xpath>
+        </field>
+    </record>
+
+     <record id="product_supplierinfo_vendor_domain" model="ir.ui.view">
+        <field name="name">product.supplierinfo.vendor</field>
+        <field name="model">product.supplierinfo</field>
+        <field name="inherit_id" ref="product.product_supplierinfo_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="domain">[('is_vendor', '=', True)]</attribute>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

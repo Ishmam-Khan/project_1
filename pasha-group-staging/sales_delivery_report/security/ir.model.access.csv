@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sales_delivery_report,sales_delivery_report.access_sales_delivery_report,model_sales_delivery_report_wizard,base.group_user,1,1,1,1
+access_delivery_report_year_user,delivery.report.year,model_delivery_report_year,base.group_user,1,1,1,1
+access_sale_customer_report_wizard,sales_delivery_report.access_sale_customer_report_wizard,model_sales_delivery_customer_report_wizard,base.group_user,1,1,1,1
+sales_delivery_report.access_ld_report_wizard,access_ld_report_wizard,sales_delivery_report.model_ld_report_wizard,base.group_user,1,1,1,1

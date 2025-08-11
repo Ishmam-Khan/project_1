@@ -1,0 +1,118 @@
+<odoo>
+    <record id="view_so_production_planning_tree" model="ir.ui.view">
+        <field name="name">so.production.planning.tree</field>
+        <field name="model">so.production.planning</field>
+        <field name="arch" type="xml">
+            <list default_order="create_date desc">
+                <field name="name"/>
+                <field name="sale_order_id"/>
+                <field name="date"/>
+                <field name="user_id"/>
+                <field name="state" widget="badge"
+                   decoration-danger="state == 'cancel'"
+                   decoration-success="state == 'done'"
+                   decoration-warning="state == 'confirmed'"
+                   decoration-muted="state == 'draft'"/>
+                <field name="company_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_so_production_planning_form" model="ir.ui.view">
+        <field name="name">so.production.planning.form</field>
+        <field name="model">so.production.planning</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" string="Confirm" type="object"
+                        class="oe_highlight"
+                        invisible="state!= 'draft'"/>
+                    <button name="action_done" string="Mark as Done" type="object"
+                        invisible="state != 'confirmed'"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                        invisible="state == 'cancel' or state == 'done'"/>
+                    <button name="action_draft" string="Set to Draft" type="object"
+                        invisible="state != 'cancel' or state != 'done'"/>
+                    <button name="action_create_mo" string="Create Manufacturing Order" type="object"
+                        class="oe_highlight"
+                        invisible ="state != 'confirmed'"/>
+                    <field name="state" widget="statusbar"/>
+
+                </header>
+                <sheet>
+
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_mrp_orders"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-wrench" invisible="mo_count == 0">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value"><field name="mo_count"/></span>
+                                <span class="o_stat_text">Manufacturing Orders</span>
+                            </div>
+
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+<!--                            <field name="name" readonly="1"/>-->
+                            <field name="sale_order_id"/>
+                            <field name="project_id" options="{'no_create_edit': True, 'no_create':True}"/>
+
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="user_id"/>
+                            <field name="company_id" readonly="True"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                         <page string="Products to Manufacture">
+                            <field name="planned_product_ids">
+                                <list>
+                                    <field name="product_id"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_id"/>
+                                    <button name="action_manufacturing_plan_wizard" string="Make Plan" type="object" icon="fa-wrench" class="btn-primary"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Planning Lines">
+                            <field name="planning_line_ids">
+                                <list editable="bottom" draggable="true" default_order="from_date">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="from_date"/>
+                                    <field name="to_date"/>
+                                    <field name="product_id" domain="[('id', 'in', allowed_product_ids)]"/>
+                                    <field name="target_quantity"/>
+                                    <field name="initial_quantity" column_invisible="1"/>
+                                    <field name="remarks"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_so_production_planning_line_tree" model="ir.ui.view">
+        <field name="name">so.production.planning.line.tree</field>
+        <field name="model">so.production.planning.line</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="from_date"/>
+                <field name="to_date"/>
+                <field name="product_id"/>
+                <field name="target_quantity"/>
+                <field name="remarks"/>
+            </list>
+        </field>
+    </record>
+</odoo>

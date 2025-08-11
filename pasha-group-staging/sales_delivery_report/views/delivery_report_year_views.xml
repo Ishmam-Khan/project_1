@@ -1,0 +1,44 @@
+<odoo>
+    <record id="view_delivery_report_year_list" model="ir.ui.view">
+        <field name="name">delivery.report.year.list</field>
+        <field name="model">delivery.report.year</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="company_id"/>
+            </list>
+        </field>
+    </record>
+    
+    <record id="view_delivery_report_year_form" model="ir.ui.view">
+        <field name="name">delivery.report.year.form</field>
+        <field name="model">delivery.report.year</field>
+        <field name="arch" type="xml">
+            <form string="Delivery Report Year">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="company_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_delivery_report_year" model="ir.actions.act_window">
+        <field name="name">Delivery Years</field>
+        <field name="res_model">delivery.report.year</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p>You can manage years for delivery reports here.</p>
+        </field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_delivery_report_year_root" name="Delivery Years Configuration" sequence="5" parent="sale.menu_sales_config"/>
+    <menuitem id="menu_delivery_report_year" name="Delivery Years" parent="sales_delivery_report.menu_delivery_report_year_root"
+              action="action_delivery_report_year" sequence="10"/>
+</odoo>

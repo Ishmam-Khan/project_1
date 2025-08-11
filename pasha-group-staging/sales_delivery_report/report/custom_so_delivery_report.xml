@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="pasha_sales_order_delivery_report_xl_action" model="ir.actions.report">
+            <field name="name">Sales Order(Yearly) Delivery Excel-Report</field>
+            <field name="model">sales.delivery.report.wizard</field>
+            <field name="report_type">xlsx</field>
+            <field name="report_name">sales_delivery_report.yearly_so_delivery_xlsx</field>
+            <field name="report_file">sales_delivery_report.yearly_so_delivery_xlsx</field>
+            <field name="binding_model_id" ref="sales_delivery_report.model_sales_delivery_report_wizard"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

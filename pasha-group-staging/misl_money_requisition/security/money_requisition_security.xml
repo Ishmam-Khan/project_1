@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record model="ir.rule" id="money_requisition_comp_rule">
+            <field name="name">Money Requisition multi-company</field>
+            <field name="model_id" ref="model_money_requisition"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+
+        <!-- money requisition security -->
+        <record id="misl_money_requisitions" model="res.groups">
+            <field name="name">Money Requisitions</field>
+            <field name="category_id" ref="misl_requisition.module_category_requisition_master"/>
+        </record>
+
+        <record id="misl_requisition.misl_requisition_all" model="res.groups">
+            <field name="implied_ids" eval="[(4, ref('misl_money_requisition.misl_money_requisitions'))]"/>
+        </record>
+        <!-- money requisition security (ends) -->
+    </data>
+</odoo>

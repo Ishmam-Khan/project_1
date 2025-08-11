@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_crm_lead_kanban_inherit" model="ir.ui.view">
+            <field name="name">crm.lead.kanban.inherit</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.crm_case_kanban_view_leads"/>
+            <field name="arch" type="xml">
+                <xpath expr="//kanban" position="attributes">
+                    <attribute name="records_draggable">false</attribute>
+                    <attribute name="groups_draggable">false</attribute>
+                    <attribute name="quick_create">false</attribute>
+                    <attribute name="group_create">false</attribute>
+                    <attribute name="group_edit">false</attribute>
+                    <attribute name="group_delete">false</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_crm_lead_form_inherit_stage_options" model="ir.ui.view">
+            <field name="name">crm.lead.form.inherit.stage.options</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='stage_id']" position="attributes">
+                    <attribute name="options">{'fold_field': 'fold'}</attribute>
+                </xpath>
+
+                <!--   new notebook for sales offer: offer & costing-->
+                <!-- TODO: Remove this after final review -->
+                <xpath expr="//notebook/page[@name='lead']" position="after">
+                    <page name="custom_offer_costing" string="Offer &amp; Costing" invisible="1">
+                        <group string="Sales Preparation Details">
+                            <group>
+                                <field name="estimated_manpower_cost"/>
+                                <field name="raw_material_cost"/>
+                                <field name="overhead_cost"/>
+                                <field name="delivery_cost"/>
+                            </group>
+                            <group>
+                                <field name="financial_cost"/>
+                                <field name="delivery_time"/>
+                                <field name="delivery_system"/>
+                                <field name="legal_documents"/>
+                                <field name="technical_specification"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+                <xpath expr="//button[@name='action_set_won_rainbowman']" position="before">
+                    <button name="approve" type="object" class="oe_highlight" string="Approve"
+                            invisible="next_stage_is_won or not is_approver or type == 'lead'"/>
+                </xpath>
+                <xpath expr="//button[@name='action_set_won_rainbowman']" position="attributes">
+                    <attribute
+                            name="invisible">not next_stage_is_won or not active or probability == 100 or type == 'lead'</attribute>
+                </xpath>
+
+                <xpath expr="//page[@name='lead']" position="attributes">
+                    <attribute name="string">Lead's Extra Information</attribute>
+                </xpath>
+
+            </field>
+        </record>
+
+<!--        <record id="view_crm_case_form_view_oppor_inherit" model="ir.ui.view">-->
+<!--            <field name="name">crm.case.form.view.oppor.inherit</field>-->
+<!--            <field name="model">crm.lead</field>-->
+<!--            <field name="inherit_id" ref="sale_crm.crm_case_form_view_oppor"/>-->
+<!--            <field name="arch" type="xml">-->
+<!--                <xpath expr="//button[@name='action_sale_quotations_new']" position="attributes">-->
+<!--                    <attribute-->
+<!--                            name="invisible">type == 'lead' or probability == 0 and not stage_id.is_won and not active</attribute>-->
+<!--                </xpath>-->
+<!--            </field>-->
+<!--        </record>-->
+
+
+    </data>
+</odoo>
+

@@ -1,0 +1,27 @@
+<odoo>
+    <data>
+
+        <record id="requisition_approval_config_view_form" model="ir.ui.view">
+            <field name="name">approval.config.view.form</field>
+            <field name="model">approval.config</field>
+            <field name="inherit_id" ref="nm_approval.view_approval_config_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='approval_type']" position="after">
+<!--                    <field name="approval_subtype"/>-->
+
+                    <!--    -->
+                    <field name="approval_line_ids" invisible="1"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="action_approval_config" model="ir.actions.act_window">
+            <field name="name">Approval Configuration</field>
+            <field name="res_model">approval.config</field>
+            <field name="view_mode">list,kanban,form</field>
+            <!--            <field name="context">{'default_approval_module': 'misl_requisition'}</field>-->
+            <!--            <field name="domain">[('approval_module', '=', 'misl_requisition')]</field>-->
+        </record>
+
+    </data>
+</odoo>

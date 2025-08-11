@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="po_send_back_note_form" model="ir.ui.view">
+            <field name="name">po.send.back.note.form</field>
+            <field name="model">sent.back.wizard.po</field>
+            <field name="arch" type="xml">
+                <form string="Send Back Note">
+                    <sheet>
+                        <group>
+                            <field name="note"/>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="send_back_po"
+                                string="Send Back"
+                                type="object"
+                                class="btn-primary"
+                        />
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_po_send_back_note" model="ir.actions.act_window">
+            <field name="name">Send Back Note</field>
+            <field name="res_model">sent.back.wizard.po</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="po_send_back_note_form"/>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

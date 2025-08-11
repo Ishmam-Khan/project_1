@@ -1,0 +1,83 @@
+<odoo>
+    <data noupdate="0">
+        <record id="all_tenders_seq" model="ir.sequence">
+            <field name="name">All Tenders</field>
+            <field name="code">all.tenders</field>
+            <field name="prefix">AT/%(year)s/%(month)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="bank_guarantee_seq" model="ir.sequence">
+            <field name="name">Bank Guarantee</field>
+            <field name="code">bank.guarantee</field>
+            <field name="prefix">BG/%(year)s/%(month)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="tender_floating_seq" model="ir.sequence">
+            <field name="name">Tender Floating</field>
+            <field name="code">tender.floating</field>
+            <field name="prefix">TF/%(year)s/%(month)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="tender_selection_seq" model="ir.sequence">
+            <field name="name">Tender Selection</field>
+            <field name="code">tender.selection</field>
+            <field name="prefix">TS/%(year)s/%(month)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="joint_venture_seq" model="ir.sequence">
+            <field name="name">Tender Floating</field>
+            <field name="code">joint.venture</field>
+            <field name="prefix">JV/%(year)s/%(month)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="prebid_meeting_seq" model="ir.sequence">
+            <field name="name">Pre-Bid Meeting</field>
+            <field name="code">prebid.meeting</field>
+            <field name="prefix">PVM/%(year)s/%(month)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="tender_preparation_seq" model="ir.sequence">
+            <field name="name">Bank Guarantee</field>
+            <field name="code">tender.preparation</field>
+            <field name="prefix">TPR/%(year)s/%(month)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="tender_opening_seq" model="ir.sequence">
+            <field name="name">Tender Opening</field>
+            <field name="code">tender.opening</field>
+            <field name="prefix">TO/%(year)s/%(month)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="performance_guarantee_seq" model="ir.sequence">
+            <field name="name">Performance Guarantee</field>
+            <field name="code">performance.guarantee</field>
+            <field name="prefix">PG/%(year)s/%(month)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="adv_performance_guarantee_seq" model="ir.sequence">
+            <field name="name">Advance Performance Guarantee</field>
+            <field name="code">advance.performance.guarantee</field>
+            <field name="prefix">APG/%(year)s/%(month)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

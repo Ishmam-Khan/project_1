@@ -1,0 +1,19 @@
+<odoo>
+    <!-- First define the action -->
+    <record id="menu_so_production_planning" model="ir.actions.act_window">
+        <field name="name">Production Plans</field>
+        <field name="res_model">so.production.planning</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Add menu under Manufacturing Operations -->
+    <menuitem
+        id="menu_production_planning"
+        name="Production Planning"
+        parent="mrp.mrp_planning_menu_root"
+        action="menu_so_production_planning"
+        sequence="0"/>
+
+
+</odoo>
+

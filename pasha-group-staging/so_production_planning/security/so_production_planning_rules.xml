@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record id="so_production_planning_company_rule" model="ir.rule">
+        <field name="name">so.production.planning: multi-company</field>
+        <field name="model_id" ref="model_so_production_planning"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+</odoo>
+

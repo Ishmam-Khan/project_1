@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_order_form_inherit_remarks" model="ir.ui.view">
+    <field name="name">sale.order.form.inherit.remarks</field>
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="sale.view_order_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='tag_ids']" position="after">
+        <field name="remarks" readonly="1" placeholder="Remarks will be shown here after confirmation"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

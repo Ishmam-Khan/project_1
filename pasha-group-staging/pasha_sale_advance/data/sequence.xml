@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="advance_payment_sale_sequence" model="ir.sequence">
+        <field name="name">Advance Payment Sale</field>
+        <field name="code">advance.payment.sale</field>
+        <field name="prefix">SA-</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

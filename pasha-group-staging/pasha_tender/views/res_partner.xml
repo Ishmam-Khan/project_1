@@ -1,0 +1,24 @@
+<odoo>
+    <record id="res_partner_form_tender_inherit" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="is_joint_venture" widget="boolean_toggle"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_res_partner_form_inherit_tender" model="ir.actions.act_window">
+        <field name="name">Joint Ventures</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('is_joint_venture', '=', True)]</field>
+        <field name="context">{'default_is_joint_venture': True}</field>
+    </record>
+
+    <menuitem name="Joint Venture List" id="tender_is_joint_venture_menu" parent="pasha_tender.tender_main_menu_root"
+              action="action_res_partner_form_inherit_tender" sequence="1"/>
+
+</odoo>

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Form View -->
+        <record id="view_tender_preparation_form" model="ir.ui.view">
+            <field name="name">tender.preparation.form</field>
+            <field name="model">tender.preparation</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <!--                        <button name="action_start_technical" string="Start Technical" type="object"-->
+                        <!--                                class="oe_highlight"/>-->
+                        <!--                        <button name="action_complete_technical" string="Complete Technical" type="object"-->
+                        <!--                                class="oe_highlight"/>-->
+                        <button name="action_complete" string="Confirm" type="object" class="oe_highlight"
+                                invisible="state != 'draft'"/>
+
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1" force_save="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Tender Information">
+                                <field name="tender_id" options="{'no_create_edit': True, 'no_create':True, 'no_edit':True}"/>
+                                <field name="tender_name"/>
+                                <field name="package_no"/>
+                                <field name="pe_name"/>
+                                <field name="source_of_fund"/>
+                                <field name="pe_org_name"/>
+                            </group>
+
+                            <group string="Other Information">
+                                <field name="preparation_date"/>
+                                <field name="requested_by"/>
+                                <field name="company_id"/>
+                                <field name="responsible_id"/>
+                                <field name="docs_complete" invisible="1"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Technical Preparation">
+                                <group>
+                                    <group string="Mandatory Documents">
+                                        <field name="trade_license" filename="trade_license_filename"/>
+                                        <field name="trade_license_expiry"/>
+
+                                        <field name="tin_certificate" filename="tin_filename"/>
+                                        <field name="tin_number"/>
+
+                                        <field name="tax_clearance" filename="tax_clearance_filename"/>
+                                        <field name="tax_clearance_expiry"/>
+
+                                        <field name="bank_solvency" filename="bank_solvency_filename"/>
+                                        <field name="bank_solvency_expiry"/>
+                                        <field name="technical_notes"/>
+                                    </group>
+
+                                    <group string="Additional Documents">
+                                        <field name="cv_document" filename="cv_filename"/>
+                                        <field name="vat_certificate" filename="vat_filename"/>
+                                        <field name="vat_number"/>
+                                        <!-- Include all other document fields -->
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page string="Commercial">
+                                <group string="Commercial Documents">
+                                    <field name="board_meeting_ref_no"/>
+                                    <field name="board_meeting_date"/>
+                                    <field name="board_meeting_location"/>
+                                    <field name="authorized_person_name"/>
+                                    <separator/>
+                                    <field name="commercial_notes" placeholder="Commercial Preparation Note"/>
+                                    <field name="attachment" string="Upload Commercial doc"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <!-- List View -->
+        <record id="view_tender_preparation_list" model="ir.ui.view">
+            <field name="name">Tender Preparation List</field>
+            <field name="model">tender.preparation</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="tender_id"/>
+                    <field name="preparation_date"/>
+                    <field name="responsible_id"/>
+                    <field name="docs_complete" invisible="1"/>
+                    <field name="responsible_id"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="tender_preparation_act_window" model="ir.actions.act_window">
+            <field name="name">Tender Preparation</field>
+            <field name="res_model">tender.preparation</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Tender Preparation Menu -->
+        <menuitem name="Tender Preparation" id="tender_preparation_menu" parent="pasha_tender.tender_main_menu"
+                  action="tender_preparation_act_window" sequence="3" groups="pasha_tender.tender_admin"/>
+
+    </data>
+</odoo>

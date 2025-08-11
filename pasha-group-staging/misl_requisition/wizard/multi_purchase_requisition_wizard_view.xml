@@ -1,0 +1,81 @@
+<odoo>
+    <record id="view_requisition_wizard" model="ir.ui.view">
+        <field name="name">multi.purchase.requisition.wizard.form</field>
+        <field name="model">multi.purchase.requisition.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Select Approved Requisitions">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="initiator_id" invisible="1"/>
+                            <field name="warehouse_id" invisible="requisition_type not in ['inventory']"
+                                   required="True"/>
+                            <field name="master_requisition_ids" widget="many2many_tags" readonly="1"/>
+                            <field name="description" invisible="1"/>
+                            <field name="project_id" options="{'no_create_edit': True, 'no_create':True}"/>
+                        </group>
+                        <group>
+                            <field name="requesting_warehouse"
+                                   options="{'no_create': 1, 'no_edit': 1, 'no_create_edit': 1, 'no_open': 1}"
+                                    required="True" readonly="requesting_warehouse"/>
+                            <field name="location_id"
+                                   options="{'no_create': 1, 'no_edit': 1, 'no_create_edit': 1, 'no_open': 1}"
+                                   readonly="location_id"/>
+                            <field name="requisition_type" readonly="True" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <!--                <page id="requi_tab_product" string="Product Details" invisible=" not item_type or item_type not in ('product','service')">-->
+                        <page id="requi_tab_product" string="Product Details">
+                            <field name="products_service_line_ids">
+                                <list string="Requisition Lines" editable="bottom">
+                                    <!--                                    <field name="parent.requisition_type"/>-->
+
+                                    <field name="product_id" width="30"
+                                           readonly="parent.master_requisition_ids"
+                                           context="{'show_attribute': True}" force_save="1"/>
+                                    <field name="master_requisition_line_id" width="30"
+                                           options="{'no_create': 1, 'no_edit': 1, 'no_create_edit': 1, 'no_open': 1}"
+                                           string="Store Requisition" force_save="1" readonly="True"/>
+
+                                    <field name="default_code" optional="show" width="30"/>
+                                    <field name="product_uom_id"
+                                           options="{'no_create_edit': True, 'no_open': True, 'no_create':True}"
+                                           width="20" readonly="1"
+                                           force_save="1"/>
+                                    <field name="product_qty" width="35" string="Requesting Qty"
+                                           column_invisible="parent.requisition_type == 'budget'"/>
+                                    <field name="reason" string="Remarks" width="40"/>
+                                </list>
+
+                            </field>
+                        </page>
+
+
+                    </notebook>
+
+                </sheet>
+                <footer>
+                    <button name="action_create_purchase_requisition"
+                            string="Confirm to Purchase Requisition"
+                            type="object"
+                            class="oe_highlight" invisible="requisition_type != 'purchase'"/>
+
+                    <button name="action_create_inventory_requisition"
+                            string="Confirm to Inventory Requisition"
+                            type="object"
+                            class="oe_highlight" invisible="requisition_type != 'inventory'"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+
+        </field>
+    </record>
+
+    <record id="action_requisition_wizard" model="ir.actions.act_window">
+        <field name="name">Requisition Wizard</field>
+        <field name="res_model">multi.purchase.requisition.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

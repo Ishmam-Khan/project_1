@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Wizard Form View -->
+        <record id="view_production_planning_print_wizard_form" model="ir.ui.view">
+            <field name="name">production.planning.print.report.wizard.form</field>
+            <field name="model">production.planning.print.report.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+
+                        <group>
+                            <group>
+                                <field name="date_from"/>
+                                <field name="date_to"/>
+                            </group>
+                            <group>
+                                <field name="plan_ids" widget="many2many_tags"/>
+                                <field name="product_ids" widget="many2many_tags"/>
+                            </group>
+                        </group>
+
+                        <footer>
+                            <button name="print_preview" string="Preview" type="object" class="btn-primary"/>
+                            <button name="print_pdf" string="PDF" type="object" class="btn-success"/>
+                            <button name="print_xl" string="Excel" type="object" class="oe_highlight"/>
+                            <button string="Cancel" special="cancel" class="btn-default"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <!-- Report Registration -->
+        <record id="production_planning_print_report_preview_action" model="ir.actions.report">
+            <field name="name">Production Planning Report</field>
+            <field name="model">production.planning.print.report.wizard</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">pasha_production_report.production_planning_print_report_preview</field>
+            <field name="binding_model_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

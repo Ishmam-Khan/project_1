@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Custom Groups -->
+    <record id="pasha_private_sale_group_manager" model="res.groups">
+        <field name="name">Private sale Manager</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+        <field name="comment">Basic access to Private sale security</field>
+    </record>
+
+    <record id="sale_order_rule_private_sale_visibility" model="ir.rule">
+        <field name="name">Hide Private Sales</field>
+        <field name="model_id" ref="model_sale_order"/> <!-- or your custom model -->
+        <field name="domain_force">[('is_private_sale', '=', False)]</field>
+        <field name="groups" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+</odoo>

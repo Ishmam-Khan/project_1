@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+food_purchase.access_remark_wizard,access_remark_wizard,food_purchase.model_remark_wizard,base.group_user,1,1,1,1

@@ -1,0 +1,60 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+<!--
+    <record model="ir.ui.view" id="asset_summary_report.list">
+      <field name="name">asset_summary_report list</field>
+      <field name="model">asset_summary_report.asset_summary_report</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </list>
+      </field>
+    </record>
+-->
+
+    <!-- actions opening views on models -->
+<!--
+    <record model="ir.actions.act_window" id="asset_summary_report.action_window">
+      <field name="name">asset_summary_report window</field>
+      <field name="res_model">asset_summary_report.asset_summary_report</field>
+      <field name="view_mode">list,form</field>
+    </record>
+-->
+
+    <!-- server action to the one above -->
+<!--
+    <record model="ir.actions.server" id="asset_summary_report.action_server">
+      <field name="name">asset_summary_report server</field>
+      <field name="model_id" ref="model_asset_summary_report_asset_summary_report"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "list,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+-->
+
+    <!-- Top menu item -->
+<!--
+    <menuitem name="asset_summary_report" id="asset_summary_report.menu_root"/>
+-->
+    <!-- menu categories -->
+<!--
+    <menuitem name="Menu 1" id="asset_summary_report.menu_1" parent="asset_summary_report.menu_root"/>
+    <menuitem name="Menu 2" id="asset_summary_report.menu_2" parent="asset_summary_report.menu_root"/>
+-->
+    <!-- actions -->
+<!--
+    <menuitem name="List" id="asset_summary_report.menu_1_list" parent="asset_summary_report.menu_1"
+              action="asset_summary_report.action_window"/>
+    <menuitem name="Server to list" id="asset_summary_report" parent="asset_summary_report.menu_2"
+              action="asset_summary_report.action_server"/>
+-->
+  </data>
+</odoo>

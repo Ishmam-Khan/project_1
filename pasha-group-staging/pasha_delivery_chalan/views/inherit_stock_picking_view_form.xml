@@ -1,0 +1,23 @@
+<odoo>
+    <record id="inherited_picking_form_view" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <!--            <header>-->
+            <!--                <button name="%(action_report_stock_picking)d" string="Print Chalan"-->
+            <!--                        type="action" class="btn-primary"/>-->
+            <!--            </header>-->
+
+            <xpath expr="//field[@name='move_ids_without_package']/list" position="inside">
+                <field name="remarks" string="Remarks"/>
+            </xpath>
+            <xpath expr="//field[@name='location_id']" position="before">
+                <field name="truck_no"  readonly="state in ('done', 'cancel')"/>
+                <field name="lc_no"  readonly="state in ('done', 'cancel')"/>
+                <field name="remarks"  readonly="state in ('done', 'cancel')"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

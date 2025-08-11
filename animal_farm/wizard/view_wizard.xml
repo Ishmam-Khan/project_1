@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+<record id="view_remark_wizard_form" model="ir.ui.view">
+    <field name="name">remark.wizard.form</field>
+    <field name="model">remark.wizard</field>
+    <field name="arch" type="xml">
+        <form string="Add Remark">
+            <group>
+                <field name="reference_id" readonly="1"/>
+                <field name="remarks"/>
+            </group>
+            <footer>
+                <button string="Submit" type="object" name="action_submit_remark" class="btn-primary"/>
+                <button string="Cancel" special="cancel"/>
+            </footer>
+        </form>
+    </field>
+</record>
+</odoo>

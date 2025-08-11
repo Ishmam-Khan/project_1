@@ -1,0 +1,12 @@
+<odoo>
+    <data noupdate="0">
+
+        <record id="seq_cs" model="ir.sequence">
+            <field name="name">Comparative Statement</field>
+            <field name="code">comparative.statement</field>
+            <field name="prefix">CS/%(year)s/%(month)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

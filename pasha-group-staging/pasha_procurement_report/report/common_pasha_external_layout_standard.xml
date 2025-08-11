@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="0">
+        <template id="pasha_external_layout_standard">
+            <div t-attf-class="header o_company_#{company.id}_layout">
+                <div class="row d-flex justify-content-between">
+                    <div class="col-8" name="company_address">
+                        <ul class="list-unstyled" name="company_address_list">
+                            <li t-if="company.name">
+                                <h3 t-esc="company.name"/>
+                            </li>
+                            <li t-if="company.street or company.street2 or company.city or company.state_id or company.zip or company.country_id">
+                                <span>Head Office:</span>
+                                <t t-if="company.street" t-esc="company.street"/>,
+                                <t t-if="company.street2"><t t-esc="company.street2"/>,
+                                </t>
+                                <t t-if="company.city" t-esc="company.city"/>,
+                                <t t-if="company.state_id" t-esc="company.state_id.name"/>,
+                                <t t-if="company.zip" t-esc="company.zip"/>,
+                                <t t-if="company.country_id" t-esc="company.country_id.name"/>.
+                            </li>
+                            <li t-if="company.factory_address">
+                                <span>Factory Address:</span>
+                                <t t-esc="company.factory_address"/>.
+                            </li>
+                            <li t-if="company.phone or company.fax">
+                                <span>Phone:</span>
+                                <t t-esc="company.phone"/>
+                                <t t-if="company.fax">|
+                                    <strong>Fax:</strong>
+                                    <t t-esc="company.fax"/>
+                                </t>
+                            </li>
+                            <li t-if="company.email">
+                                <span>Email:</span>
+                                <t t-esc="company.email"/>
+                            </li>
+
+                            <li t-if="company.website">
+                                <t t-esc="company.website"/>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-4 d-flex justify-content-end">
+                        <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Logo"/>
+                    </div>
+                </div>
+            </div>
+
+            <t t-set="layout_background_url"
+               t-value="'data:image/png;base64,%s' % company.layout_background_image.decode('utf-8') if company.layout_background_image and company.layout_background == 'Custom' else
+                '/base/static/img/demo_logo_report.png' if company.layout_background == 'Demo logo' else ''"/>
+            <div t-attf-class="pt-5 article o_report_layout_standard o_table_standard o_company_#{company.id}_layout o_snail_mail {{'o_report_layout_background' if company.layout_background != 'Blank' else ''}}"
+                 t-attf-style="{{ 'background-image: url(%s);' % layout_background_url if layout_background_url else '' }}"
+                 t-att-data-oe-model="o and o._name"
+                 t-att-data-oe-id="o and o.id"
+                 t-att-data-oe-lang="o and o.env.context.get('lang')">
+                <t t-call="web.address_layout"/>
+                <h2 t-out="layout_document_title"/>
+                <t t-out="0"/>
+            </div>
+
+            <div t-attf-class="footer o_company_#{company.id}_layout {{report_type != 'pdf' and 'mt-auto'}}">
+                <div class="o_footer_content border-top pt-2">
+                    <!--                    <div class="text-start" t-field="company.report_footer"/>-->
+                    Print Date, Time &amp; Page No:
+                    <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%B %d, %Y | %H:%M %p')"/>
+                    | Page
+                    <span class="page"/>
+                    of
+                    <span class="topage"/>
+                </div>
+            </div>
+        </template>
+
+        <template id="pasha_external_layout">
+            <t t-if="not o" t-set="o" t-value="doc"/>
+
+            <t t-if="not company">
+                <!-- Multicompany -->
+                <t t-if="company_id">
+                    <t t-set="company" t-value="company_id"/>
+                </t>
+                <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                    <t t-set="company" t-value="o.company_id.sudo()"/>
+                </t>
+                <t t-else="else">
+                    <t t-set="company" t-value="res_company"/>
+                </t>
+            </t>
+            <t t-call="pasha_procurement_report.pasha_external_layout_standard">
+                <t t-out="0"/>
+            </t>
+
+        </template>
+
+    </data>
+</odoo>

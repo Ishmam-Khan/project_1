@@ -1,0 +1,12 @@
+<odoo>
+    <record id="view_inherit_repair_order_form" model="ir.ui.view">
+        <field name="name">repair.order.inherit.qc</field>
+        <field name="model">repair.order</field>
+        <field name="inherit_id" ref="repair.view_repair_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='lot_id']" position="after">
+                <field name="quality_check_id" readonly="1" invisible="not quality_check_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

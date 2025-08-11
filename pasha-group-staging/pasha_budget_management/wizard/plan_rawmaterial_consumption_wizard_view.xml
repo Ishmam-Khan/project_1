@@ -1,0 +1,26 @@
+<odoo>
+    <record id="view_plan_raw_material_consumption_wizard_form" model="ir.ui.view">
+        <field name="name">plan.raw.material.consumption.wizard.form</field>
+        <field name="model">plan.raw.material.consumption.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Plan Raw Material Consumption">
+               <group>
+                    <group>
+                        <field name="product_id" readonly="1"/>
+                        <field name="uom_id" readonly="1"/>
+                        <field name="unit_price" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="quantity"/>
+                        <field name="from_date"/>
+                        <field name="to_date"/>
+                    </group>
+               </group>
+                <footer>
+                    <button string="Confirm" name="action_confirm_consumption_plan" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

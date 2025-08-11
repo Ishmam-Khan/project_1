@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="advance_management_view_pasha" model="ir.ui.view">
+        <field name="name">Sale Advance Form</field>
+        <field name="model">pasha.advance.management</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="button_approve_advance" type="object" string="Approve" class="btn-outline-success"
+                            invisible="state != 'draft'" groups="pasha_sale_advance.sale_advance_approver"/>
+
+                    <button name="button_post_journal_entry" type="object" string="Post Journal Entry"
+                            invisible="state != 'approved'" class="btn-success" icon="fa-check"
+                            groups="pasha_sale_advance.sale_advance_journal"/>
+
+                    <button name="button_cancel_advance" type="object" string="Cancel" class="btn-outline-danger"
+                            invisible="state == 'post'"/>
+
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_account_move" type="object"
+                                groups="pasha_sale_advance.sale_advance_journal"
+                                class="oe_stat_button" icon="fa-money" invisible="account_move_id == False">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">
+                                    Journal Entry
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="General Information">
+                            <field name="partner_id" readonly="state in ('post', 'adjusted', 'cancel')"/>
+                            <field name="sale_order_id" readonly="state in ('post', 'adjusted', 'cancel')"/>
+                            <field name="sale_order_total" readonly="1" force_save="1"/>
+                            <field name="date_of_advance" readonly="state in ('post', 'adjusted', 'cancel')"/>
+                            <field name="account_id" readonly="state in ('post', 'adjusted', 'cancel')"/>
+                            <field name="journal_id" readonly="state in ('post', 'adjusted', 'cancel')"/>
+                            <field name="company_id" readonly="1" force_save="1"/>
+                        </group>
+                        <group string="Advance Information">
+                            <field name="advance_amount" readonly="state in ('post', 'adjusted', 'cancel')"/>
+                            <field name="adjusted_amount" readonly="1" force_save="1"/>
+                            <field name="note" readonly="state in ('post', 'adjusted', 'cancel')"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Adjustment History">
+                            <field name="advance_adjustment_history_line_ids" readonly="1">
+                                <list>
+                                    <field name="adjustment_date"/>
+                                    <field name="adjustment_amount"/>
+                                    <field name="invoice_id"/>
+                                    <field name="sale_order_id"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="advance_management_view_list" model="ir.ui.view">
+        <field name="name">Sale Advance List</field>
+        <field name="model">pasha.advance.management</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="sale_order_id"/>
+                <field name="date_of_advance"/>
+                <field name="account_id"/>
+                <field name="journal_id"/>
+                <field name="advance_amount"/>
+                <field name="adjusted_amount"/>
+                <field name="company_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="advance_management_act_window" model="ir.actions.act_window">
+        <field name="name">Sale Advance</field>
+        <field name="res_model">pasha.advance.management</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create an Advance
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="advance_management_main_menu"
+              name="Sale Advance"
+              action="advance_management_act_window"
+              parent="account.menu_finance_receivables"
+              sequence="15"/>
+</odoo>

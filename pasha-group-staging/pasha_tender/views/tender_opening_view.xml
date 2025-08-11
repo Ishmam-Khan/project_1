@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="tender_opening_form_view" model="ir.ui.view">
+            <field name="name">Tender Opening</field>
+            <field name="model">tender.opening</field>
+            <field name="arch" type="xml">
+                <form string="">
+                    <header>
+                        <button name="action_confirmed" string="Confirm" class="btn btn-info" type="object"
+                                invisible="state in ['confirmed']"/>
+
+                        <button name="action_close" string="Close" class="btn btn-danger" type="object"
+                                invisible="state in ['closed']"/>
+
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_tender"
+                                    type="object"
+                                    class="oe_stat_button"
+                                    icon="fa-money"
+                                    invisible="tender_id == False">
+                                Tender
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1" force_save="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Tender Information">
+                                <field name="tender_id" readonly="1" force_save="1"/>
+                                <field name="pe_name"/>
+                                <field name="estimated_total_cost_price"/>
+                                <field name="actual_est_total_price"/>
+                                <field name="total_quantity"/>
+                            </group>
+                            <group string="Opening Information">
+                                <field name="opening_date"/>
+                                <field name="company_id"/>
+                                <field name="create_by"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Opening Details">
+                                <field name="tender_opening_line_ids">
+                                    <list editable="bottom">
+                                        <field name="all_tenders_id" column_invisible="1"/>
+                                        <field name="tender_opening_id" column_invisible="1"/>
+                                        <field name="bidder_id"/>
+                                        <field name="quoted_price"/>
+                                        <field name="unit_price"/>
+                                        <field name="total_evaluated_loss_capital_price"/>
+                                        <field name="estimated_amount"/>
+                                        <field name="difference"/>
+                                        <field name="status_decision"/>
+                                        <field name="remarks"/>
+                                    </list>
+                                </field>
+                            </page>
+<!--                            <page string="Contract Details">-->
+<!--                                <group>-->
+<!--                                    <field name="contract_number"/>-->
+<!--                                    <field name="contract_price"/>-->
+<!--                                    <field name="contract_document"/>-->
+<!--                                    <field name="contract_date"/>-->
+<!--                                </group>-->
+<!--                            </page>-->
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="tender_opening_list_view" model="ir.ui.view">
+            <field name="name">Tender Opening</field>
+            <field name="model">tender.opening</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="tender_id"/>
+                    <field name="pe_name"/>
+                    <field name="opening_date"/>
+                    <field name="company_id"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="tender_opening_search_view" model="ir.ui.view">
+            <field name="name">Tender Opening Search</field>
+            <field name="model">tender.opening</field>
+            <field name="arch" type="xml">
+                <search>
+                    <group expand="1" string="Group By">
+                        <filter name="tender_id" domain="[]" context="{'group_by':'tender_id'}"/>
+                        <filter name="pe_name" domain="[]" context="{'group_by':'pe_name'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="tender_opening_act_window" model="ir.actions.act_window">
+            <field name="name">Tender Opening</field>
+            <field name="res_model">tender.opening</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Tender Opening Menu -->
+        <menuitem name="Tender Opening" id="tender_opening_menu" parent="pasha_tender.tender_main_menu"
+                  action="tender_opening_act_window" sequence="3" groups="pasha_tender.tender_admin"/>
+
+    </data>
+</odoo>

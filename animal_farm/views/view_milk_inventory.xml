@@ -1,0 +1,79 @@
+<odoo>
+    <record id="view_milk_inventory_list" model="ir.ui.view">
+        <field name="name">milk.inventory.list</field>
+        <field name="model">milk.inventory</field>
+        <field name="arch" type="xml">
+            <list string="Milk Inventory">
+                <field name="date"/>
+                <field name="warehouse_id"/>
+                <field name="location_id"/>
+                <field name="product_id"/>
+                <field name="milk_grand_total"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_milk_inventory_form" model="ir.ui.view">
+        <field name="name">milk.inventory.form</field>
+        <field name="model">milk.inventory</field>
+        <field name="arch" type="xml">
+            <form string="Milk Inventory">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,done,cancel"/>
+
+                    <button name="action_process"
+                            type="object"
+                            string="Process"
+                            visibility="state == 'draft'"/>
+
+                    <button name="action_done"
+                            type="object"
+                            string="Done"
+                            visibility="state == 'in_progress'"/>
+
+                    <button name="action_cancel"
+                            type="object"
+                            string="Cancel"
+                            visibility="state != 'cancel'"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="daily_milk_sheet_ids" widget="many2many_tags"/>
+                            <field name="date"/>
+                            <field name="warehouse_id"/>
+                            <field name="location_id"/>
+                        </group>
+                        <group>
+                            <field name="product_id"/>
+                            <field name="user_id" readonly="1"/>
+                            <field name="company_id" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Milk Sheet Lines">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="animal_id"/>
+                                    <field name="am_total"/>
+                                    <field name="noon_total"/>
+                                    <field name="pm_total"/>
+                                    <field name="full_total" readonly="1"/>
+                                    <field name="unit"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+
+                    <div class="text-end fw-bold mt-4" style="font-size: 13px; padding-right: 10px;">
+                        MILK GRAND TOTAL:
+                        <field name="milk_grand_total" readonly="1"/>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

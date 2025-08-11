@@ -1,0 +1,96 @@
+<!-- views/daily_milk_sheet_views.xml -->
+<odoo>
+    <record id="view_daily_milk_sheet_form" model="ir.ui.view">
+        <field name="name">daily.milk.sheet.form</field>
+        <field name="model">daily.milk.sheet</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                    <group>
+                        <field name="animal_id"/>
+                        <field name="start_date"/>
+                        <field name="end_date"/>
+                    </group>
+                    <group>
+                        <field name="breed"/>
+                        <field name="user_id"/>
+                        <field name="company_id"/>
+                    </group>
+                    </group>
+                    <notebook>
+                        <page string="Animal Milk Record">
+                            <field name="milk_line_ids">
+                                <list editable="bottom">
+                                    <field name="date"/>
+                                    <field name="animal_id"/>
+                                    <field name="am_qty"/>
+                                    <field name="noon_qty"/>
+                                    <field name="pm_qty"/>
+                                    <field name="total_qty"/>
+                                    <field name="unit"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Milk Measurement">
+                            <field name="milk_measurement_ids">
+                                <list editable="bottom">
+                                    <field name="date"/>
+                                    <field name="animal_id"/>
+                                    <field name="fat_percent"/>
+                                    <field name="lactose_percent"/>
+                                    <field name="protein_percent"/>
+                                    <field name="acidity_percent"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <sheet>
+<!--                        <div class="o_row d-flex justify-content-between text-center fs-10"-->
+<!--                             style="margin-top: 15px; font-weight: bold;">-->
+<!--                            <div style="font-size: 12px;" class="o_cell col-3">-->
+<!--                                <span>AM MILK TOTAL</span>-->
+<!--                                <br/>-->
+<!--                                <field name="am_total" readonly="1" widget="monetary"-->
+<!--                                       options="{'currency_field': False}"/>-->
+<!--                            </div>-->
+<!--                            <div style="font-size: 12px;" class="o_cell col-3">-->
+<!--                                <span>NOON MILK TOTAL</span>-->
+<!--                                <br/>-->
+<!--                                <field name="noon_total" readonly="1" widget="monetary"-->
+<!--                                       options="{'currency_field': False}"/>-->
+<!--                            </div>-->
+<!--                            <div style="font-size: 12px;" class="o_cell col-3">-->
+<!--                                <span>PM MILK TOTAL</span>-->
+<!--                                <br/>-->
+<!--                                <field name="pm_total" readonly="1" widget="monetary"-->
+<!--                                       options="{'currency_field': False}"/>-->
+<!--                            </div>-->
+<!--                            <div style="font-size: 12px;" class="o_cell col-3">-->
+<!--                                <span>TOTAL MILK</span>-->
+<!--                                <br/>-->
+<!--                                <field name="total_milk" readonly="1" widget="monetary"-->
+<!--                                       options="{'currency_field': False}"/>-->
+<!--                            </div>-->
+<!--                        </div>-->
+                    </sheet>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_daily_milk_sheet_list" model="ir.ui.view">
+        <field name="name">daily.milk.sheet.list</field>
+        <field name="model">daily.milk.sheet</field>
+        <field name="type">list</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="animal_id"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="total_milk"/>
+            </list>
+        </field>
+    </record>
+</odoo>

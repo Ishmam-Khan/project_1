@@ -1,0 +1,12 @@
+<odoo>
+    <record id="view_stock_scrap_form_inherit_qc" model="ir.ui.view">
+        <field name="name">stock.scrap.form.inherit.qc</field>
+        <field name="model">stock.scrap</field>
+        <field name="inherit_id" ref="stock.stock_scrap_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='lot_id']" position="after">
+                <field name="quality_check_id" readonly="1" invisible="not quality_check_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

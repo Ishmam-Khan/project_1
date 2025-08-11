@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="notify_offer_mail_to_partners" model="mail.template">
+        <field name="name">Offer Notification Mail</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="subject">Offer for Supply, Installation, Testing and Commissioning of QUOTATION
+            from {{ object.company_id.name }}
+        </field>
+        <field name="description">Private Sale Offer Notification</field>
+        <field name="body_html" type="html">
+            <div>
+                Dear Sir / Concern,
+                <br/>
+                <br/>
+                Greetings from {{ object.company_id.name }}!
+
+                We are pleased to submit our offer for the Supply, Installation, Testing, and Commissioning as per your
+                requirements. Please find attached our detailed quotation outlining the scope of work, specifications,
+                pricing, and terms.
+
+                Should you have any questions or require further clarifications, feel free to reach out.
+
+                Odoo Reference:
+                <strong>
+                    <t t-out="object.name"/>
+                </strong>
+                <br/>
+                <br/>
+                Please take the necessary actions. Thank you for your attention to this matter.
+                <br/>
+                <br/>
+                Warm Regards,
+                <br/>
+                <strong>
+                    <t t-out="object.company_id.name"/>
+                </strong>
+            </div>
+        </field>
+    </record>
+</odoo>

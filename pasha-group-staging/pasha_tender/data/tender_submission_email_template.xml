@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Submission Reminder -->
+        <record id="email_template_tender_submission_reminder" model="mail.template">
+            <field name="name">Tender Submission Reminder</field>
+            <field name="model_id" ref="model_tender_preparation"/>
+            <field name="email_from">${object.company_id.email or ''}</field>
+            <field name="email_to">${object.responsible_id.email or ''}</field>
+            <field name="subject">Reminder: Tender Submission Deadline Approaching</field>
+            <field name="body_html"><![CDATA[
+        <p>Dear ${object.responsible_id.name},</p>
+        <p>This is a reminder that the tender ${object.tender_id.name} is due for submission on ${object.tender_id.submission_datetime}.</p>
+        <p>Current status: ${object.state}</p>
+        <p>Please ensure all documents are prepared and ready for submission.</p>
+        <p>Best regards,</p>
+        <p>${object.company_id.name}</p>
+    ]]></field>
+        </record>
+
+        <!-- Submission Confirmation -->
+        <record id="email_template_tender_submission" model="mail.template">
+            <field name="name">Tender Submission Confirmation</field>
+            <field name="model_id" ref="model_tender_preparation"/>
+            <field name="email_from">${object.company_id.email or ''}</field>
+            <field name="email_to">${object.responsible_id.email or ''}</field>
+            <field name="subject">Confirmation: Tender Submitted - ${object.tender_id.name}</field>
+            <field name="body_html"><![CDATA[
+        <p>Dear ${object.responsible_id.name},</p>
+        <p>This is to confirm that the tender ${object.tender_id.name} has been successfully submitted on ${object.submission_date}.</p>
+        <p>Submission method: ${object.submission_method}</p>
+        <p>You can find the submission details in the attached document.</p>
+        <p>Best regards,</p>
+        <p>${object.company_id.name}</p>
+    ]]></field>
+        </record>
+    </data>
+</odoo>
